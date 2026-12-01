@@ -6,6 +6,7 @@ import { RouterTestingHarness, RouterTestingModule } from '@angular/router/testi
 import {
   provideTransloco,
   TranslocoLoader,
+  TranslocoPipe,
   TranslocoService,
 } from '@jsverse/transloco';
 import { firstValueFrom, filter, of, take } from 'rxjs';
@@ -15,16 +16,19 @@ import { LangSwitchComponent } from './lang-switch.component';
 
 @Component({
   standalone: true,
-  template: '<p>documentation route content</p>',
+  imports: [TranslocoPipe],
+  template: '<p>{{ "pageContent" | transloco }}</p>',
 })
 class TestDocumentationPageComponent {}
 
 @Injectable()
 class TestTranslocoLoader implements TranslocoLoader {
 
-  getTranslation(_lang: string) {
+  getTranslation(lang: string) {
 
-    return of({});
+    return of({
+      pageContent: lang === 'pt-BR' ? 'Documentação em português' : 'English documentation',
+    });
   }
 
 }
@@ -78,7 +82,7 @@ describe('Language switch integrated flow', () => {
     const harness = await RouterTestingHarness.create('/en/docs/getting-started/introduction');
 
     expect(router.url).toBe('/en/docs/getting-started/introduction');
-    expect(harness.routeNativeElement?.textContent).toContain('documentation route content');
+    expect(harness.routeNativeElement?.textContent).toContain('English documentation');
     expect(transloco.getActiveLang()).toBe('en');
     expect(document.documentElement.lang).toBe('en');
 
@@ -108,6 +112,7 @@ describe('Language switch integrated flow', () => {
     expect(router.url).toBe('/pt-BR/docs/getting-started/introduction');
     expect(transloco.getActiveLang()).toBe('pt-BR');
     expect(document.documentElement.lang).toBe('pt-BR');
+    expect(harness.routeNativeElement?.textContent).toContain('Documentação em português');
 
     const navigationBack = firstValueFrom(
       router.events.pipe(
@@ -130,6 +135,7 @@ describe('Language switch integrated flow', () => {
     expect(router.url).toBe('/en/docs/getting-started/introduction');
     expect(transloco.getActiveLang()).toBe('en');
     expect(document.documentElement.lang).toBe('en');
+    expect(harness.routeNativeElement?.textContent).toContain('English documentation');
 
     fixture.destroy();
   });

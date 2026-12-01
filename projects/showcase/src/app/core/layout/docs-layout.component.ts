@@ -84,7 +84,7 @@ export class DocsLayoutComponent {
       return;
     }
 
-    const availableLang = availableLangs[0];
+    const availableLang = availableLangs.find(lang => lang !== requestedLang);
 
     this.pageAvailability.set(availableLang ? { availableLang } : null);
   }

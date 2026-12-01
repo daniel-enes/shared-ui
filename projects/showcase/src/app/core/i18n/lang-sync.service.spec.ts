@@ -18,25 +18,42 @@ function createMockRouter(url: string, navigated: boolean): { router: any; event
   return { router, eventsSubject };
 }
 
-function createMockTransloco(activeLang: string): { transloco: any; setActiveLangCalls: string[] } {
+function createMockTransloco(activeLang: string): {
+  transloco: any;
+  setActiveLangCalls: string[];
+  getStateChangeCount: () => number;
+} {
 
   const setActiveLangCalls: string[] = [];
+  let currentLang = activeLang;
+  let stateChangeCount = 0;
+  const langChanges$ = new Subject<string>();
 
   const transloco: any = {
-    getActiveLang: () => activeLang,
+    getActiveLang: () => currentLang,
     setActiveLang: (lang: string) => {
       setActiveLangCalls.push(lang);
+      currentLang = lang;
+      stateChangeCount += 1;
+      langChanges$.next(lang);
     },
-    langChanges$: new Subject<string>(),
+    langChanges$,
   };
 
-  return { transloco, setActiveLangCalls };
+  return { transloco, setActiveLangCalls, getStateChangeCount: () => stateChangeCount };
 }
 
-function createService(url: string, navigated: boolean, activeLang: string): { service: LangSyncService; router: any; eventsSubject: Subject<any>; transloco: any; setActiveLangCalls: string[] } {
+function createService(url: string, navigated: boolean, activeLang: string): {
+  service: LangSyncService;
+  router: any;
+  eventsSubject: Subject<any>;
+  transloco: any;
+  setActiveLangCalls: string[];
+  getStateChangeCount: () => number;
+} {
 
   const { router, eventsSubject } = createMockRouter(url, navigated);
-  const { transloco, setActiveLangCalls } = createMockTransloco(activeLang);
+  const { transloco, setActiveLangCalls, getStateChangeCount } = createMockTransloco(activeLang);
 
   TestBed.configureTestingModule({
     providers: [
@@ -48,7 +65,7 @@ function createService(url: string, navigated: boolean, activeLang: string): { s
 
   const service = TestBed.inject(LangSyncService);
 
-  return { service, router, eventsSubject, transloco, setActiveLangCalls };
+  return { service, router, eventsSubject, transloco, setActiveLangCalls, getStateChangeCount };
 }
 
 describe('LangSyncService', () => {
@@ -88,13 +105,18 @@ describe('LangSyncService', () => {
     expect(result.setActiveLangCalls).not.toContain('en');
   });
 
-  it('should ignore unsupported language in URL', () => {
-    const result = createService('/fr/docs/getting-started/introduction', true, 'en');
+  it('should not change internationalization state for an unsupported language', () => {
+    const result = createService('/en/docs/getting-started/introduction', true, 'en');
+    const stateChangeCount = result.getStateChangeCount();
+    result.router.url = '/fr/docs/getting-started/introduction';
 
     result.eventsSubject.next(new NavigationEnd(1, '/fr/docs/getting-started/introduction', '/fr/docs/getting-started/introduction'));
 
+    expect(result.transloco.getActiveLang()).toBe('en');
     expect(result.setActiveLangCalls).not.toContain('fr');
-    expect(document.documentElement.lang).toBe('');
+    expect(result.getStateChangeCount()).toBe(stateChangeCount);
+    expect(document.documentElement.lang).toBe('en');
+    expect(document.documentElement.lang).not.toBe('fr');
   });
 
   it('should ignore URL without lang segment', () => {

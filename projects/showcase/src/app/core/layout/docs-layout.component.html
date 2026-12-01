@@ -37,13 +37,15 @@
   </aside>
 
   <main class="docs-content" id="main-content">
+    <div [hidden]="pageAvailability() !== null">
+      <router-outlet />
+    </div>
+
     @if (pageAvailability(); as availability) {
       <app-not-translated-notice
         [availableLang]="availability.availableLang"
         [availableLangLabel]="langLabel(availability.availableLang)"
       />
-    } @else {
-      <router-outlet />
     }
   </main>
 
