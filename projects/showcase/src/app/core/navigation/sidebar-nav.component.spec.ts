@@ -1,41 +1,30 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { ActivatedRoute } from '@angular/router';
+import { RouterTestingModule } from '@angular/router/testing';
 import { TranslocoService } from '@jsverse/transloco';
-import { Subject } from 'rxjs';
 
 import { SidebarNavComponent } from './sidebar-nav.component';
+import { showcaseTranslocoTestingModule } from '../../../../testing/transloco-testing';
 
 describe('SidebarNavComponent', () => {
 
   let component: SidebarNavComponent;
   let fixture: ComponentFixture<SidebarNavComponent>;
-  let transloco: any;
-  let langChanges$: Subject<string>;
-  let translateCalls: string[];
+  let transloco: TranslocoService;
 
-  beforeEach(() => {
-    langChanges$ = new Subject<string>();
-    translateCalls = [];
-
-    transloco = {
-      getActiveLang: () => 'en',
-      langChanges$,
-      translate: (key: string) => {
-        translateCalls.push(key);
-        return key;
-      },
-    };
-
-    TestBed.configureTestingModule({
-      imports: [SidebarNavComponent],
-      providers: [
-        { provide: TranslocoService, useValue: transloco },
-        { provide: ActivatedRoute, useValue: { snapshot: { paramMap: { get: () => 'en' } } } },
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [
+        SidebarNavComponent,
+        RouterTestingModule.withRoutes([]),
+        showcaseTranslocoTestingModule(),
       ],
-    });
+    }).compileComponents();
 
+    transloco = TestBed.inject(TranslocoService);
     fixture = TestBed.createComponent(SidebarNavComponent);
     component = fixture.componentInstance;
+    fixture.detectChanges();
+    await fixture.whenStable();
   });
 
   afterEach(() => {
@@ -50,8 +39,8 @@ describe('SidebarNavComponent', () => {
     expect(component.currentLang()).toBe('en');
   });
 
-  it('should update currentLang when langChanges$ emits', () => {
-    langChanges$.next('pt-BR');
+  it('should update currentLang when Transloco changes language', () => {
+    transloco.setActiveLang('pt-BR');
     fixture.detectChanges();
 
     expect(component.currentLang()).toBe('pt-BR');
@@ -60,23 +49,25 @@ describe('SidebarNavComponent', () => {
   it('should generate links with current language', () => {
     expect(component.linkFor('getting-started/introduction')).toBe('/en/docs/getting-started/introduction');
 
-    langChanges$.next('pt-BR');
+    transloco.setActiveLang('pt-BR');
     fixture.detectChanges();
 
     expect(component.linkFor('getting-started/introduction')).toBe('/pt-BR/docs/getting-started/introduction');
   });
 
-  it('should translate nav item labels', () => {
-    const label = component.getLabel('nav.introduction');
+  it('should translate nav item labels after changing language', () => {
+    expect(component.getLabel('nav.introduction')).toBe('Introduction');
 
-    expect(label).toBe('nav.introduction');
-    expect(translateCalls).toContain('nav.introduction');
+    transloco.setActiveLang('pt-BR');
+    fixture.detectChanges();
+
+    expect(component.getLabel('nav.introduction')).toBe('Introdução');
   });
 
   it('should keep sidebar language after route change (simulated)', () => {
     expect(component.linkFor('components/forms/form-input')).toBe('/en/docs/components/forms/form-input');
 
-    langChanges$.next('pt-BR');
+    transloco.setActiveLang('pt-BR');
     fixture.detectChanges();
 
     expect(component.linkFor('components/forms/form-input')).toBe('/pt-BR/docs/components/forms/form-input');

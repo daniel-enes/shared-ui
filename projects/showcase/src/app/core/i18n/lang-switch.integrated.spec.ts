@@ -1,18 +1,17 @@
 import { Location } from '@angular/common';
-import { Component, Injectable } from '@angular/core';
+import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { NavigationEnd, Router } from '@angular/router';
 import { RouterTestingHarness, RouterTestingModule } from '@angular/router/testing';
 import {
-  provideTransloco,
-  TranslocoLoader,
   TranslocoPipe,
   TranslocoService,
 } from '@jsverse/transloco';
-import { firstValueFrom, filter, of, take } from 'rxjs';
+import { firstValueFrom, filter, take } from 'rxjs';
 
 import { LangSyncService } from './lang-sync.service';
 import { LangSwitchComponent } from './lang-switch.component';
+import { showcaseTranslocoTestingModule } from '../../../../testing/transloco-testing';
 
 @Component({
   standalone: true,
@@ -20,18 +19,6 @@ import { LangSwitchComponent } from './lang-switch.component';
   template: '<p>{{ "pageContent" | transloco }}</p>',
 })
 class TestDocumentationPageComponent {}
-
-@Injectable()
-class TestTranslocoLoader implements TranslocoLoader {
-
-  getTranslation(lang: string) {
-
-    return of({
-      pageContent: lang === 'pt-BR' ? 'Documentação em português' : 'English documentation',
-    });
-  }
-
-}
 
 describe('Language switch integrated flow', () => {
 
@@ -50,20 +37,9 @@ describe('Language switch integrated flow', () => {
           },
         ]),
         LangSwitchComponent,
+        showcaseTranslocoTestingModule(),
       ],
-      providers: [
-        LangSyncService,
-        provideTransloco({
-          config: {
-            availableLangs: ['en', 'pt-BR'],
-            defaultLang: 'en',
-            fallbackLang: 'en',
-            reRenderOnLangChange: true,
-            prodMode: true,
-          },
-          loader: TestTranslocoLoader,
-        }),
-      ],
+      providers: [LangSyncService],
     }).compileComponents();
 
     router = TestBed.inject(Router);
@@ -108,6 +84,7 @@ describe('Language switch integrated flow', () => {
 
     await Promise.all([navigationToPortuguese, portugueseLanguageChange]);
     fixture.detectChanges();
+    harness.detectChanges();
 
     expect(router.url).toBe('/pt-BR/docs/getting-started/introduction');
     expect(transloco.getActiveLang()).toBe('pt-BR');

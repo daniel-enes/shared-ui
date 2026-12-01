@@ -3,35 +3,14 @@ import { provideRouter } from '@angular/router';
 
 import { App } from './app';
 import { routes } from './app.routes';
-
-import { provideTransloco } from '@jsverse/transloco';
-import { provideHttpClient } from '@angular/common/http';
+import { showcaseTranslocoTestingModule } from '../../testing/transloco-testing';
 
 describe('App', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [App],
+      imports: [App, showcaseTranslocoTestingModule()],
       providers: [
         provideRouter(routes),
-        provideTransloco({
-          config: {
-            availableLangs: ['en', 'pt-BR'],
-            defaultLang: 'en',
-            fallbackLang: 'en',
-            missingHandler: {
-              logMissingKey: false,
-              useFallbackTranslation: true,
-              allowEmpty: false,
-            },
-            reRenderOnLangChange: true,
-            prodMode: false,
-            failedRetries: 0,
-            flatten: { aot: false },
-            interpolation: ['{{', '}}'],
-            scopes: {},
-          },
-        }),
-        provideHttpClient(),
       ],
     }).compileComponents();
   });

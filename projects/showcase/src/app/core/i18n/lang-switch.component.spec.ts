@@ -1,9 +1,9 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
 import { TranslocoService } from '@jsverse/transloco';
-import { Subject } from 'rxjs';
 
 import { LangSwitchComponent } from './lang-switch.component';
+import { showcaseTranslocoTestingModule } from '../../../../testing/transloco-testing';
 
 function createMockRouter(url: string): { router: any; navigateByUrlCalls: string[] } {
 
@@ -19,48 +19,32 @@ function createMockRouter(url: string): { router: any; navigateByUrlCalls: strin
   return { router, navigateByUrlCalls };
 }
 
-function createMockTransloco(activeLang: string): { transloco: any; langChanges$: Subject<string> } {
-
-  const langChanges$ = new Subject<string>();
-
-  const transloco: any = {
-    getActiveLang: () => activeLang,
-    langChanges$,
-  };
-
-  return { transloco, langChanges$ };
-}
-
 describe('LangSwitchComponent', () => {
 
   let component: LangSwitchComponent;
   let fixture: ComponentFixture<LangSwitchComponent>;
   let router: any;
-  let transloco: any;
-  let langChanges$: Subject<string>;
+  let transloco: TranslocoService;
   let navigateByUrlCalls: string[];
 
-  beforeEach(() => {
-    langChanges$ = new Subject<string>();
+  beforeEach(async () => {
 
     const mockRouter = createMockRouter('/en/docs/getting-started/introduction');
     router = mockRouter.router;
     navigateByUrlCalls = mockRouter.navigateByUrlCalls;
 
-    const mockTransloco = createMockTransloco('en');
-    transloco = mockTransloco.transloco;
-    langChanges$ = mockTransloco.langChanges$;
-
-    TestBed.configureTestingModule({
-      imports: [LangSwitchComponent],
+    await TestBed.configureTestingModule({
+      imports: [LangSwitchComponent, showcaseTranslocoTestingModule()],
       providers: [
         { provide: Router, useValue: router },
-        { provide: TranslocoService, useValue: transloco },
       ],
-    });
+    }).compileComponents();
 
+    transloco = TestBed.inject(TranslocoService);
     fixture = TestBed.createComponent(LangSwitchComponent);
     component = fixture.componentInstance;
+    fixture.detectChanges();
+    await fixture.whenStable();
   });
 
   afterEach(() => {
@@ -75,8 +59,8 @@ describe('LangSwitchComponent', () => {
     expect(component.activeLang()).toBe('en');
   });
 
-  it('should update activeLang when langChanges$ emits', () => {
-    langChanges$.next('pt-BR');
+  it('should update activeLang when Transloco changes language', () => {
+    transloco.setActiveLang('pt-BR');
     fixture.detectChanges();
 
     expect(component.activeLang()).toBe('pt-BR');

@@ -1,57 +1,39 @@
+import { Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
+import { RouterTestingModule } from '@angular/router/testing';
 import { TranslocoService } from '@jsverse/transloco';
 
 import { NotTranslatedNoticeComponent } from './not-translated-notice.component';
+import { showcaseTranslocoTestingModule } from '../../../../testing/transloco-testing';
 
-function createMockRouter(url: string): { router: any } {
-
-  const router: any = {
-    url,
-  };
-
-  return { router };
-}
-
-function createMockTransloco(): { transloco: any } {
-
-  const transloco: any = {
-    getActiveLang: () => 'en',
-    config: { reRenderOnLangChange: true },
-    translate: (key: string, params?: any) => {
-      if (key === 'common.notAvailable') {
-        return `This page is not available in ${params?.lang || 'en'} yet.`;
-      }
-      if (key === 'common.viewAvailableVersion') {
-        return 'View available version';
-      }
-      return key;
-    },
-  };
-
-  return { transloco };
-}
+@Component({
+  standalone: true,
+  template: '',
+})
+class TestDocsRouteComponent {}
 
 describe('NotTranslatedNoticeComponent', () => {
 
   let component: NotTranslatedNoticeComponent;
   let fixture: ComponentFixture<NotTranslatedNoticeComponent>;
-  let router: any;
+  let router: Router;
+  let transloco: TranslocoService;
 
-  beforeEach(() => {
-    const mockRouter = createMockRouter('/en/docs/components/forms/form-input');
-    router = mockRouter.router;
-
-    const mockTransloco = createMockTransloco();
-
-    TestBed.configureTestingModule({
-      imports: [NotTranslatedNoticeComponent],
-      providers: [
-        { provide: Router, useValue: router },
-        { provide: TranslocoService, useValue: mockTransloco.transloco },
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [
+        RouterTestingModule.withRoutes([
+          { path: '**', component: TestDocsRouteComponent },
+        ]),
+        NotTranslatedNoticeComponent,
+        showcaseTranslocoTestingModule(),
       ],
-    });
+    }).compileComponents();
 
+    router = TestBed.inject(Router);
+    transloco = TestBed.inject(TranslocoService);
+    await router.navigateByUrl('/en/docs/components/forms/form-input');
     fixture = TestBed.createComponent(NotTranslatedNoticeComponent);
     component = fixture.componentInstance;
   });
@@ -72,8 +54,8 @@ describe('NotTranslatedNoticeComponent', () => {
     expect(link).toBe('/pt-BR/docs/components/forms/form-input');
   });
 
-  it('should generate link to root when path is root', () => {
-    router.url = '/en';
+  it('should generate link to root when path is root', async () => {
+    await router.navigateByUrl('/en');
     fixture.componentRef.setInput('availableLang', 'pt-BR');
 
     const link = component.linkForAvailableLang();
@@ -114,5 +96,18 @@ describe('NotTranslatedNoticeComponent', () => {
 
     expect(link).toBeTruthy();
     expect(link?.textContent).toContain('View available version');
+  });
+
+  it('should render translated notice messages for the active language', () => {
+    fixture.componentRef.setInput('availableLang', 'en');
+    transloco.setActiveLang('pt-BR');
+
+    fixture.detectChanges();
+
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.querySelector('.not-translated-notice__message')?.textContent)
+      .toContain('Esta página não está disponível em en ainda.');
+    expect(compiled.querySelector('.not-translated-notice__link')?.textContent)
+      .toContain('Ver versão disponível');
   });
 });
