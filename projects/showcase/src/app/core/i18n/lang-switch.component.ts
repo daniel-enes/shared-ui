@@ -47,6 +47,7 @@ export class LangSwitchComponent {
     this.router.navigateByUrl(`/${lang}${pathWithoutLang}`);
 
     this.isOpen.set(false);
+    this.trigger.nativeElement.focus();
   }
 
   toggleMenu(): void {
@@ -63,9 +64,9 @@ export class LangSwitchComponent {
   }
 
   @HostListener('keydown.escape', ['$event'])
-  closeOnEscape(event: KeyboardEvent): void {
+  closeOnEscape(event: Event): void {
 
-    if (!this.isOpen()) {
+    if (!this.isOpen() || !(event instanceof KeyboardEvent)) {
       return;
     }
 

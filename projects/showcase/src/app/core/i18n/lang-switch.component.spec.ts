@@ -142,6 +142,7 @@ describe('LangSwitchComponent', () => {
 
     expect(navigateByUrlCalls).toContain('/pt-BR/docs/getting-started/introduction');
     expect(component.isOpen()).toBe(false);
+    expect(document.activeElement).toBe(trigger);
   });
 
   it('should return label for each language', () => {
