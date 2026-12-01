@@ -26,11 +26,7 @@ describe('SidebarNavComponent', () => {
         SidebarNavComponent,
         RouterTestingModule.withRoutes([
           {
-            path: ':lang/docs/getting-started/introduction',
-            component: TestSidebarRouteComponent,
-          },
-          {
-            path: ':lang/docs/components/buttons/uibutton',
+            path: '**',
             component: TestSidebarRouteComponent,
           },
         ]),
@@ -129,12 +125,15 @@ describe('SidebarNavComponent', () => {
     await harness.fixture.whenStable();
     harness.detectChanges();
 
+    const activeSidebarElement = harness.routeDebugElement?.query(By.directive(SidebarNavComponent));
+    const activeSidebar = activeSidebarElement?.componentInstance as SidebarNavComponent;
     const activeLink = harness.routeNativeElement?.querySelector(
       'a[href="/pt-BR/docs/components/buttons/uibutton"]'
     );
 
+    expect(activeSidebar).toBe(routedSidebar);
     expect(activeLink?.classList.contains('docs-sidebar__link--active')).toBe(true);
-    expect(routedSidebar.isExpanded(components)).toBe(true);
-    expect(routedSidebar.isExpanded(buttons)).toBe(true);
+    expect(activeSidebar.isExpanded(components)).toBe(true);
+    expect(activeSidebar.isExpanded(buttons)).toBe(true);
   });
 });

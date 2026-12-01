@@ -1,13 +1,14 @@
 <div
   class="lang-switch"
-  [attr.aria-label]="'common.language' | transloco"
-  [attr.aria-expanded]="isOpen()"
 >
   <button
+    #trigger
     type="button"
     class="lang-switch__trigger"
     (click)="toggleMenu()"
-    [attr.aria-haspopup]="'listbox'"
+    [attr.aria-label]="'common.language' | transloco"
+    [attr.aria-expanded]="isOpen()"
+    aria-controls="lang-switch-options"
   >
     <span class="lang-switch__label">
       @if (activeLang() === 'en') {
@@ -19,22 +20,23 @@
     <span class="lang-switch__arrow">▾</span>
   </button>
 
-  @if (isOpen()) {
-    <ul class="lang-switch__menu" role="listbox">
-      @for (lang of langs; track lang) {
-        <li>
-          <button
-            type="button"
-            class="lang-switch__item"
-            [class.lang-switch__item--active]="activeLang() === lang"
-            role="menuitemradio"
-            [attr.aria-checked]="activeLang() === lang"
-            (click)="setLang(lang)"
-          >
-            {{ getLabel(lang) }}
-          </button>
-        </li>
-      }
-    </ul>
-  }
+  <div
+    id="lang-switch-options"
+    class="lang-switch__menu"
+    role="group"
+    [attr.aria-label]="'common.language' | transloco"
+    [hidden]="!isOpen()"
+  >
+    @for (lang of langs; track lang) {
+      <button
+        type="button"
+        class="lang-switch__item"
+        [class.lang-switch__item--active]="activeLang() === lang"
+        [attr.aria-current]="activeLang() === lang ? 'true' : null"
+        (click)="setLang(lang)"
+      >
+        {{ getLabel(lang) }}
+      </button>
+    }
+  </div>
 </div>

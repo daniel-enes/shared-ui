@@ -87,6 +87,63 @@ describe('LangSwitchComponent', () => {
     expect(component['isOpen']()).toBe(false);
   });
 
+  it('should toggle the selector and expose its expanded state', () => {
+    const trigger = fixture.nativeElement.querySelector('.lang-switch__trigger') as HTMLButtonElement;
+
+    trigger.click();
+    fixture.detectChanges();
+
+    expect(component.isOpen()).toBe(true);
+    expect(trigger.getAttribute('aria-expanded')).toBe('true');
+    expect(trigger.getAttribute('aria-controls')).toBe('lang-switch-options');
+
+    trigger.click();
+    fixture.detectChanges();
+
+    expect(component.isOpen()).toBe(false);
+    expect(trigger.getAttribute('aria-expanded')).toBe('false');
+  });
+
+  it('should close when clicking outside the selector', () => {
+    const trigger = fixture.nativeElement.querySelector('.lang-switch__trigger') as HTMLButtonElement;
+    trigger.click();
+    fixture.detectChanges();
+
+    document.body.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    fixture.detectChanges();
+
+    expect(component.isOpen()).toBe(false);
+  });
+
+  it('should close on Escape and return focus to the trigger', () => {
+    const trigger = fixture.nativeElement.querySelector('.lang-switch__trigger') as HTMLButtonElement;
+    trigger.click();
+    fixture.detectChanges();
+
+    const option = fixture.nativeElement.querySelector('.lang-switch__item') as HTMLButtonElement;
+    option.focus();
+    option.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    fixture.detectChanges();
+
+    expect(component.isOpen()).toBe(false);
+    expect(document.activeElement).toBe(trigger);
+  });
+
+  it('should navigate and close when a language option is selected', () => {
+    const trigger = fixture.nativeElement.querySelector('.lang-switch__trigger') as HTMLButtonElement;
+    trigger.click();
+    fixture.detectChanges();
+
+    const portugueseOption = fixture.nativeElement.querySelectorAll(
+      '.lang-switch__item'
+    )[1] as HTMLButtonElement;
+    portugueseOption.click();
+    fixture.detectChanges();
+
+    expect(navigateByUrlCalls).toContain('/pt-BR/docs/getting-started/introduction');
+    expect(component.isOpen()).toBe(false);
+  });
+
   it('should return label for each language', () => {
     expect(component.getLabel('en')).toBe('English');
     expect(component.getLabel('pt-BR')).toBe('Portugu\u00eas');

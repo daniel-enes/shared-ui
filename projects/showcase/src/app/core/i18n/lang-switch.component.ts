@@ -1,4 +1,11 @@
-import { Component, inject, signal } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  HostListener,
+  inject,
+  signal,
+  ViewChild,
+} from '@angular/core';
 
 import { Router } from '@angular/router';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
@@ -16,6 +23,11 @@ export class LangSwitchComponent {
   private readonly transloco = inject(TranslocoService);
 
   private readonly router = inject(Router);
+
+  private readonly elementRef = inject(ElementRef<HTMLElement>);
+
+  @ViewChild('trigger')
+  private trigger!: ElementRef<HTMLButtonElement>;
 
   readonly langs = ['en', 'pt-BR'];
 
@@ -40,6 +52,26 @@ export class LangSwitchComponent {
   toggleMenu(): void {
 
     this.isOpen.update((value) => !value);
+  }
+
+  @HostListener('document:click', ['$event'])
+  closeOnOutsideClick(event: Event): void {
+
+    if (this.isOpen() && !event.composedPath().includes(this.elementRef.nativeElement)) {
+      this.isOpen.set(false);
+    }
+  }
+
+  @HostListener('keydown.escape', ['$event'])
+  closeOnEscape(event: KeyboardEvent): void {
+
+    if (!this.isOpen()) {
+      return;
+    }
+
+    event.preventDefault();
+    this.isOpen.set(false);
+    this.trigger.nativeElement.focus();
   }
 
   getLabel(lang: string): string {
