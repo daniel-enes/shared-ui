@@ -1,4 +1,14 @@
-import { Component, DestroyRef, inject, signal } from '@angular/core';
+import { DOCUMENT } from '@angular/common';
+import {
+  Component,
+  DestroyRef,
+  ElementRef,
+  HostListener,
+  inject,
+  input,
+  output,
+  signal,
+} from '@angular/core';
 import {
   NavigationEnd,
   Router,
@@ -37,6 +47,10 @@ export class SidebarNavComponent {
 
   readonly navItems = NAV_ITEMS;
 
+  readonly mobileOpen = input(false);
+
+  readonly closeRequested = output<void>();
+
   readonly expandedGroups = signal<Record<string, boolean>>({});
 
   readonly activeLinkMatchOptions = ACTIVE_LINK_MATCH_OPTIONS;
@@ -46,7 +60,9 @@ export class SidebarNavComponent {
     { initialValue: this.transloco.getActiveLang() }
   );
 
-  isCollapsed = false;
+  private readonly elementRef = inject(ElementRef<HTMLElement>);
+
+  private readonly document = inject(DOCUMENT);
 
   constructor() {
 
@@ -64,9 +80,22 @@ export class SidebarNavComponent {
     }
   }
 
-  toggleCollapse(): void {
+  focusFirstMobileElement(): void {
 
-    this.isCollapsed = !this.isCollapsed;
+    this.focusableElements()[0]?.focus();
+  }
+
+  focusActiveNavigationItem(): void {
+
+    const activeLink = this.elementRef.nativeElement.querySelector<HTMLElement>(
+      '.docs-sidebar__link--active'
+    );
+
+    const firstGroup = this.elementRef.nativeElement.querySelector<HTMLElement>(
+      '.docs-sidebar__group__title'
+    );
+
+    (activeLink ?? firstGroup)?.focus();
   }
 
   isExpanded(item: NavItem): boolean {
@@ -85,6 +114,44 @@ export class SidebarNavComponent {
       ...groups,
       [item.label]: !expanded,
     }));
+  }
+
+  @HostListener('keydown', ['$event'])
+  handleMobileKeydown(event: Event): void {
+
+    if (!this.mobileOpen() || !(event instanceof KeyboardEvent)) {
+      return;
+    }
+
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      this.closeRequested.emit();
+      return;
+    }
+
+    if (event.key !== 'Tab') {
+      return;
+    }
+
+    const focusableElements = this.focusableElements();
+
+    if (focusableElements.length === 0) {
+      event.preventDefault();
+      return;
+    }
+
+    const first = focusableElements[0];
+    const last = focusableElements[focusableElements.length - 1];
+    const activeElement = this.document.activeElement;
+    const focusIsInside = this.elementRef.nativeElement.contains(activeElement);
+
+    if (event.shiftKey && (activeElement === first || !focusIsInside)) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && (activeElement === last || !focusIsInside)) {
+      event.preventDefault();
+      first.focus();
+    }
   }
 
   private expandActiveRouteGroups(): void {
@@ -127,6 +194,15 @@ export class SidebarNavComponent {
     }
 
     return [];
+  }
+
+  private focusableElements(): HTMLElement[] {
+
+    return Array.from(
+      this.elementRef.nativeElement.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled])'
+      )
+    ).filter(element => !element.closest('[hidden]'));
   }
 
   getLabel(key: string): string {

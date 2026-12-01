@@ -1,9 +1,18 @@
-import { Component, inject, signal } from '@angular/core';
-
+import { DOCUMENT } from '@angular/common';
+import {
+  afterNextRender,
+  Component,
+  DestroyRef,
+  ElementRef,
+  inject,
+  Injector,
+  signal,
+  ViewChild,
+} from '@angular/core';
 import { NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router';
 
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
-import { toSignal } from '@angular/core/rxjs-interop';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { filter } from 'rxjs/operators';
 
 import { LangSyncService } from '../i18n/lang-sync.service';
@@ -37,21 +46,109 @@ export class DocsLayoutComponent {
 
   private readonly router = inject(Router);
 
+  private readonly document = inject(DOCUMENT);
+
+  private readonly injector = inject(Injector);
+
+  private readonly destroyRef = inject(DestroyRef);
+
+  @ViewChild('mobileNavigationToggle')
+  private mobileNavigationToggle!: ElementRef<HTMLButtonElement>;
+
+  @ViewChild(SidebarNavComponent)
+  private sidebarNav!: SidebarNavComponent;
+
   readonly pageAvailability = signal<{ availableLang: string } | null>(null);
+
+  readonly mobileNavigationOpen = signal(false);
 
   readonly currentLang = toSignal(
     this.transloco.langChanges$,
     { initialValue: this.transloco.getActiveLang() }
   );
 
+  private lastDocumentPath: string | null = null;
+
   constructor() {
 
     this.router.events.pipe(
-      filter((event): event is NavigationEnd => event instanceof NavigationEnd)
-    ).subscribe(() => this.updatePageAvailability());
+      filter((event): event is NavigationEnd => event instanceof NavigationEnd),
+      takeUntilDestroyed(this.destroyRef)
+    ).subscribe(event => {
+      this.updatePageAvailability();
+
+      const urlTree = this.router.parseUrl(event.urlAfterRedirects);
+      const nextDocumentPath = urlTree.root.toString();
+      const shouldFocusHeading = this.lastDocumentPath !== nextDocumentPath;
+      this.lastDocumentPath = nextDocumentPath;
+
+      if (this.mobileNavigationOpen()) {
+        this.closeMobileNavigation(false);
+      }
+
+      if (shouldFocusHeading && !urlTree.fragment) {
+        this.focusHeadingAfterRender(nextDocumentPath);
+      }
+    });
 
     if (this.router.navigated) {
       this.updatePageAvailability();
+      const urlTree = this.router.parseUrl(this.router.url);
+      const currentDocumentPath = urlTree.root.toString();
+      this.lastDocumentPath = currentDocumentPath;
+
+      if (!urlTree.fragment) {
+        this.focusHeadingAfterRender(currentDocumentPath);
+      }
+    }
+
+    const desktopViewport = this.document.defaultView?.matchMedia?.('(min-width: 992px)');
+
+    if (desktopViewport) {
+      const closeMobileNavigationOnDesktop = (event: MediaQueryListEvent): void => {
+        if (event.matches && this.mobileNavigationOpen()) {
+          this.closeMobileNavigation(false);
+          afterNextRender(
+            () => this.sidebarNav.focusActiveNavigationItem(),
+            { injector: this.injector }
+          );
+        }
+      };
+
+      desktopViewport.addEventListener('change', closeMobileNavigationOnDesktop);
+      this.destroyRef.onDestroy(() => {
+        desktopViewport.removeEventListener('change', closeMobileNavigationOnDesktop);
+      });
+    }
+  }
+
+  toggleMobileNavigation(): void {
+
+    if (this.mobileNavigationOpen()) {
+      this.closeMobileNavigation();
+      return;
+    }
+
+    this.mobileNavigationOpen.set(true);
+    afterNextRender(
+      () => this.sidebarNav.focusFirstMobileElement(),
+      { injector: this.injector }
+    );
+  }
+
+  closeMobileNavigation(restoreFocus = true): void {
+
+    if (!this.mobileNavigationOpen()) {
+      return;
+    }
+
+    this.mobileNavigationOpen.set(false);
+
+    if (restoreFocus) {
+      afterNextRender(
+        () => this.mobileNavigationToggle.nativeElement.focus(),
+        { injector: this.injector }
+      );
     }
   }
 
@@ -87,6 +184,25 @@ export class DocsLayoutComponent {
     const availableLang = availableLangs.find(lang => lang !== requestedLang);
 
     this.pageAvailability.set(availableLang ? { availableLang } : null);
+  }
+
+  private focusHeadingAfterRender(expectedPath: string): void {
+
+    afterNextRender(() => {
+      const urlTree = this.router.parseUrl(this.router.url);
+
+      if (urlTree.root.toString() !== expectedPath || urlTree.fragment) {
+        return;
+      }
+
+      const heading = this.document.querySelector<HTMLElement>(
+        '#main-content h1[tabindex="-1"]'
+      );
+
+      if (!heading?.closest('[hidden]')) {
+        heading?.focus();
+      }
+    }, { injector: this.injector });
   }
 
 }

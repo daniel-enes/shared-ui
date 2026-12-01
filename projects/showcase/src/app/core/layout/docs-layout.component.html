@@ -4,6 +4,7 @@
         class="docs-header__brand"
         [routerLink]="linkForHome()"
         aria-label="shared-ui"
+        [attr.inert]="mobileNavigationOpen() ? '' : null"
       >
       <img
         class="docs-header__logo docs-header__logo--light"
@@ -23,20 +24,52 @@
       />
     </a>
 
-    <nav class="docs-header__nav">
-      <app-lang-switch />
-      <app-theme-toggle />
-    </nav>
+    <div class="docs-header__actions">
+      <button
+        #mobileNavigationToggle
+        type="button"
+        class="docs-header__menu-toggle"
+        [attr.aria-label]="(mobileNavigationOpen() ? 'common.closeNavigation' : 'common.openNavigation') | transloco"
+        [attr.aria-expanded]="mobileNavigationOpen()"
+        aria-controls="docs-sidebar"
+        (click)="toggleMobileNavigation()"
+      >
+        @if (mobileNavigationOpen()) {
+          <i class="bi bi-x-lg" aria-hidden="true"></i>
+        } @else {
+          <i class="bi bi-list" aria-hidden="true"></i>
+        }
+      </button>
+
+      <nav class="docs-header__nav" [attr.inert]="mobileNavigationOpen() ? '' : null">
+        <app-lang-switch />
+        <app-theme-toggle />
+      </nav>
+    </div>
   </div>
 </header>
 
 <div class="docs-body">
 
-  <aside class="docs-sidebar" [attr.aria-label]="'common.navigation' | transloco">
-    <app-sidebar-nav />
-  </aside>
+  <button
+    type="button"
+    class="docs-sidebar-backdrop"
+    aria-hidden="true"
+    tabindex="-1"
+    [hidden]="!mobileNavigationOpen()"
+    (click)="closeMobileNavigation()"
+  ></button>
 
-  <main class="docs-content" id="main-content">
+  <app-sidebar-nav
+    [mobileOpen]="mobileNavigationOpen()"
+    (closeRequested)="closeMobileNavigation()"
+  />
+
+  <main
+    class="docs-content"
+    id="main-content"
+    [attr.inert]="mobileNavigationOpen() ? '' : null"
+  >
     <div [hidden]="pageAvailability() !== null">
       <router-outlet />
     </div>
@@ -49,7 +82,11 @@
     }
   </main>
 
-  <aside class="docs-toc" [attr.aria-label]="'common.onThisPage' | transloco">
+  <aside
+    class="docs-toc"
+    [attr.aria-label]="'common.onThisPage' | transloco"
+    [attr.inert]="mobileNavigationOpen() ? '' : null"
+  >
     <app-page-toc />
   </aside>
 

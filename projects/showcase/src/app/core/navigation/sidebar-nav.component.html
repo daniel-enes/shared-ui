@@ -1,23 +1,19 @@
 <aside
+  id="docs-sidebar"
   class="docs-sidebar"
-  [class.docs-sidebar--collapsed]="isCollapsed"
+  [class.docs-sidebar--mobile-open]="mobileOpen()"
+  [attr.role]="mobileOpen() ? 'dialog' : null"
+  [attr.aria-modal]="mobileOpen() ? 'true' : null"
   [attr.aria-label]="'common.navigation' | transloco"
 >
 
   <button
     type="button"
-    class="docs-sidebar__collapse"
-    (click)="toggleCollapse()"
-    [attr.aria-label]="(isCollapsed ? 'common.expand' : 'common.collapse') | transloco"
-    [attr.aria-expanded]="!isCollapsed"
+    class="docs-sidebar__close"
+    (click)="closeRequested.emit()"
+    [attr.aria-label]="'common.closeNavigation' | transloco"
   >
-    <span class="docs-sidebar__collapse__icon" aria-hidden="true">
-      @if (isCollapsed) {
-        ›
-      } @else {
-        ‹
-      }
-    </span>
+    <i class="bi bi-x-lg" aria-hidden="true"></i>
   </button>
 
   <nav class="docs-sidebar__nav">
