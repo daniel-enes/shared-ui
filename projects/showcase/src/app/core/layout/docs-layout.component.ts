@@ -58,8 +58,8 @@ export class DocsLayoutComponent {
 
   private readonly destroyRef = inject(DestroyRef);
 
-  @ViewChild('mobileNavigationToggle')
-  private mobileNavigationToggle!: ElementRef<HTMLButtonElement>;
+  @ViewChild('navigationToggle')
+  private navigationToggle!: ElementRef<HTMLButtonElement>;
 
   @ViewChild(SidebarNavComponent)
   private sidebarNav!: SidebarNavComponent;
@@ -68,12 +68,21 @@ export class DocsLayoutComponent {
 
   readonly mobileNavigationOpen = signal(false);
 
+  readonly desktopSidebarCollapsed = signal(false);
+
+  readonly isDesktop = signal(false);
+
   readonly currentLang = toSignal(
     this.transloco.langChanges$,
     { initialValue: this.transloco.getActiveLang() }
   );
 
   private lastDocumentPath: string | null = null;
+
+  private previousOverflowStyles: {
+    body: { value: string; priority: string };
+    documentElement: { value: string; priority: string };
+  } | null = null;
 
   constructor() {
 
@@ -111,11 +120,21 @@ export class DocsLayoutComponent {
     const desktopViewport = this.document.defaultView?.matchMedia?.('(min-width: 992px)');
 
     if (desktopViewport) {
+      this.isDesktop.set(desktopViewport.matches);
+
       const closeMobileNavigationOnDesktop = (event: MediaQueryListEvent): void => {
+        this.isDesktop.set(event.matches);
+
         if (event.matches && this.mobileNavigationOpen()) {
           this.closeMobileNavigation(false);
           afterNextRender(
-            () => this.sidebarNav.focusActiveNavigationItem(),
+            () => {
+              if (this.desktopSidebarCollapsed()) {
+                this.navigationToggle.nativeElement.focus();
+              } else {
+                this.sidebarNav.focusActiveNavigationItem();
+              }
+            },
             { injector: this.injector }
           );
         }
@@ -126,6 +145,24 @@ export class DocsLayoutComponent {
         desktopViewport.removeEventListener('change', closeMobileNavigationOnDesktop);
       });
     }
+
+    this.destroyRef.onDestroy(() => this.restoreDocumentScroll());
+  }
+
+  toggleNavigation(): void {
+
+    if (this.isDesktop()) {
+      this.toggleDesktopSidebar();
+      return;
+    }
+
+    this.toggleMobileNavigation();
+  }
+
+  focusMainContent(event: MouseEvent): void {
+
+    event.preventDefault();
+    this.document.getElementById('main-content')?.focus();
   }
 
   toggleMobileNavigation(): void {
@@ -136,6 +173,7 @@ export class DocsLayoutComponent {
     }
 
     this.mobileNavigationOpen.set(true);
+    this.lockDocumentScroll();
     afterNextRender(
       () => this.sidebarNav.focusFirstMobileElement(),
       { injector: this.injector }
@@ -149,10 +187,11 @@ export class DocsLayoutComponent {
     }
 
     this.mobileNavigationOpen.set(false);
+    this.restoreDocumentScroll();
 
     if (restoreFocus) {
       afterNextRender(
-        () => this.mobileNavigationToggle.nativeElement.focus(),
+        () => this.navigationToggle.nativeElement.focus(),
         { injector: this.injector }
       );
     }
@@ -214,6 +253,78 @@ export class DocsLayoutComponent {
   private documentPath(urlTree: UrlTree): string {
 
     return this.router.serializeUrl(urlTree).replace(/[?#].*$/, '');
+  }
+
+  private toggleDesktopSidebar(): void {
+
+    const collapse = !this.desktopSidebarCollapsed();
+
+    if (collapse && this.sidebarNav.containsFocus()) {
+      afterNextRender(
+        () => this.navigationToggle.nativeElement.focus(),
+        { injector: this.injector }
+      );
+    }
+
+    this.desktopSidebarCollapsed.set(collapse);
+  }
+
+  private lockDocumentScroll(): void {
+
+    const body = this.document.body;
+    const documentElement = this.document.documentElement;
+
+    if (this.previousOverflowStyles || !body || !documentElement) {
+      return;
+    }
+
+    this.previousOverflowStyles = {
+      body: {
+        value: body.style.getPropertyValue('overflow'),
+        priority: body.style.getPropertyPriority('overflow'),
+      },
+      documentElement: {
+        value: documentElement.style.getPropertyValue('overflow'),
+        priority: documentElement.style.getPropertyPriority('overflow'),
+      },
+    };
+
+    body.style.setProperty('overflow', 'hidden');
+    documentElement.style.setProperty('overflow', 'hidden');
+  }
+
+  private restoreDocumentScroll(): void {
+
+    if (!this.previousOverflowStyles) {
+      return;
+    }
+
+    const { body, documentElement } = this.previousOverflowStyles;
+    const bodyStyle = this.document.body?.style;
+    const documentElementStyle = this.document.documentElement?.style;
+
+    if (bodyStyle) {
+      this.restoreOverflowStyle(bodyStyle, body);
+    }
+
+    if (documentElementStyle) {
+      this.restoreOverflowStyle(documentElementStyle, documentElement);
+    }
+
+    this.previousOverflowStyles = null;
+  }
+
+  private restoreOverflowStyle(
+    style: CSSStyleDeclaration,
+    previous: { value: string; priority: string }
+  ): void {
+
+    if (previous.value) {
+      style.setProperty('overflow', previous.value, previous.priority);
+      return;
+    }
+
+    style.removeProperty('overflow');
   }
 
 }

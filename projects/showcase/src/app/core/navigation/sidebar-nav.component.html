@@ -4,6 +4,7 @@
   [class.docs-sidebar--mobile-open]="mobileOpen()"
   [attr.role]="mobileOpen() ? 'dialog' : null"
   [attr.aria-modal]="mobileOpen() ? 'true' : null"
+  [attr.inert]="desktopCollapsed() ? '' : null"
   [attr.aria-label]="'common.navigation' | transloco"
 >
 

@@ -3,12 +3,15 @@ import { TranslocoTestingModule } from '@jsverse/transloco';
 const translations = {
   en: {
     common: {
+      skipToContent: 'Skip to main content',
       language: 'Language',
       navigation: 'Main navigation',
       expand: 'Expand',
       collapse: 'Collapse',
       openNavigation: 'Open navigation',
       closeNavigation: 'Close navigation',
+      expandSidebar: 'Expand sidebar',
+      collapseSidebar: 'Collapse sidebar',
       onThisPage: 'On this page',
       notAvailable: 'This page is not available in {{lang}} yet.',
       viewAvailableVersion: 'View available version',
@@ -52,12 +55,15 @@ const translations = {
   },
   'pt-BR': {
     common: {
+      skipToContent: 'Pular para o conteúdo principal',
       language: 'Idioma',
       navigation: 'Navegação principal',
       expand: 'Expandir',
       collapse: 'Recolher',
       openNavigation: 'Abrir navegação',
       closeNavigation: 'Fechar navegação',
+      expandSidebar: 'Expandir barra lateral',
+      collapseSidebar: 'Recolher barra lateral',
       onThisPage: 'Nesta página',
       notAvailable: 'Esta página não está disponível em {{lang}} ainda.',
       viewAvailableVersion: 'Ver versão disponível',

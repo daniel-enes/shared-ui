@@ -1,11 +1,20 @@
+<a
+  class="docs-skip-link"
+  href="#main-content"
+  [attr.inert]="mobileNavigationOpen() ? '' : null"
+  (click)="focusMainContent($event)"
+>
+  {{ 'common.skipToContent' | transloco }}
+</a>
+
 <header class="docs-header">
   <div class="docs-header__container">
-      <a
-        class="docs-header__brand"
-        [routerLink]="linkForHome()"
-        aria-label="shared-ui"
-        [attr.inert]="mobileNavigationOpen() ? '' : null"
-      >
+    <a
+      class="docs-header__brand"
+      [routerLink]="linkForHome()"
+      aria-label="shared-ui"
+      [attr.inert]="mobileNavigationOpen() ? '' : null"
+    >
       <img
         class="docs-header__logo docs-header__logo--light"
         src="assets/images/shared-ui-logo.svg"
@@ -25,49 +34,58 @@
     </a>
 
     <div class="docs-header__actions">
+      <nav class="docs-header__nav" [attr.inert]="mobileNavigationOpen() ? '' : null">
+        <app-lang-switch />
+        <app-theme-toggle />
+      </nav>
+
       <button
-        #mobileNavigationToggle
+        #navigationToggle
         type="button"
         class="docs-header__menu-toggle"
-        [attr.aria-label]="(mobileNavigationOpen() ? 'common.closeNavigation' : 'common.openNavigation') | transloco"
-        [attr.aria-expanded]="mobileNavigationOpen()"
+        [attr.aria-label]="(
+          isDesktop()
+            ? (desktopSidebarCollapsed() ? 'common.expandSidebar' : 'common.collapseSidebar')
+            : (mobileNavigationOpen() ? 'common.closeNavigation' : 'common.openNavigation')
+        ) | transloco"
+        [attr.aria-expanded]="isDesktop() ? !desktopSidebarCollapsed() : mobileNavigationOpen()"
         aria-controls="docs-sidebar"
-        (click)="toggleMobileNavigation()"
+        (click)="toggleNavigation()"
       >
-        @if (mobileNavigationOpen()) {
+        @if (isDesktop()) {
+          @if (desktopSidebarCollapsed()) {
+            <i class="bi bi-chevron-right" aria-hidden="true"></i>
+          } @else {
+            <i class="bi bi-chevron-left" aria-hidden="true"></i>
+          }
+        } @else if (mobileNavigationOpen()) {
           <i class="bi bi-x-lg" aria-hidden="true"></i>
         } @else {
           <i class="bi bi-list" aria-hidden="true"></i>
         }
       </button>
-
-      <nav class="docs-header__nav" [attr.inert]="mobileNavigationOpen() ? '' : null">
-        <app-lang-switch />
-        <app-theme-toggle />
-      </nav>
     </div>
   </div>
 </header>
 
 <div class="docs-body">
-
-  <button
-    type="button"
+  <div
     class="docs-sidebar-backdrop"
     aria-hidden="true"
-    tabindex="-1"
     [hidden]="!mobileNavigationOpen()"
     (click)="closeMobileNavigation()"
-  ></button>
+  ></div>
 
   <app-sidebar-nav
     [mobileOpen]="mobileNavigationOpen()"
+    [desktopCollapsed]="isDesktop() && desktopSidebarCollapsed()"
     (closeRequested)="closeMobileNavigation()"
   />
 
   <main
     class="docs-content"
     id="main-content"
+    tabindex="-1"
     [attr.inert]="mobileNavigationOpen() ? '' : null"
   >
     <div [hidden]="pageAvailability() !== null">

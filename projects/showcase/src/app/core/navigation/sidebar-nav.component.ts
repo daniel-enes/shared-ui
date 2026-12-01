@@ -34,6 +34,9 @@ const ACTIVE_LINK_MATCH_OPTIONS: IsActiveMatchOptions = {
   selector: 'app-sidebar-nav',
   imports: [RouterLink, RouterLinkActive, TranslocoPipe],
   standalone: true,
+  host: {
+    '[class.docs-sidebar--desktop-collapsed]': 'desktopCollapsed()',
+  },
   styleUrl: './sidebar-nav.component.scss',
   templateUrl: './sidebar-nav.component.html',
 })
@@ -49,6 +52,8 @@ export class SidebarNavComponent {
 
   readonly mobileOpen = input(false);
 
+  readonly desktopCollapsed = input(false);
+
   readonly closeRequested = output<void>();
 
   readonly expandedGroups = signal<Record<string, boolean>>({});
@@ -60,7 +65,7 @@ export class SidebarNavComponent {
     { initialValue: this.transloco.getActiveLang() }
   );
 
-  private readonly elementRef = inject(ElementRef<HTMLElement>);
+  private readonly elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
 
   private readonly document = inject(DOCUMENT);
 
@@ -96,6 +101,11 @@ export class SidebarNavComponent {
     );
 
     (activeLink ?? firstGroup)?.focus();
+  }
+
+  containsFocus(): boolean {
+
+    return this.elementRef.nativeElement.contains(this.document.activeElement);
   }
 
   isExpanded(item: NavItem): boolean {

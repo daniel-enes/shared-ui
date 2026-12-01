@@ -8,6 +8,8 @@
     "navigation": "Navegação principal",
     "openNavigation": "Abrir navegação",
     "closeNavigation": "Fechar navegação",
+    "expandSidebar": "Expandir barra lateral",
+    "collapseSidebar": "Recolher barra lateral",
     "expand": "Expandir",
     "collapse": "Recolher",
     "onThisPage": "Nesta página",
