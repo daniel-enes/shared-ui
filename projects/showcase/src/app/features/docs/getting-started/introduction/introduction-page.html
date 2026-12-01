@@ -7,7 +7,7 @@
 
   <section class="doc-section" id="overview">
     <h2>{{ 'getting-started.introduction.overviewTitle' | transloco }}</h2>
-    <p [innerHTML]="'getting-started.introduction.overviewText' | transloco"></p>
+    <p><strong>shared-ui</strong> {{ 'getting-started.introduction.overviewText' | transloco }}</p>
   </section>
 
   <section class="doc-section" id="when-to-use">
@@ -21,7 +21,13 @@
 
   <section class="doc-section" id="next-steps">
     <h2>{{ 'getting-started.introduction.nextStepsTitle' | transloco }}</h2>
-    <p [innerHTML]="'getting-started.introduction.nextStepsText' | transloco"></p>
+    <p>
+      {{ 'getting-started.introduction.nextStepsBeforeLink' | transloco }}
+      <a [routerLink]="['/', currentLang(), 'docs', 'getting-started', 'installation']">
+        {{ 'getting-started.introduction.installationLink' | transloco }}
+      </a>
+      {{ 'getting-started.introduction.nextStepsAfterLink' | transloco }}
+    </p>
   </section>
 
 </article>

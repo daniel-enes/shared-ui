@@ -32,15 +32,22 @@
 
 <div class="docs-body">
 
-  <aside class="docs-sidebar" aria-label="Main navigation">
+  <aside class="docs-sidebar" [attr.aria-label]="'common.navigation' | transloco">
     <app-sidebar-nav />
   </aside>
 
   <main class="docs-content" id="main-content">
-    <router-outlet />
+    @if (pageAvailability(); as availability) {
+      <app-not-translated-notice
+        [availableLang]="availability.availableLang"
+        [availableLangLabel]="langLabel(availability.availableLang)"
+      />
+    } @else {
+      <router-outlet />
+    }
   </main>
 
-  <aside class="docs-toc" aria-label="On this page">
+  <aside class="docs-toc" [attr.aria-label]="'common.onThisPage' | transloco">
     <app-page-toc />
   </aside>
 

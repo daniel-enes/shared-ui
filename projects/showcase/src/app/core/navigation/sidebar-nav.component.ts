@@ -1,14 +1,14 @@
 import { Component, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 
-import { TranslocoService } from '@jsverse/transloco';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { toSignal } from '@angular/core/rxjs-interop';
 
 import { NAV_ITEMS, type NavItem } from './nav-items';
 
 @Component({
   selector: 'app-sidebar-nav',
-  imports: [RouterLink, RouterLinkActive],
+  imports: [RouterLink, RouterLinkActive, TranslocoPipe],
   standalone: true,
   styleUrl: './sidebar-nav.component.scss',
   templateUrl: './sidebar-nav.component.html',

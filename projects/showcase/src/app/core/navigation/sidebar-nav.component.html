@@ -1,10 +1,14 @@
-<aside class="docs-sidebar" [class.docs-sidebar--collapsed]="isCollapsed" aria-label="Main navigation">
+<aside
+  class="docs-sidebar"
+  [class.docs-sidebar--collapsed]="isCollapsed"
+  [attr.aria-label]="'common.navigation' | transloco"
+>
 
   <button
     type="button"
     class="docs-sidebar__collapse"
     (click)="toggleCollapse()"
-    [attr.aria-label]="isCollapsed ? 'Expand' : 'Collapse'"
+    [attr.aria-label]="(isCollapsed ? 'common.expand' : 'common.collapse') | transloco"
     [attr.aria-expanded]="!isCollapsed"
   >
     <span class="docs-sidebar__collapse__icon" aria-hidden="true">

@@ -6,7 +6,7 @@
   </header>
 
   <section class="doc-section" id="when-to-use">
-    <h2>When to use</h2>
+    <h2>{{ 'common.whenToUse' | transloco }}</h2>
     <p>{{ 'components.uiButtonLink.whenToUse' | transloco }}</p>
   </section>
 
@@ -20,7 +20,7 @@
   <section class="doc-section" id="code">
     <h2>{{ 'components.uiButtonLink.codeExample' | transloco }}</h2>
     <pre><code class="language-html">&lt;ui-button-link [routerLink]="&quot;/en/docs/getting-started/introduction&quot;">
-  Go to introduction
+  {{ 'getting-started.introduction.title' | transloco }}
 &lt;/ui-button-link></code></pre>
   </section>
 
@@ -29,10 +29,10 @@
     <table class="props-table">
       <thead>
         <tr>
-          <th>Property</th>
-          <th>Type</th>
-          <th>Default</th>
-          <th>Description</th>
+          <th>{{ 'common.property' | transloco }}</th>
+          <th>{{ 'common.type' | transloco }}</th>
+          <th>{{ 'common.default' | transloco }}</th>
+          <th>{{ 'common.description' | transloco }}</th>
         </tr>
       </thead>
       <tbody>
@@ -55,7 +55,7 @@
   <section class="doc-section" id="accessibility">
     <h2>{{ 'components.uiButtonLink.accessibility' | transloco }}</h2>
     <ul>
-      <li [innerHTML]="'components.uiButtonLink.a11yItem1' | transloco"></li>
+      <li>{{ 'components.uiButtonLink.a11yItem1' | transloco }}</li>
       <li>{{ 'components.uiButtonLink.a11yItem2' | transloco }}</li>
       <li>{{ 'components.uiButtonLink.a11yItem3' | transloco }}</li>
     </ul>

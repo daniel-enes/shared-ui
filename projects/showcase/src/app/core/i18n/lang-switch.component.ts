@@ -1,12 +1,12 @@
 import { Component, inject, signal } from '@angular/core';
 
 import { Router } from '@angular/router';
-import { TranslocoService } from '@jsverse/transloco';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { toSignal } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-lang-switch',
-  imports: [],
+  imports: [TranslocoPipe],
   standalone: true,
   styleUrl: './lang-switch.component.scss',
   templateUrl: './lang-switch.component.html',

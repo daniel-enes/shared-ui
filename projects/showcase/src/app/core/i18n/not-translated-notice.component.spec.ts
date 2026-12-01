@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { Router, ActivatedRoute } from '@angular/router';
+import { Router } from '@angular/router';
 import { TranslocoService } from '@jsverse/transloco';
 
 import { NotTranslatedNoticeComponent } from './not-translated-notice.component';
@@ -48,7 +48,6 @@ describe('NotTranslatedNoticeComponent', () => {
       imports: [NotTranslatedNoticeComponent],
       providers: [
         { provide: Router, useValue: router },
-        { provide: ActivatedRoute, useValue: { snapshot: { paramMap: { get: () => 'en' } } } },
         { provide: TranslocoService, useValue: mockTransloco.transloco },
       ],
     });

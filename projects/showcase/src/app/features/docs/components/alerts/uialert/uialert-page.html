@@ -6,7 +6,7 @@
   </header>
 
   <section class="doc-section" id="when-to-use">
-    <h2>When to use</h2>
+    <h2>{{ 'common.whenToUse' | transloco }}</h2>
     <p>{{ 'components.uiAlert.whenToUse' | transloco }}</p>
   </section>
 
@@ -35,8 +35,8 @@
   <section class="doc-section" id="code">
     <h2>{{ 'components.uiAlert.codeExample' | transloco }}</h2>
     <pre><code class="language-html">&lt;ui-alert
-  [title]="&quot;Success&quot;"
-  [message]="&quot;Your changes have been saved successfully.&quot;"
+  [title]="&quot;{{ 'components.uiAlert.demoSuccess' | transloco }}&quot;"
+  [message]="&quot;{{ 'components.uiAlert.demoSuccessText' | transloco }}&quot;"
   [variant]="&quot;success&quot;"
   [visible]="true"
   [dismissible]="true"
@@ -49,10 +49,10 @@
     <table class="props-table">
       <thead>
         <tr>
-          <th>Property</th>
-          <th>Type</th>
-          <th>Default</th>
-          <th>Description</th>
+          <th>{{ 'common.property' | transloco }}</th>
+          <th>{{ 'common.type' | transloco }}</th>
+          <th>{{ 'common.default' | transloco }}</th>
+          <th>{{ 'common.description' | transloco }}</th>
         </tr>
       </thead>
       <tbody>
@@ -95,8 +95,8 @@
     <table class="props-table">
       <thead>
         <tr>
-          <th>Event</th>
-          <th>Description</th>
+          <th>{{ 'common.event' | transloco }}</th>
+          <th>{{ 'common.description' | transloco }}</th>
         </tr>
       </thead>
       <tbody>
@@ -112,7 +112,7 @@
     <h2>{{ 'components.uiAlert.accessibility' | transloco }}</h2>
     <ul>
       <li>{{ 'components.uiAlert.a11yItem1' | transloco }}</li>
-      <li [innerHTML]="'components.uiAlert.a11yItem2' | transloco"></li>
+      <li>{{ 'components.uiAlert.a11yItem2' | transloco }}</li>
       <li>{{ 'components.uiAlert.a11yItem3' | transloco }}</li>
     </ul>
   </section>

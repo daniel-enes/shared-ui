@@ -1,6 +1,6 @@
+import { DOCUMENT } from '@angular/common';
 import { inject, Injectable } from '@angular/core';
 
-import { fromEvent } from 'rxjs';
 import { NavigationEnd, Router } from '@angular/router';
 import { filter } from 'rxjs/operators';
 import { TranslocoService } from '@jsverse/transloco';
@@ -12,12 +12,9 @@ export class LangSyncService {
 
   private readonly router = inject(Router);
   private readonly transloco = inject(TranslocoService);
+  private readonly document = inject(DOCUMENT);
 
   constructor() {
-
-    fromEvent(window, 'popstate').subscribe(() => {
-      this.syncLangFromUrl();
-    });
 
     this.router.events.pipe(
       filter((event): event is NavigationEnd => event instanceof NavigationEnd)
@@ -63,9 +60,7 @@ export class LangSyncService {
 
   private updateDocumentLang(lang: string): void {
 
-    if (typeof document !== 'undefined') {
-      document.documentElement.lang = lang;
-    }
+    this.document.documentElement.lang = lang;
   }
 
 }

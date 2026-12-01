@@ -6,7 +6,7 @@
   </header>
 
   <section class="doc-section" id="when-to-use">
-    <h2>When to use</h2>
+    <h2>{{ 'common.whenToUse' | transloco }}</h2>
     <p>{{ 'components.formTextarea.whenToUse' | transloco }}</p>
   </section>
 
@@ -14,7 +14,11 @@
     <h2>{{ 'components.formTextarea.demonstration' | transloco }}</h2>
     <div class="demo">
       <label class="form-label">{{ 'components.formTextarea.demoDescription' | transloco }}</label>
-      <textarea class="form-control" rows="4" placeholder="{{ 'components.formTextarea.demoDescriptionPlaceholder' | transloco }}"></textarea>
+      <textarea
+        class="form-control"
+        rows="4"
+        [placeholder]="'components.formTextarea.demoDescriptionPlaceholder' | transloco"
+      ></textarea>
     </div>
   </section>
 
@@ -22,8 +26,8 @@
     <h2>{{ 'components.formTextarea.codeExample' | transloco }}</h2>
     <pre><code class="language-html">&lt;ui-form-textarea
   [field]="form.description"
-  label="Description"
-  placeholder="Enter details..."
+  label="{{ 'components.formTextarea.demoDescription' | transloco }}"
+  placeholder="{{ 'components.formTextarea.demoDescriptionPlaceholder' | transloco }}"
   fieldName="description">
 &lt;/ui-form-textarea></code></pre>
   </section>
@@ -33,17 +37,17 @@
     <table class="props-table">
       <thead>
         <tr>
-          <th>Property</th>
-          <th>Type</th>
-          <th>Default</th>
-          <th>Description</th>
+          <th>{{ 'common.property' | transloco }}</th>
+          <th>{{ 'common.type' | transloco }}</th>
+          <th>{{ 'common.default' | transloco }}</th>
+          <th>{{ 'common.description' | transloco }}</th>
         </tr>
       </thead>
       <tbody>
         <tr>
           <td><code>field</code></td>
           <td>FieldTree&lt;string&gt;</td>
-          <td>Required</td>
+          <td>{{ 'common.required' | transloco }}</td>
           <td>{{ 'components.formTextarea.propField' | transloco }}</td>
         </tr>
         <tr>
@@ -71,8 +75,8 @@
   <section class="doc-section" id="accessibility">
     <h2>{{ 'components.formTextarea.accessibility' | transloco }}</h2>
     <ul>
-      <li [innerHTML]="'components.formTextarea.a11yItem1' | transloco"></li>
-      <li [innerHTML]="'components.formTextarea.a11yItem2' | transloco"></li>
+      <li>{{ 'components.formTextarea.a11yItem1' | transloco }}</li>
+      <li>{{ 'components.formTextarea.a11yItem2' | transloco }}</li>
     </ul>
   </section>
 

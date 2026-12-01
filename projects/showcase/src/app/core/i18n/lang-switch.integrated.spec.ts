@@ -1,63 +1,71 @@
+import { Location } from '@angular/common';
+import { Component, Injectable } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { Router, NavigationEnd } from '@angular/router';
-import { RouterTestingModule } from '@angular/router/testing';
-import { Subject } from 'rxjs';
-import { TranslocoService, TranslocoModule } from '@jsverse/transloco';
+import { NavigationEnd, Router } from '@angular/router';
+import { RouterTestingHarness, RouterTestingModule } from '@angular/router/testing';
+import {
+  provideTransloco,
+  TranslocoLoader,
+  TranslocoService,
+} from '@jsverse/transloco';
+import { firstValueFrom, filter, of, take } from 'rxjs';
 
 import { LangSyncService } from './lang-sync.service';
 import { LangSwitchComponent } from './lang-switch.component';
 
-function createMockTransloco(): { transloco: any; langChanges$: Subject<string>; setActiveLangCalls: string[] } {
+@Component({
+  standalone: true,
+  template: '<p>documentation route content</p>',
+})
+class TestDocumentationPageComponent {}
 
-  const langChanges$ = new Subject<string>();
-  const setActiveLangCalls: string[] = [];
+@Injectable()
+class TestTranslocoLoader implements TranslocoLoader {
 
-  const transloco: any = {
-    getActiveLang: () => 'en',
-    setActiveLang: (lang: string) => {
-      setActiveLangCalls.push(lang);
-      langChanges$.next(lang);
-    },
-    langChanges$,
-  };
+  getTranslation(_lang: string) {
 
-  return { transloco, langChanges$, setActiveLangCalls };
+    return of({});
+  }
+
 }
 
 describe('Language switch integrated flow', () => {
 
-  let router: any;
-  let transloco: any;
-  let eventsSubject: Subject<any>;
-  let setActiveLangCalls: string[];
+  let router: Router;
+  let transloco: TranslocoService;
+  let location: Location;
 
-  beforeEach(() => {
-    eventsSubject = new Subject<any>();
+  beforeEach(async () => {
 
-    const mockTransloco = createMockTransloco();
-    transloco = mockTransloco.transloco;
-    setActiveLangCalls = mockTransloco.setActiveLangCalls;
-
-    TestBed.configureTestingModule({
+    await TestBed.configureTestingModule({
       imports: [
         RouterTestingModule.withRoutes([
-          { path: ':lang', children: [] }
+          {
+            path: ':lang/docs/getting-started/introduction',
+            component: TestDocumentationPageComponent,
+          },
         ]),
-        TranslocoModule
+        LangSwitchComponent,
       ],
       providers: [
         LangSyncService,
-        { provide: TranslocoService, useValue: transloco },
-        { provide: Router, useValue: {
-          url: '/en/docs/getting-started/introduction',
-          navigated: true,
-          events: eventsSubject.asObservable(),
-          navigateByUrl: (target: string) => { /* no-op */ }
-        } as any }
+        provideTransloco({
+          config: {
+            availableLangs: ['en', 'pt-BR'],
+            defaultLang: 'en',
+            fallbackLang: 'en',
+            reRenderOnLangChange: true,
+            prodMode: true,
+          },
+          loader: TestTranslocoLoader,
+        }),
       ],
-    });
+    }).compileComponents();
 
     router = TestBed.inject(Router);
+    transloco = TestBed.inject(TranslocoService);
+    location = TestBed.inject(Location);
+    TestBed.inject(LangSyncService);
   });
 
   afterEach(() => {
@@ -65,38 +73,65 @@ describe('Language switch integrated flow', () => {
     document.documentElement.lang = '';
   });
 
-  it('should switch language preserving route path', () => {
-    const navigateCalls: string[] = [];
-    router.navigateByUrl = (target: string) => { navigateCalls.push(target); };
+  it('switches language and restores it through real router history navigation', async () => {
+
+    const harness = await RouterTestingHarness.create('/en/docs/getting-started/introduction');
+
+    expect(router.url).toBe('/en/docs/getting-started/introduction');
+    expect(harness.routeNativeElement?.textContent).toContain('documentation route content');
+    expect(transloco.getActiveLang()).toBe('en');
+    expect(document.documentElement.lang).toBe('en');
 
     const fixture = TestBed.createComponent(LangSwitchComponent);
-    const switchComponent = fixture.componentInstance;
+    fixture.detectChanges();
 
-    switchComponent.setLang('pt-BR');
+    const navigationToPortuguese = firstValueFrom(
+      router.events.pipe(
+        filter((event): event is NavigationEnd => event instanceof NavigationEnd),
+        take(1)
+      )
+    );
+    const portugueseLanguageChange = firstValueFrom(
+      transloco.langChanges$.pipe(
+        filter((lang) => lang === 'pt-BR'),
+        take(1)
+      )
+    );
 
-    expect(navigateCalls).toContain('/pt-BR/docs/getting-started/introduction');
-  });
+    (fixture.nativeElement.querySelector('.lang-switch__trigger') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    (fixture.nativeElement.querySelectorAll('.lang-switch__item')[1] as HTMLButtonElement).click();
 
-  it('should sync transloco and document.lang after navigation to new language', () => {
-    eventsSubject.next(new NavigationEnd(1, '/pt-BR/docs/getting-started/installation', '/pt-BR/docs/getting-started/installation'));
+    await Promise.all([navigationToPortuguese, portugueseLanguageChange]);
+    fixture.detectChanges();
 
-    expect(setActiveLangCalls).toContain('pt-BR');
+    expect(router.url).toBe('/pt-BR/docs/getting-started/introduction');
+    expect(transloco.getActiveLang()).toBe('pt-BR');
     expect(document.documentElement.lang).toBe('pt-BR');
+
+    const navigationBack = firstValueFrom(
+      router.events.pipe(
+        filter((event): event is NavigationEnd => event instanceof NavigationEnd),
+        take(1)
+      )
+    );
+    const englishLanguageChange = firstValueFrom(
+      transloco.langChanges$.pipe(
+        filter((lang) => lang === 'en'),
+        take(1)
+      )
+    );
+
+    location.back();
+
+    await Promise.all([navigationBack, englishLanguageChange]);
+    harness.detectChanges();
+
+    expect(router.url).toBe('/en/docs/getting-started/introduction');
+    expect(transloco.getActiveLang()).toBe('en');
+    expect(document.documentElement.lang).toBe('en');
+
+    fixture.destroy();
   });
 
-  it('should sync on browser back/forward (popstate)', () => {
-    router.url = '/pt-BR/docs/getting-started/configuration';
-
-    window.dispatchEvent(new PopStateEvent('popstate'));
-
-    expect(setActiveLangCalls).toContain('pt-BR');
-    expect(document.documentElement.lang).toBe('pt-BR');
-  });
-
-  it('should ignore unsupported language', () => {
-    eventsSubject.next(new NavigationEnd(1, '/fr/docs/getting-started/introduction', '/fr/docs/getting-started/introduction'));
-
-    expect(setActiveLangCalls).not.toContain('fr');
-    expect(document.documentElement.lang).toBe('');
-  });
 });

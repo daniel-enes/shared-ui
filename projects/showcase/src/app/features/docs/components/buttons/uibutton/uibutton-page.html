@@ -6,7 +6,7 @@
   </header>
 
   <section class="doc-section" id="when-to-use">
-    <h2>When to use</h2>
+    <h2>{{ 'common.whenToUse' | transloco }}</h2>
     <p>{{ 'components.uiButton.whenToUse' | transloco }}</p>
   </section>
 
@@ -23,7 +23,7 @@
   <section class="doc-section" id="code">
     <h2>{{ 'components.uiButton.codeExample' | transloco }}</h2>
     <pre><code class="language-html">&lt;ui-button variant="primary" (click)="onClick()">
-  Click me
+  {{ 'components.uiButton.codeButtonText' | transloco }}
 &lt;/ui-button></code></pre>
   </section>
 
@@ -32,10 +32,10 @@
     <table class="props-table">
       <thead>
         <tr>
-          <th>Property</th>
-          <th>Type</th>
-          <th>Default</th>
-          <th>Description</th>
+          <th>{{ 'common.property' | transloco }}</th>
+          <th>{{ 'common.type' | transloco }}</th>
+          <th>{{ 'common.default' | transloco }}</th>
+          <th>{{ 'common.description' | transloco }}</th>
         </tr>
       </thead>
       <tbody>
@@ -66,8 +66,8 @@
     <table class="props-table">
       <thead>
         <tr>
-          <th>Event</th>
-          <th>Description</th>
+          <th>{{ 'common.event' | transloco }}</th>
+          <th>{{ 'common.description' | transloco }}</th>
         </tr>
       </thead>
       <tbody>
@@ -84,7 +84,7 @@
     <ul>
       <li>{{ 'components.uiButton.a11yItem1' | transloco }}</li>
       <li>{{ 'components.uiButton.a11yItem2' | transloco }}</li>
-      <li [innerHTML]="'components.uiButton.a11yItem3' | transloco"></li>
+      <li>{{ 'components.uiButton.a11yItem3' | transloco }}</li>
     </ul>
   </section>
 

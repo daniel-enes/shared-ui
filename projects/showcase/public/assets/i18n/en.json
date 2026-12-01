@@ -5,7 +5,17 @@
     "language": "Language",
     "english": "English",
     "portuguese": "Português",
+    "navigation": "Main navigation",
+    "expand": "Expand",
+    "collapse": "Collapse",
     "onThisPage": "On this page",
+    "whenToUse": "When to use",
+    "property": "Property",
+    "type": "Type",
+    "default": "Default",
+    "required": "Required",
+    "description": "Description",
+    "event": "Event",
     "notAvailable": "This page is not available in {{lang}} yet.",
     "viewAvailableVersion": "View available version",
     "home": "Home",
@@ -48,13 +58,14 @@
       "title": "Introduction",
       "description": "Learn about shared-ui, an accessible component library for Angular 22.",
       "overviewTitle": "Overview",
-      "overviewText": "<strong>shared-ui</strong> is an accessible component library for Angular 22, built with Signals, Signal Forms, and standalone components. It follows WCAG 2.2 AA guidelines and provides form components, buttons, alerts, and more.",
+      "overviewText": "is an accessible component library for Angular 22, built with Signals, Signal Forms, and standalone components. It follows WCAG 2.2 AA guidelines and provides form components, buttons, alerts, and more.",
       "whenToUseTitle": "When to use",
       "whenToUseItem1": "You need accessible UI components for Angular 22 applications.",
       "whenToUseItem2": "You want a lightweight library based on Bootstrap CSS (without Bootstrap JavaScript).",
       "whenToUseItem3": "You prefer Signals and modern Angular APIs.",
       "nextStepsTitle": "Next steps",
-      "nextStepsText": "Explore the <a routerLink=\"../installation\">Installation</a> guide to start using shared-ui in your project.",
+      "nextStepsBeforeLink": "Explore the",
+      "nextStepsAfterLink": "guide to start using shared-ui in your project.",
       "installationLink": "Installation"
     },
     "installation": {
@@ -70,13 +81,13 @@
       "bootstrapCss": "node_modules/bootstrap/dist/css/bootstrap.min.css",
       "bootstrapIcons": "node_modules/bootstrap-icons/font/bootstrap-icons.css",
       "stylesScss": "src/styles.scss",
-      "bootstrapJsText": "Bootstrap JavaScript is <strong>not</strong> required and should not be added."
+      "bootstrapJsText": "Bootstrap JavaScript is not required and should not be added."
     },
     "configuration": {
       "title": "Configuration",
       "description": "Configure shared-ui for your Angular application.",
       "formContextTitle": "Form context",
-      "formContextText": "To use form components such as <code>ui-form-input</code>, provide the <code>FormContextDirective</code> in your component imports and add it to the component's <code>imports</code> array.",
+      "formContextText": "To use form components such as ui-form-input, provide FormContextDirective in your component imports and add it to the component's imports array.",
       "uniqueIdTitle": "Unique ID service",
       "uniqueIdText": "shared-ui generates unique IDs for form fields automatically. No additional configuration is required."
     },
@@ -119,7 +130,7 @@
       "eventDismissed": "Emitted when the alert is dismissed.",
       "accessibility": "Accessibility",
       "a11yItem1": "Receives programmatic focus when it appears.",
-      "a11yItem2": "Uses <code>role=\"alert\"</code> for screen readers.",
+      "a11yItem2": "Uses role=\"alert\" for screen readers.",
       "a11yItem3": "Dismiss button is keyboard accessible."
     },
     "uiButton": {
@@ -131,6 +142,7 @@
       "demoSecondary": "Secondary",
       "demoOutline": "Outline",
       "demoDanger": "Danger",
+      "codeButtonText": "Click me",
       "codeExample": "Code example",
       "inputs": "Inputs",
       "propVariant": "Visual variant of the button.",
@@ -141,7 +153,7 @@
       "accessibility": "Accessibility",
       "a11yItem1": "Keyboard activatable (Enter, Space).",
       "a11yItem2": "Visible focus indicator.",
-      "a11yItem3": "Disabled state communicated via <code>aria-disabled</code>."
+      "a11yItem3": "Disabled state communicated via aria-disabled."
     },
     "uiButtonLink": {
       "title": "UiButtonLink",
@@ -154,7 +166,7 @@
       "propRouterLink": "Router link target.",
       "propTarget": "Link target.",
       "accessibility": "Accessibility",
-      "a11yItem1": "Rendered as an <code>&lt;a&gt;</code> element.",
+      "a11yItem1": "Rendered as an anchor element.",
       "a11yItem2": "Keyboard navigable.",
       "a11yItem3": "Visible focus indicator."
     },
@@ -174,9 +186,9 @@
       "propDescriptionItems": "List of description items.",
       "propPlaceholder": "Input placeholder.",
       "accessibility": "Accessibility",
-      "a11yItem1": "Associated <code>&lt;label&gt;</code> via <code>for</code> attribute.",
-      "a11yItem2": "Description linked via <code>aria-describedby</code>.",
-      "a11yItem3": "Error state uses <code>aria-invalid=\"true\"</code>."
+      "a11yItem1": "Associated label element via its for attribute.",
+      "a11yItem2": "Description linked via aria-describedby.",
+      "a11yItem3": "Error state uses aria-invalid=\"true\"."
     },
     "formTextarea": {
       "title": "FormTextarea",
@@ -192,8 +204,8 @@
       "propDescription": "Field description text.",
       "propRows": "Number of text rows.",
       "accessibility": "Accessibility",
-      "a11yItem1": "Associated <code>&lt;label&gt;</code> via <code>for</code> attribute.",
-      "a11yItem2": "Description linked via <code>aria-describedby</code>."
+      "a11yItem1": "Associated label element via its for attribute.",
+      "a11yItem2": "Description linked via aria-describedby."
     },
     "formSelect": {
       "title": "FormSelect",

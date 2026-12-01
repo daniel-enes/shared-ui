@@ -5,7 +5,17 @@
     "language": "Idioma",
     "english": "Inglês",
     "portuguese": "Português",
+    "navigation": "Navegação principal",
+    "expand": "Expandir",
+    "collapse": "Recolher",
     "onThisPage": "Nesta página",
+    "whenToUse": "Quando usar",
+    "property": "Propriedade",
+    "type": "Tipo",
+    "default": "Padrão",
+    "required": "Obrigatório",
+    "description": "Descrição",
+    "event": "Evento",
     "notAvailable": "Esta página não está disponível em {{lang}} ainda.",
     "viewAvailableVersion": "Ver versão disponível",
     "home": "Início",
@@ -48,13 +58,14 @@
       "title": "Introdução",
       "description": "Conheça a shared-ui, uma biblioteca de componentes acessível para Angular 22.",
       "overviewTitle": "Visão geral",
-      "overviewText": "<strong>shared-ui</strong> é uma biblioteca de componentes acessível para Angular 22, construída com Signals, Signal Forms e componentes standalone. Ela segue as diretrizes WCAG 2.2 AA e fornece componentes de formulário, botões, alertas e muito mais.",
+      "overviewText": "é uma biblioteca de componentes acessível para Angular 22, construída com Signals, Signal Forms e componentes standalone. Ela segue as diretrizes WCAG 2.2 AA e fornece componentes de formulário, botões, alertas e muito mais.",
       "whenToUseTitle": "Quando usar",
       "whenToUseItem1": "Você precisa de componentes de UI acessíveis para aplicações Angular 22.",
       "whenToUseItem2": "Você deseja uma biblioteca leve baseada em Bootstrap CSS (sem Bootstrap JavaScript).",
       "whenToUseItem3": "Você prefere Signals e APIs modernas do Angular.",
       "nextStepsTitle": "Próximos passos",
-      "nextStepsText": "Explore o <a routerLink=\"../installation\">guia de Instalação</a> para começar a usar a shared-ui no seu projeto.",
+      "nextStepsBeforeLink": "Explore o guia de",
+      "nextStepsAfterLink": "para começar a usar a shared-ui no seu projeto.",
       "installationLink": "Instalação"
     },
     "installation": {
@@ -70,13 +81,13 @@
       "bootstrapCss": "node_modules/bootstrap/dist/css/bootstrap.min.css",
       "bootstrapIcons": "node_modules/bootstrap-icons/font/bootstrap-icons.css",
       "stylesScss": "src/styles.scss",
-      "bootstrapJsText": "O JavaScript do Bootstrap é <strong>não</strong> necessário e não deve ser adicionado."
+      "bootstrapJsText": "O JavaScript do Bootstrap não é necessário e não deve ser adicionado."
     },
     "configuration": {
       "title": "Configuração",
       "description": "Configure a shared-ui para sua aplicação Angular.",
       "formContextTitle": "Contexto de formulário",
-      "formContextText": "Para usar componentes de formulário como <code>ui-form-input</code>, forneça a <code>FormContextDirective</code> nas importações do seu componente e adicione-a ao array <code>imports</code> do componente.",
+      "formContextText": "Para usar componentes de formulário como ui-form-input, forneça FormContextDirective nas importações do seu componente e adicione-a ao array imports do componente.",
       "uniqueIdTitle": "Serviço de ID único",
       "uniqueIdText": "A shared-ui gera IDs únicos para campos de formulário automaticamente. Nenhuma configuração adicional é necessária."
     },
@@ -119,7 +130,7 @@
       "eventDismissed": "Emitido quando o alerta é dispensado.",
       "accessibility": "Acessibilidade",
       "a11yItem1": "Recebe foco programático quando aparece.",
-      "a11yItem2": "Usa <code>role=\"alert\"</code> para leitores de tela.",
+      "a11yItem2": "Usa role=\"alert\" para leitores de tela.",
       "a11yItem3": "Botão de dispensar é acessível por teclado."
     },
     "uiButton": {
@@ -131,6 +142,7 @@
       "demoSecondary": "Secundário",
       "demoOutline": "Contorno",
       "demoDanger": "Perigo",
+      "codeButtonText": "Clique aqui",
       "codeExample": "Exemplo de código",
       "inputs": "Entradas",
       "propVariant": "Variante visual do botão.",
@@ -141,7 +153,7 @@
       "accessibility": "Acessibilidade",
       "a11yItem1": "Ativável por teclado (Enter, Espaço).",
       "a11yItem2": "Indicador de foco visível.",
-      "a11yItem3": "Estado desabilitado comunicado via <code>aria-disabled</code>."
+      "a11yItem3": "Estado desabilitado comunicado via aria-disabled."
     },
     "uiButtonLink": {
       "title": "UiButtonLink",
@@ -154,7 +166,7 @@
       "propRouterLink": "Destino do roteador.",
       "propTarget": "Destino do link.",
       "accessibility": "Acessibilidade",
-      "a11yItem1": "Renderizado como um elemento <code>&lt;a&gt;</code>.",
+      "a11yItem1": "Renderizado como um elemento de âncora.",
       "a11yItem2": "Navegável por teclado.",
       "a11yItem3": "Indicador de foco visível."
     },
@@ -174,9 +186,9 @@
       "propDescriptionItems": "Lista de itens de descrição.",
       "propPlaceholder": "Placeholder de entrada.",
       "accessibility": "Acessibilidade",
-      "a11yItem1": "Rótulo <code>&lt;label&gt;</code> associado via atributo <code>for</code>.",
-      "a11yItem2": "Descrição vinculada via <code>aria-describedby</code>.",
-      "a11yItem3": "Estado de erro usa <code>aria-invalid=\"true\"</code>."
+      "a11yItem1": "Elemento de rótulo associado por meio do atributo for.",
+      "a11yItem2": "Descrição vinculada via aria-describedby.",
+      "a11yItem3": "Estado de erro usa aria-invalid=\"true\"."
     },
     "formTextarea": {
       "title": "FormTextarea",
@@ -192,8 +204,8 @@
       "propDescription": "Texto de descrição do campo.",
       "propRows": "Número de linhas de texto.",
       "accessibility": "Acessibilidade",
-      "a11yItem1": "Rótulo <code>&lt;label&gt;</code> associado via atributo <code>for</code>.",
-      "a11yItem2": "Descrição vinculada via <code>aria-describedby</code>."
+      "a11yItem1": "Elemento de rótulo associado por meio do atributo for.",
+      "a11yItem2": "Descrição vinculada via aria-describedby."
     },
     "formSelect": {
       "title": "FormSelect",

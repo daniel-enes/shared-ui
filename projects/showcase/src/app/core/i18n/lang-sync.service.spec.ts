@@ -71,7 +71,8 @@ describe('LangSyncService', () => {
   });
 
   it('should sync lang after NavigationEnd event', () => {
-    const result = createService('/en/docs/getting-started/introduction', true, 'en');
+    const result = createService('/en/docs/getting-started/introduction', false, 'en');
+    result.router.url = '/pt-BR/docs/components/forms/form-input';
 
     result.eventsSubject.next(new NavigationEnd(1, '/pt-BR/docs/components/forms/form-input', '/pt-BR/docs/components/forms/form-input'));
 
@@ -106,19 +107,11 @@ describe('LangSyncService', () => {
 
   it('should update document.documentElement.lang', () => {
     const result = createService('/en/docs/getting-started/introduction', true, 'en');
+    result.router.url = '/pt-BR/docs/getting-started/installation';
 
     result.eventsSubject.next(new NavigationEnd(1, '/pt-BR/docs/getting-started/installation', '/pt-BR/docs/getting-started/installation'));
 
     expect(document.documentElement.lang).toBe('pt-BR');
   });
 
-  it('should handle popstate event', () => {
-    const result = createService('/en/docs/getting-started/introduction', true, 'en');
-
-    result.router.url = '/pt-BR/docs/getting-started/configuration';
-    window.dispatchEvent(new PopStateEvent('popstate'));
-
-    expect(result.setActiveLangCalls).toContain('pt-BR');
-    expect(document.documentElement.lang).toBe('pt-BR');
-  });
 });

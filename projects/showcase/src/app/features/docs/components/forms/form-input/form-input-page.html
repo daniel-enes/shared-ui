@@ -6,7 +6,7 @@
   </header>
 
   <section class="doc-section" id="when-to-use">
-    <h2>When to use</h2>
+    <h2>{{ 'common.whenToUse' | transloco }}</h2>
     <p>{{ 'components.formInput.whenToUse' | transloco }}</p>
   </section>
 
@@ -14,7 +14,11 @@
     <h2>{{ 'components.formInput.demonstration' | transloco }}</h2>
     <div class="demo">
       <label class="form-label">{{ 'components.formInput.demoUsername' | transloco }}</label>
-      <input type="text" class="form-control" placeholder="{{ 'components.formInput.demoUsernamePlaceholder' | transloco }}" />
+      <input
+        type="text"
+        class="form-control"
+        [placeholder]="'components.formInput.demoUsernamePlaceholder' | transloco"
+      />
       <div class="form-text mt-2">{{ 'components.formInput.demoUsernameDesc' | transloco }}</div>
     </div>
   </section>
@@ -23,9 +27,9 @@
     <h2>{{ 'components.formInput.codeExample' | transloco }}</h2>
     <pre><code class="language-html">&lt;ui-form-input
   [field]="form.username"
-  label="Username"
-  placeholder="Enter your username"
-  description="Use at least 8 characters."
+  label="{{ 'components.formInput.demoUsername' | transloco }}"
+  placeholder="{{ 'components.formInput.demoUsernamePlaceholder' | transloco }}"
+  description="{{ 'components.formInput.demoUsernameDesc' | transloco }}"
   fieldName="username">
 &lt;/ui-form-input></code></pre>
   </section>
@@ -35,17 +39,17 @@
     <table class="props-table">
       <thead>
         <tr>
-          <th>Property</th>
-          <th>Type</th>
-          <th>Default</th>
-          <th>Description</th>
+          <th>{{ 'common.property' | transloco }}</th>
+          <th>{{ 'common.type' | transloco }}</th>
+          <th>{{ 'common.default' | transloco }}</th>
+          <th>{{ 'common.description' | transloco }}</th>
         </tr>
       </thead>
       <tbody>
         <tr>
           <td><code>field</code></td>
           <td>FieldTree&lt;string&gt;</td>
-          <td>Required</td>
+          <td>{{ 'common.required' | transloco }}</td>
           <td>{{ 'components.formInput.propField' | transloco }}</td>
         </tr>
         <tr>
@@ -79,9 +83,9 @@
   <section class="doc-section" id="accessibility">
     <h2>{{ 'components.formInput.accessibility' | transloco }}</h2>
     <ul>
-      <li [innerHTML]="'components.formInput.a11yItem1' | transloco"></li>
-      <li [innerHTML]="'components.formInput.a11yItem2' | transloco"></li>
-      <li [innerHTML]="'components.formInput.a11yItem3' | transloco"></li>
+      <li>{{ 'components.formInput.a11yItem1' | transloco }}</li>
+      <li>{{ 'components.formInput.a11yItem2' | transloco }}</li>
+      <li>{{ 'components.formInput.a11yItem3' | transloco }}</li>
     </ul>
   </section>
 
