@@ -26,8 +26,7 @@
   border-radius: 4px;
 }
 
-.docs-sidebar__collapse:hover,
-.docs-sidebar__collapse:focus {
+.docs-sidebar__collapse:hover {
   background-color: var(--docs-bg-surface);
 }
 
@@ -70,8 +69,7 @@
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-.docs-sidebar__group__title:hover,
-.docs-sidebar__group__title:focus {
+.docs-sidebar__group__title:hover {
   background-color: var(--docs-accent-soft);
   color: var(--docs-accent);
 }
@@ -118,8 +116,7 @@
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-.docs-sidebar__child__title:hover,
-.docs-sidebar__child__title:focus {
+.docs-sidebar__child__title:hover {
   background-color: var(--docs-accent-soft);
   color: var(--docs-accent);
 }
@@ -151,8 +148,7 @@
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-.docs-sidebar__link:hover,
-.docs-sidebar__link:focus {
+.docs-sidebar__link:hover {
   background-color: var(--docs-accent-soft);
   color: var(--docs-accent);
 }
