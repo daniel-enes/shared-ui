@@ -1,8 +1,11 @@
 import { inject, Injectable } from '@angular/core';
 
+import { fromEvent } from 'rxjs';
 import { NavigationEnd, Router } from '@angular/router';
+import { filter } from 'rxjs/operators';
 import { TranslocoService } from '@jsverse/transloco';
-import { filter } from 'rxjs';
+
+const SUPPORTED_LANGS = ['en', 'pt-BR'];
 
 @Injectable({ providedIn: 'root' })
 export class LangSyncService {
@@ -12,30 +15,50 @@ export class LangSyncService {
 
   constructor() {
 
+    fromEvent(window, 'popstate').subscribe(() => {
+      this.syncLangFromUrl();
+    });
+
     this.router.events.pipe(
       filter((event): event is NavigationEnd => event instanceof NavigationEnd)
     ).subscribe(() => {
-      const lang = this.extractLangFromUrl(this.router.url);
-
-      if (lang && lang !== this.transloco.getActiveLang()) {
-        this.transloco.setActiveLang(lang);
-        this.updateDocumentLang(lang);
-      }
+      this.syncLangFromUrl();
     });
 
-    const initialLang = this.extractLangFromUrl(this.router.url);
-
-    if (initialLang) {
-      this.transloco.setActiveLang(initialLang);
-      this.updateDocumentLang(initialLang);
+    if (this.router.navigated) {
+      this.syncLangFromUrl();
     }
+  }
+
+  private syncLangFromUrl(): void {
+
+    const lang = this.extractLangFromUrl(this.router.url);
+
+    if (!lang || !this.isSupported(lang)) {
+      return;
+    }
+
+    if (lang !== this.transloco.getActiveLang()) {
+      this.transloco.setActiveLang(lang);
+    }
+
+    this.updateDocumentLang(lang);
   }
 
   private extractLangFromUrl(url: string): string | null {
 
-    const match = url.match(/^\/([a-z]{2}(?:-[A-Z]{2})?)\//);
+    const match = url.match(/^\/([a-z]{2}(?:-[A-Z]{2})?)\/|^\/([a-z]{2}(?:-[A-Z]{2})?)$/);
 
-    return match ? match[1] : null;
+    if (match) {
+      return match[1] ?? match[2];
+    }
+
+    return null;
+  }
+
+  private isSupported(lang: string): boolean {
+
+    return SUPPORTED_LANGS.includes(lang);
   }
 
   private updateDocumentLang(lang: string): void {

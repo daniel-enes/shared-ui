@@ -11,29 +11,29 @@
   </section>
 
   <section class="doc-section" id="demo">
-    <h2>Demonstration</h2>
+    <h2>{{ 'components.uiAlert.demonstration' | transloco }}</h2>
     <div class="demo">
       <div class="alert alert-success" role="alert">
-        <h4 class="alert-heading">Success</h4>
-        <p>Your changes have been saved successfully.</p>
+        <h4 class="alert-heading">{{ 'components.uiAlert.demoSuccess' | transloco }}</h4>
+        <p>{{ 'components.uiAlert.demoSuccessText' | transloco }}</p>
       </div>
       <div class="alert alert-info mt-3" role="alert">
-        <h4 class="alert-heading">Information</h4>
-        <p>Please review the updated terms of service.</p>
+        <h4 class="alert-heading">{{ 'components.uiAlert.demoInfo' | transloco }}</h4>
+        <p>{{ 'components.uiAlert.demoInfoText' | transloco }}</p>
       </div>
       <div class="alert alert-warning mt-3" role="alert">
-        <h4 class="alert-heading">Warning</h4>
-        <p>Your session will expire in 5 minutes.</p>
+        <h4 class="alert-heading">{{ 'components.uiAlert.demoWarning' | transloco }}</h4>
+        <p>{{ 'components.uiAlert.demoWarningText' | transloco }}</p>
       </div>
       <div class="alert alert-danger mt-3" role="alert">
-        <h4 class="alert-heading">Error</h4>
-        <p>An unexpected error occurred. Please try again.</p>
+        <h4 class="alert-heading">{{ 'components.uiAlert.demoError' | transloco }}</h4>
+        <p>{{ 'components.uiAlert.demoErrorText' | transloco }}</p>
       </div>
     </div>
   </section>
 
   <section class="doc-section" id="code">
-    <h2>Code example</h2>
+    <h2>{{ 'components.uiAlert.codeExample' | transloco }}</h2>
     <pre><code class="language-html">&lt;ui-alert
   [title]="&quot;Success&quot;"
   [message]="&quot;Your changes have been saved successfully.&quot;"
@@ -45,7 +45,7 @@
   </section>
 
   <section class="doc-section" id="inputs">
-    <h2>Inputs</h2>
+    <h2>{{ 'components.uiAlert.inputs' | transloco }}</h2>
     <table class="props-table">
       <thead>
         <tr>
@@ -60,38 +60,38 @@
           <td><code>title</code></td>
           <td>string</td>
           <td>''</td>
-          <td>Alert title.</td>
+          <td>{{ 'components.uiAlert.propTitle' | transloco }}</td>
         </tr>
         <tr>
           <td><code>message</code></td>
           <td>string</td>
           <td>''</td>
-          <td>Alert message.</td>
+          <td>{{ 'components.uiAlert.propMessage' | transloco }}</td>
         </tr>
         <tr>
           <td><code>variant</code></td>
           <td>'success' | 'info' | 'warning' | 'danger'</td>
           <td>'success'</td>
-          <td>Visual variant of the alert.</td>
+          <td>{{ 'components.uiAlert.propVariant' | transloco }}</td>
         </tr>
         <tr>
           <td><code>visible</code></td>
           <td>boolean</td>
           <td>false</td>
-          <td>Whether the alert is visible.</td>
+          <td>{{ 'components.uiAlert.propVisible' | transloco }}</td>
         </tr>
         <tr>
           <td><code>dismissible</code></td>
           <td>boolean</td>
           <td>false</td>
-          <td>Whether the alert can be dismissed.</td>
+          <td>{{ 'components.uiAlert.propDismissible' | transloco }}</td>
         </tr>
       </tbody>
     </table>
   </section>
 
   <section class="doc-section" id="outputs">
-    <h2>Outputs</h2>
+    <h2>{{ 'components.uiAlert.outputs' | transloco }}</h2>
     <table class="props-table">
       <thead>
         <tr>
@@ -102,18 +102,18 @@
       <tbody>
         <tr>
           <td><code>dismissed</code></td>
-          <td>Emitted when the alert is dismissed.</td>
+          <td>{{ 'components.uiAlert.eventDismissed' | transloco }}</td>
         </tr>
       </tbody>
     </table>
   </section>
 
   <section class="doc-section" id="accessibility">
-    <h2>Accessibility</h2>
+    <h2>{{ 'components.uiAlert.accessibility' | transloco }}</h2>
     <ul>
-      <li>Receives programmatic focus when it appears.</li>
-      <li>Uses <code>role="alert"</code> for screen readers.</li>
-      <li>Dismiss button is keyboard accessible.</li>
+      <li>{{ 'components.uiAlert.a11yItem1' | transloco }}</li>
+      <li [innerHTML]="'components.uiAlert.a11yItem2' | transloco"></li>
+      <li>{{ 'components.uiAlert.a11yItem3' | transloco }}</li>
     </ul>
   </section>
 

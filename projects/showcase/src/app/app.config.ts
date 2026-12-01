@@ -4,7 +4,7 @@ import { routes } from './app.routes';
 import { ThemeService } from './core/theme/theme.service';
 import { LangSyncService } from './core/i18n/lang-sync.service';
 import { provideTransloco } from '@jsverse/transloco';
-import { HttpClient } from '@angular/common/http';
+import { provideHttpClient } from '@angular/common/http';
 import { TranslocoHttpLoader } from './core/i18n/transloco-loader';
 
 export const appConfig: ApplicationConfig = {
@@ -13,7 +13,7 @@ export const appConfig: ApplicationConfig = {
     provideRouter(routes),
     ThemeService,
     LangSyncService,
-    HttpClient,
+    provideHttpClient(),
     provideTransloco({
       config: {
         availableLangs: ['en', 'pt-BR'],

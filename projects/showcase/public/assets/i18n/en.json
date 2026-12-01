@@ -46,46 +46,154 @@
   "getting-started": {
     "introduction": {
       "title": "Introduction",
-      "description": "Learn about shared-ui, an accessible component library for Angular 22."
+      "description": "Learn about shared-ui, an accessible component library for Angular 22.",
+      "overviewTitle": "Overview",
+      "overviewText": "<strong>shared-ui</strong> is an accessible component library for Angular 22, built with Signals, Signal Forms, and standalone components. It follows WCAG 2.2 AA guidelines and provides form components, buttons, alerts, and more.",
+      "whenToUseTitle": "When to use",
+      "whenToUseItem1": "You need accessible UI components for Angular 22 applications.",
+      "whenToUseItem2": "You want a lightweight library based on Bootstrap CSS (without Bootstrap JavaScript).",
+      "whenToUseItem3": "You prefer Signals and modern Angular APIs.",
+      "nextStepsTitle": "Next steps",
+      "nextStepsText": "Explore the <a routerLink=\"../installation\">Installation</a> guide to start using shared-ui in your project.",
+      "installationLink": "Installation"
     },
     "installation": {
       "title": "Installation",
-      "description": "Install shared-ui via npm and start using the components."
+      "description": "Install shared-ui via npm and start using the components.",
+      "npmTitle": "Install via npm",
+      "peerDepsTitle": "Peer dependencies",
+      "peerDepsText": "shared-ui requires Angular 22. Make sure the following peer dependencies are installed:",
+      "peerCommon": "@angular/common ^22.3.0",
+      "peerCore": "@angular/core ^22.3.0",
+      "bootstrapTitle": "Bootstrap CSS",
+      "bootstrapText": "shared-ui uses Bootstrap 5 CSS as its visual base. Add Bootstrap CSS to your application styles:",
+      "bootstrapCss": "node_modules/bootstrap/dist/css/bootstrap.min.css",
+      "bootstrapIcons": "node_modules/bootstrap-icons/font/bootstrap-icons.css",
+      "stylesScss": "src/styles.scss",
+      "bootstrapJsText": "Bootstrap JavaScript is <strong>not</strong> required and should not be added."
     },
     "configuration": {
       "title": "Configuration",
-      "description": "Configure shared-ui for your Angular application."
+      "description": "Configure shared-ui for your Angular application.",
+      "formContextTitle": "Form context",
+      "formContextText": "To use form components such as <code>ui-form-input</code>, provide the <code>FormContextDirective</code> in your component imports and add it to the component's <code>imports</code> array.",
+      "uniqueIdTitle": "Unique ID service",
+      "uniqueIdText": "shared-ui generates unique IDs for form fields automatically. No additional configuration is required."
     },
     "accessibility": {
       "title": "Accessibility",
-      "description": "Accessibility guidelines and WCAG 2.2 AA compliance."
+      "description": "Accessibility guidelines and WCAG 2.2 AA compliance.",
+      "wcagTitle": "WCAG 2.2 AA",
+      "wcagText": "All shared-ui components are designed to meet WCAG 2.2 Level AA criteria, including:",
+      "wcagItem1": "Keyboard navigation",
+      "wcagItem2": "Visible focus indicators",
+      "wcagItem3": "Sufficient color contrast",
+      "wcagItem4": "ARIA attributes and landmarks",
+      "wcagItem5": "Reduced motion support",
+      "ariaTitle": "ARIA attributes",
+      "ariaText": "Each component exposes the appropriate ARIA attributes for its role. Refer to the individual component pages for details."
     }
   },
   "components": {
     "uiAlert": {
       "title": "UiAlert",
       "overview": "Display alert messages to users.",
-      "whenToUse": "Use when you need to communicate success, info, warning, or danger messages."
+      "whenToUse": "Use when you need to communicate success, info, warning, or danger messages.",
+      "demonstration": "Demonstration",
+      "demoSuccess": "Success",
+      "demoInfo": "Information",
+      "demoWarning": "Warning",
+      "demoError": "Error",
+      "demoSuccessText": "Your changes have been saved successfully.",
+      "demoInfoText": "Please review the updated terms of service.",
+      "demoWarningText": "Your session will expire in 5 minutes.",
+      "demoErrorText": "An unexpected error occurred. Please try again.",
+      "codeExample": "Code example",
+      "inputs": "Inputs",
+      "propTitle": "Alert title.",
+      "propMessage": "Alert message.",
+      "propVariant": "Visual variant of the alert.",
+      "propVisible": "Whether the alert is visible.",
+      "propDismissible": "Whether the alert can be dismissed.",
+      "outputs": "Outputs",
+      "eventDismissed": "Emitted when the alert is dismissed.",
+      "accessibility": "Accessibility",
+      "a11yItem1": "Receives programmatic focus when it appears.",
+      "a11yItem2": "Uses <code>role=\"alert\"</code> for screen readers.",
+      "a11yItem3": "Dismiss button is keyboard accessible."
     },
     "uiButton": {
       "title": "UiButton",
       "overview": "Primary action button component.",
-      "whenToUse": "Use for main actions in forms and dialogs."
+      "whenToUse": "Use for main actions in forms and dialogs.",
+      "demonstration": "Demonstration",
+      "demoPrimary": "Primary",
+      "demoSecondary": "Secondary",
+      "demoOutline": "Outline",
+      "demoDanger": "Danger",
+      "codeExample": "Code example",
+      "inputs": "Inputs",
+      "propVariant": "Visual variant of the button.",
+      "propSize": "Button size.",
+      "propDisabled": "Whether the button is disabled.",
+      "outputs": "Outputs",
+      "eventClick": "Emitted when the button is clicked.",
+      "accessibility": "Accessibility",
+      "a11yItem1": "Keyboard activatable (Enter, Space).",
+      "a11yItem2": "Visible focus indicator.",
+      "a11yItem3": "Disabled state communicated via <code>aria-disabled</code>."
     },
     "uiButtonLink": {
       "title": "UiButtonLink",
       "overview": "Button styled as a link.",
-      "whenToUse": "Use for secondary actions or navigation."
+      "whenToUse": "Use for secondary actions or navigation.",
+      "demonstration": "Demonstration",
+      "demoButtonLink": "Button link",
+      "codeExample": "Code example",
+      "inputs": "Inputs",
+      "propRouterLink": "Router link target.",
+      "propTarget": "Link target.",
+      "accessibility": "Accessibility",
+      "a11yItem1": "Rendered as an <code>&lt;a&gt;</code> element.",
+      "a11yItem2": "Keyboard navigable.",
+      "a11yItem3": "Visible focus indicator."
     },
     "formInput": {
       "title": "FormInput",
       "overview": "Text input field with validation and description support.",
-      "whenToUse": "Use for single-line text input in forms."
+      "whenToUse": "Use for single-line text input in forms.",
+      "demonstration": "Demonstration",
+      "demoUsername": "Username",
+      "demoUsernamePlaceholder": "Enter your username",
+      "demoUsernameDesc": "Use at least 8 characters.",
+      "codeExample": "Code example",
+      "inputs": "Inputs",
+      "propField": "Signal form field.",
+      "propLabel": "Field label.",
+      "propDescription": "Field description text.",
+      "propDescriptionItems": "List of description items.",
+      "propPlaceholder": "Input placeholder.",
+      "accessibility": "Accessibility",
+      "a11yItem1": "Associated <code>&lt;label&gt;</code> via <code>for</code> attribute.",
+      "a11yItem2": "Description linked via <code>aria-describedby</code>.",
+      "a11yItem3": "Error state uses <code>aria-invalid=\"true\"</code>."
     },
     "formTextarea": {
       "title": "FormTextarea",
       "overview": "Multi-line text input field.",
-      "whenToUse": "Use for longer text input."
+      "whenToUse": "Use for longer text input.",
+      "demonstration": "Demonstration",
+      "demoDescription": "Description",
+      "demoDescriptionPlaceholder": "Enter details...",
+      "codeExample": "Code example",
+      "inputs": "Inputs",
+      "propField": "Signal form field.",
+      "propLabel": "Field label.",
+      "propDescription": "Field description text.",
+      "propRows": "Number of text rows.",
+      "accessibility": "Accessibility",
+      "a11yItem1": "Associated <code>&lt;label&gt;</code> via <code>for</code> attribute.",
+      "a11yItem2": "Description linked via <code>aria-describedby</code>."
     },
     "formSelect": {
       "title": "FormSelect",

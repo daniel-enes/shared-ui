@@ -1,10 +1,10 @@
 <header class="docs-header">
   <div class="docs-header__container">
-    <a
-      class="docs-header__brand"
-      routerLink="/en/docs/getting-started/introduction"
-      aria-label="shared-ui"
-    >
+      <a
+        class="docs-header__brand"
+        [routerLink]="linkForHome()"
+        aria-label="shared-ui"
+      >
       <img
         class="docs-header__logo docs-header__logo--light"
         src="assets/images/shared-ui-logo.svg"

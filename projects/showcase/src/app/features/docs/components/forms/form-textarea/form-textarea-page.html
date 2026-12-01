@@ -11,15 +11,15 @@
   </section>
 
   <section class="doc-section" id="demo">
-    <h2>Demonstration</h2>
+    <h2>{{ 'components.formTextarea.demonstration' | transloco }}</h2>
     <div class="demo">
-      <label class="form-label">Description</label>
-      <textarea class="form-control" rows="4" placeholder="Enter details..."></textarea>
+      <label class="form-label">{{ 'components.formTextarea.demoDescription' | transloco }}</label>
+      <textarea class="form-control" rows="4" placeholder="{{ 'components.formTextarea.demoDescriptionPlaceholder' | transloco }}"></textarea>
     </div>
   </section>
 
   <section class="doc-section" id="code">
-    <h2>Code example</h2>
+    <h2>{{ 'components.formTextarea.codeExample' | transloco }}</h2>
     <pre><code class="language-html">&lt;ui-form-textarea
   [field]="form.description"
   label="Description"
@@ -29,7 +29,7 @@
   </section>
 
   <section class="doc-section" id="inputs">
-    <h2>Inputs</h2>
+    <h2>{{ 'components.formTextarea.inputs' | transloco }}</h2>
     <table class="props-table">
       <thead>
         <tr>
@@ -44,35 +44,35 @@
           <td><code>field</code></td>
           <td>FieldTree&lt;string&gt;</td>
           <td>Required</td>
-          <td>Signal form field.</td>
+          <td>{{ 'components.formTextarea.propField' | transloco }}</td>
         </tr>
         <tr>
           <td><code>label</code></td>
           <td>string</td>
           <td>''</td>
-          <td>Field label.</td>
+          <td>{{ 'components.formTextarea.propLabel' | transloco }}</td>
         </tr>
         <tr>
           <td><code>description</code></td>
           <td>string</td>
           <td>''</td>
-          <td>Field description text.</td>
+          <td>{{ 'components.formTextarea.propDescription' | transloco }}</td>
         </tr>
         <tr>
           <td><code>rows</code></td>
           <td>number</td>
           <td>4</td>
-          <td>Number of text rows.</td>
+          <td>{{ 'components.formTextarea.propRows' | transloco }}</td>
         </tr>
       </tbody>
     </table>
   </section>
 
   <section class="doc-section" id="accessibility">
-    <h2>Accessibility</h2>
+    <h2>{{ 'components.formTextarea.accessibility' | transloco }}</h2>
     <ul>
-      <li>Associated <code>&lt;label&gt;</code> via <code>for</code> attribute.</li>
-      <li>Description linked via <code>aria-describedby</code>.</li>
+      <li [innerHTML]="'components.formTextarea.a11yItem1' | transloco"></li>
+      <li [innerHTML]="'components.formTextarea.a11yItem2' | transloco"></li>
     </ul>
   </section>
 

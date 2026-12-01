@@ -1,11 +1,11 @@
 <div class="not-translated-notice">
   <p class="not-translated-notice__message">
-    This page is not available in {{ availableLang() }} yet.
+    {{ 'common.notAvailable' | transloco: { lang: availableLangLabel() || availableLang() } }}
   </p>
   <a
     class="not-translated-notice__link"
     [routerLink]="linkForAvailableLang()"
   >
-    View available version
+    {{ 'common.viewAvailableVersion' | transloco }}
   </a>
 </div>

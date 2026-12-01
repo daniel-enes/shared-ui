@@ -2,6 +2,7 @@ import { Component, inject, signal } from '@angular/core';
 
 import { Router } from '@angular/router';
 import { TranslocoService } from '@jsverse/transloco';
+import { toSignal } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-lang-switch',
@@ -18,7 +19,10 @@ export class LangSwitchComponent {
 
   readonly langs = ['en', 'pt-BR'];
 
-  readonly activeLang = signal(this.transloco.getActiveLang());
+  readonly activeLang = toSignal(
+    this.transloco.langChanges$,
+    { initialValue: this.transloco.getActiveLang() }
+  );
 
   readonly isOpen = signal(false);
 
@@ -29,10 +33,6 @@ export class LangSwitchComponent {
     const pathWithoutLang = currentUrl.replace(/^\/[a-z]{2}(?:-[A-Z]{2})?/, '') || '/';
 
     this.router.navigateByUrl(`/${lang}${pathWithoutLang}`);
-
-    this.transloco.setActiveLang(lang);
-
-    this.activeLang.set(lang);
 
     this.isOpen.set(false);
   }
@@ -46,7 +46,7 @@ export class LangSwitchComponent {
 
     const labels: Record<string, string> = {
       en: 'English',
-      'pt-BR': 'Português',
+      'pt-BR': 'Portugu\u00eas',
     };
 
     return labels[lang] ?? lang;

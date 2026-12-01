@@ -1,7 +1,8 @@
 import { Component, inject } from '@angular/core';
-import { ActivatedRoute, RouterLink, RouterLinkActive } from '@angular/router';
+import { RouterLink, RouterLinkActive } from '@angular/router';
 
 import { TranslocoService } from '@jsverse/transloco';
+import { toSignal } from '@angular/core/rxjs-interop';
 
 import { NAV_ITEMS, type NavItem } from './nav-items';
 
@@ -14,13 +15,14 @@ import { NAV_ITEMS, type NavItem } from './nav-items';
 })
 export class SidebarNavComponent {
 
-  private readonly route = inject(ActivatedRoute);
-
   private readonly transloco = inject(TranslocoService);
 
   readonly navItems = NAV_ITEMS;
 
-  readonly currentLang = this.route.snapshot.paramMap.get('lang') ?? 'en';
+  readonly currentLang = toSignal(
+    this.transloco.langChanges$,
+    { initialValue: this.transloco.getActiveLang() }
+  );
 
   isCollapsed = false;
 
@@ -41,7 +43,7 @@ export class SidebarNavComponent {
 
   linkFor(path: string): string {
 
-    return `/${this.currentLang}/docs/${path}`;
+    return `/${this.currentLang()}/docs/${path}`;
   }
 
 }

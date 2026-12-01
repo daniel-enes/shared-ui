@@ -11,21 +11,21 @@
   </section>
 
   <section class="doc-section" id="demo">
-    <h2>Demonstration</h2>
+    <h2>{{ 'components.uiButtonLink.demonstration' | transloco }}</h2>
     <div class="demo">
-      <a href="#" class="btn btn-link">Button link</a>
+      <a href="#" class="btn btn-link">{{ 'components.uiButtonLink.demoButtonLink' | transloco }}</a>
     </div>
   </section>
 
   <section class="doc-section" id="code">
-    <h2>Code example</h2>
+    <h2>{{ 'components.uiButtonLink.codeExample' | transloco }}</h2>
     <pre><code class="language-html">&lt;ui-button-link [routerLink]="&quot;/en/docs/getting-started/introduction&quot;">
   Go to introduction
 &lt;/ui-button-link></code></pre>
   </section>
 
   <section class="doc-section" id="inputs">
-    <h2>Inputs</h2>
+    <h2>{{ 'components.uiButtonLink.inputs' | transloco }}</h2>
     <table class="props-table">
       <thead>
         <tr>
@@ -40,24 +40,24 @@
           <td><code>routerLink</code></td>
           <td>any</td>
           <td>undefined</td>
-          <td>Router link target.</td>
+          <td>{{ 'components.uiButtonLink.propRouterLink' | transloco }}</td>
         </tr>
         <tr>
           <td><code>target</code></td>
           <td>string</td>
           <td>'_self'</td>
-          <td>Link target.</td>
+          <td>{{ 'components.uiButtonLink.propTarget' | transloco }}</td>
         </tr>
       </tbody>
     </table>
   </section>
 
   <section class="doc-section" id="accessibility">
-    <h2>Accessibility</h2>
+    <h2>{{ 'components.uiButtonLink.accessibility' | transloco }}</h2>
     <ul>
-      <li>Rendered as an <code>&lt;a&gt;</code> element.</li>
-      <li>Keyboard navigable.</li>
-      <li>Visible focus indicator.</li>
+      <li [innerHTML]="'components.uiButtonLink.a11yItem1' | transloco"></li>
+      <li>{{ 'components.uiButtonLink.a11yItem2' | transloco }}</li>
+      <li>{{ 'components.uiButtonLink.a11yItem3' | transloco }}</li>
     </ul>
   </section>
 

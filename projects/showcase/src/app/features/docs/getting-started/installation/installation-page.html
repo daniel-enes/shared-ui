@@ -6,34 +6,28 @@
   </header>
 
   <section class="doc-section" id="install-via-npm">
-    <h2>Install via npm</h2>
+    <h2>{{ 'getting-started.installation.npmTitle' | transloco }}</h2>
     <pre><code class="language-bash">npm install shared-ui</code></pre>
   </section>
 
   <section class="doc-section" id="peer-dependencies">
-    <h2>Peer dependencies</h2>
-    <p>
-      shared-ui requires Angular 22. Make sure the following peer dependencies are installed:
-    </p>
+    <h2>{{ 'getting-started.installation.peerDepsTitle' | transloco }}</h2>
+    <p>{{ 'getting-started.installation.peerDepsText' | transloco }}</p>
     <ul>
-      <li><code>@angular/common</code> ^22.3.0</li>
-      <li><code>@angular/core</code> ^22.3.0</li>
+      <li><code>{{ 'getting-started.installation.peerCommon' | transloco }}</code></li>
+      <li><code>{{ 'getting-started.installation.peerCore' | transloco }}</code></li>
     </ul>
   </section>
 
   <section class="doc-section" id="bootstrap-css">
-    <h2>Bootstrap CSS</h2>
-    <p>
-      shared-ui uses Bootstrap 5 CSS as its visual base. Add Bootstrap CSS to your application styles:
-    </p>
+    <h2>{{ 'getting-started.installation.bootstrapTitle' | transloco }}</h2>
+    <p [innerHTML]="'getting-started.installation.bootstrapText' | transloco"></p>
     <ul>
-      <li><code>node_modules/bootstrap/dist/css/bootstrap.min.css</code></li>
-      <li><code>node_modules/bootstrap-icons/font/bootstrap-icons.css</code></li>
-      <li><code>src/styles.scss</code></li>
+      <li><code>{{ 'getting-started.installation.bootstrapCss' | transloco }}</code></li>
+      <li><code>{{ 'getting-started.installation.bootstrapIcons' | transloco }}</code></li>
+      <li><code>{{ 'getting-started.installation.stylesScss' | transloco }}</code></li>
     </ul>
-    <p>
-      Bootstrap JavaScript is <strong>not</strong> required and should not be added.
-    </p>
+    <p [innerHTML]="'getting-started.installation.bootstrapJsText' | transloco"></p>
   </section>
 
 </article>

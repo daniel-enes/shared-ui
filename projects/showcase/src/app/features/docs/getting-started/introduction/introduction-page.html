@@ -6,29 +6,22 @@
   </header>
 
   <section class="doc-section" id="overview">
-    <h2>Overview</h2>
-    <p>
-      <strong>shared-ui</strong> is an accessible component library for Angular 22, built with Signals,
-      Signal Forms, and standalone components. It follows WCAG 2.2 AA guidelines and provides
-      form components, buttons, alerts, and more.
-    </p>
+    <h2>{{ 'getting-started.introduction.overviewTitle' | transloco }}</h2>
+    <p [innerHTML]="'getting-started.introduction.overviewText' | transloco"></p>
   </section>
 
   <section class="doc-section" id="when-to-use">
-    <h2>When to use</h2>
+    <h2>{{ 'getting-started.introduction.whenToUseTitle' | transloco }}</h2>
     <ul>
-      <li>You need accessible UI components for Angular 22 applications.</li>
-      <li>You want a lightweight library based on Bootstrap CSS (without Bootstrap JavaScript).</li>
-      <li>You prefer Signals and modern Angular APIs.</li>
+      <li>{{ 'getting-started.introduction.whenToUseItem1' | transloco }}</li>
+      <li>{{ 'getting-started.introduction.whenToUseItem2' | transloco }}</li>
+      <li>{{ 'getting-started.introduction.whenToUseItem3' | transloco }}</li>
     </ul>
   </section>
 
   <section class="doc-section" id="next-steps">
-    <h2>Next steps</h2>
-    <p>
-      Explore the <a routerLink="/en/docs/getting-started/installation">Installation</a> guide to start
-      using shared-ui in your project.
-    </p>
+    <h2>{{ 'getting-started.introduction.nextStepsTitle' | transloco }}</h2>
+    <p [innerHTML]="'getting-started.introduction.nextStepsText' | transloco"></p>
   </section>
 
 </article>
