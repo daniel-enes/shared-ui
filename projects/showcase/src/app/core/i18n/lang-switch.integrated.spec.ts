@@ -104,6 +104,7 @@ describe('Language switch integrated flow', () => {
       )
     );
 
+    router.setUpLocationChangeListener();
     location.back();
 
     await Promise.all([navigationBack, englishLanguageChange]);
