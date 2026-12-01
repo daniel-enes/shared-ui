@@ -9,7 +9,13 @@ import {
   signal,
   ViewChild,
 } from '@angular/core';
-import { NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router';
+import {
+  NavigationEnd,
+  Router,
+  RouterLink,
+  RouterOutlet,
+  type UrlTree,
+} from '@angular/router';
 
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
@@ -78,7 +84,7 @@ export class DocsLayoutComponent {
       this.updatePageAvailability();
 
       const urlTree = this.router.parseUrl(event.urlAfterRedirects);
-      const nextDocumentPath = urlTree.root.toString();
+      const nextDocumentPath = this.documentPath(urlTree);
       const shouldFocusHeading = this.lastDocumentPath !== nextDocumentPath;
       this.lastDocumentPath = nextDocumentPath;
 
@@ -94,7 +100,7 @@ export class DocsLayoutComponent {
     if (this.router.navigated) {
       this.updatePageAvailability();
       const urlTree = this.router.parseUrl(this.router.url);
-      const currentDocumentPath = urlTree.root.toString();
+      const currentDocumentPath = this.documentPath(urlTree);
       this.lastDocumentPath = currentDocumentPath;
 
       if (!urlTree.fragment) {
@@ -191,7 +197,7 @@ export class DocsLayoutComponent {
     afterNextRender(() => {
       const urlTree = this.router.parseUrl(this.router.url);
 
-      if (urlTree.root.toString() !== expectedPath || urlTree.fragment) {
+      if (this.documentPath(urlTree) !== expectedPath || urlTree.fragment) {
         return;
       }
 
@@ -203,6 +209,11 @@ export class DocsLayoutComponent {
         heading?.focus();
       }
     }, { injector: this.injector });
+  }
+
+  private documentPath(urlTree: UrlTree): string {
+
+    return this.router.serializeUrl(urlTree).replace(/[?#].*$/, '');
   }
 
 }

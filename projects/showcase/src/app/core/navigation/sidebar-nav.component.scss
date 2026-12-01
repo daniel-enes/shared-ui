@@ -2,19 +2,16 @@
   display: block;
   flex: 0 0 260px;
   min-width: 0;
+  overflow: visible;
 }
 
 .docs-sidebar {
   display: block;
   width: 100%;
+  min-height: 100%;
   flex-shrink: 0;
   border-right: 1px solid var(--docs-border-color);
   background-color: var(--docs-sidebar-bg);
-  position: sticky;
-  top: 0;
-  height: calc(100vh - 56px);
-  overflow-y: auto;
-  z-index: 1020;
 }
 
 .docs-sidebar__close {
@@ -168,6 +165,14 @@
 }
 
 @media (min-width: 992px) {
+  :host {
+    position: sticky;
+    top: 0;
+    height: calc(100vh - 56px);
+    overflow-y: auto;
+    z-index: 1020;
+  }
+
   .docs-sidebar {
     display: block;
   }
@@ -178,6 +183,8 @@
     flex: none;
     width: 0;
     height: 0;
+    overflow: visible;
+    position: static;
   }
 
   .docs-sidebar {
