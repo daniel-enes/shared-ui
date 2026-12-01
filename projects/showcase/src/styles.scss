@@ -38,6 +38,16 @@ body {
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
+#main-content h1[tabindex="-1"] {
+  scroll-margin-top: 6rem;
+}
+
+@media (max-width: 575px) {
+  #main-content h1[tabindex="-1"] {
+    scroll-margin-top: 5rem;
+  }
+}
+
 .docs-header {
   background-color: var(--docs-bg-surface);
   border-bottom: 1px solid var(--docs-border-color);
