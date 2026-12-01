@@ -8,6 +8,9 @@
 }
 
 .theme-toggle__icon {
+  display: inline-block;
   font-size: 1rem;
   line-height: 1;
+  color: var(--docs-accent);
+  transition: color 0.2s ease;
 }

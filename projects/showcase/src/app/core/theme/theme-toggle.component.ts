@@ -15,6 +15,8 @@ export class ThemeToggleComponent {
 
   readonly theme = this.themeService.theme;
 
+  readonly effectiveTheme = this.themeService.effectiveTheme;
+
   toggleTheme(): void {
 
     this.themeService.toggleTheme();
