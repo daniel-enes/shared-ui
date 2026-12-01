@@ -9,36 +9,7 @@
 
 <header class="docs-header">
   <div class="docs-header__container">
-    <a
-      class="docs-header__brand"
-      [routerLink]="linkForHome()"
-      aria-label="shared-ui"
-      [attr.inert]="mobileNavigationOpen() ? '' : null"
-    >
-      <img
-        class="docs-header__logo docs-header__logo--light"
-        src="assets/images/shared-ui-logo.svg"
-        alt=""
-        aria-hidden="true"
-        width="270"
-        height="63"
-      />
-      <img
-        class="docs-header__logo docs-header__logo--dark"
-        src="assets/images/shared-ui-logo-dark.svg"
-        alt=""
-        aria-hidden="true"
-        width="270"
-        height="63"
-      />
-    </a>
-
-    <div class="docs-header__actions">
-      <nav class="docs-header__nav" [attr.inert]="mobileNavigationOpen() ? '' : null">
-        <app-lang-switch />
-        <app-theme-toggle />
-      </nav>
-
+    <div class="docs-header__brand-group">
       <button
         #navigationToggle
         type="button"
@@ -52,18 +23,39 @@
         aria-controls="docs-sidebar"
         (click)="toggleNavigation()"
       >
-        @if (isDesktop()) {
-          @if (desktopSidebarCollapsed()) {
-            <i class="bi bi-chevron-right" aria-hidden="true"></i>
-          } @else {
-            <i class="bi bi-chevron-left" aria-hidden="true"></i>
-          }
-        } @else if (mobileNavigationOpen()) {
-          <i class="bi bi-x-lg" aria-hidden="true"></i>
-        } @else {
-          <i class="bi bi-list" aria-hidden="true"></i>
-        }
+        <i class="bi bi-list" aria-hidden="true"></i>
       </button>
+
+      <a
+        class="docs-header__brand"
+        [routerLink]="linkForHome()"
+        aria-label="shared-ui"
+        [attr.inert]="mobileNavigationOpen() ? '' : null"
+      >
+        <img
+          class="docs-header__logo docs-header__logo--light"
+          src="assets/images/shared-ui-logo.svg"
+          alt=""
+          aria-hidden="true"
+          width="270"
+          height="63"
+        />
+        <img
+          class="docs-header__logo docs-header__logo--dark"
+          src="assets/images/shared-ui-logo-dark.svg"
+          alt=""
+          aria-hidden="true"
+          width="270"
+          height="63"
+        />
+      </a>
+    </div>
+
+    <div class="docs-header__actions">
+      <nav class="docs-header__nav" [attr.inert]="mobileNavigationOpen() ? '' : null">
+        <app-lang-switch />
+        <app-theme-toggle />
+      </nav>
     </div>
   </div>
 </header>
