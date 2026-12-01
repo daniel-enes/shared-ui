@@ -28,13 +28,17 @@
             type="button"
             class="docs-sidebar__group__title"
             (click)="toggleChildren(item)"
-            [attr.aria-expanded]="!!item.children"
+            [attr.aria-expanded]="isExpanded(item)"
           >
             {{ getLabel(item.label) }}
-            <span class="docs-sidebar__group__arrow" aria-hidden="true">▾</span>
+            <span
+              class="docs-sidebar__group__arrow"
+              [class.docs-sidebar__arrow--collapsed]="!isExpanded(item)"
+              aria-hidden="true"
+            >▾</span>
           </button>
 
-          @if (item.children) {
+          @if (item.children && isExpanded(item)) {
             <ul class="docs-sidebar__children">
               @for (child of item.children; track child.label) {
                 <li class="docs-sidebar__child">
@@ -43,12 +47,17 @@
                       type="button"
                       class="docs-sidebar__child__title"
                       (click)="toggleChildren(child)"
-                      [attr.aria-expanded]="!!child.children"
+                      [attr.aria-expanded]="isExpanded(child)"
                     >
                       {{ getLabel(child.label) }}
+                      <span
+                        class="docs-sidebar__child__arrow"
+                        [class.docs-sidebar__arrow--collapsed]="!isExpanded(child)"
+                        aria-hidden="true"
+                      >▾</span>
                     </button>
 
-                    @if (child.children) {
+                    @if (child.children && isExpanded(child)) {
                       <ul class="docs-sidebar__grandchildren">
                         @for (grandchild of child.children; track grandchild.label) {
                           <li class="docs-sidebar__grandchild">
@@ -56,6 +65,8 @@
                               class="docs-sidebar__link"
                               [routerLink]="linkFor(grandchild.path!)"
                               routerLinkActive="docs-sidebar__link--active"
+                              [routerLinkActiveOptions]="activeLinkMatchOptions"
+                              ariaCurrentWhenActive="page"
                             >
                               {{ getLabel(grandchild.label) }}
                             </a>
@@ -68,6 +79,8 @@
                       class="docs-sidebar__link"
                       [routerLink]="linkFor(child.path!)"
                       routerLinkActive="docs-sidebar__link--active"
+                      [routerLinkActiveOptions]="activeLinkMatchOptions"
+                      ariaCurrentWhenActive="page"
                     >
                       {{ getLabel(child.label) }}
                     </a>

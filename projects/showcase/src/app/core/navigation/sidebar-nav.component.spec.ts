@@ -1,9 +1,18 @@
+import { Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { RouterTestingModule } from '@angular/router/testing';
+import { By } from '@angular/platform-browser';
+import { RouterTestingHarness, RouterTestingModule } from '@angular/router/testing';
 import { TranslocoService } from '@jsverse/transloco';
 
 import { SidebarNavComponent } from './sidebar-nav.component';
 import { showcaseTranslocoTestingModule } from '../../../../testing/transloco-testing';
+
+@Component({
+  standalone: true,
+  imports: [SidebarNavComponent],
+  template: '<app-sidebar-nav />',
+})
+class TestSidebarRouteComponent {}
 
 describe('SidebarNavComponent', () => {
 
@@ -15,7 +24,16 @@ describe('SidebarNavComponent', () => {
     await TestBed.configureTestingModule({
       imports: [
         SidebarNavComponent,
-        RouterTestingModule.withRoutes([]),
+        RouterTestingModule.withRoutes([
+          {
+            path: ':lang/docs/getting-started/introduction',
+            component: TestSidebarRouteComponent,
+          },
+          {
+            path: ':lang/docs/components/buttons/uibutton',
+            component: TestSidebarRouteComponent,
+          },
+        ]),
         showcaseTranslocoTestingModule(),
       ],
     }).compileComponents();
@@ -72,5 +90,51 @@ describe('SidebarNavComponent', () => {
 
     expect(component.linkFor('components/forms/form-input')).toBe('/pt-BR/docs/components/forms/form-input');
     expect(component.linkFor('getting-started/installation')).toBe('/pt-BR/docs/getting-started/installation');
+  });
+
+  it('should toggle groups without mutating the navigation data', () => {
+    const components = component.navItems.find(item => item.label === 'nav.components')!;
+    const buttons = components.children!.find(item => item.label === 'nav.buttons')!;
+    const originalChildren = components.children;
+
+    expect(component.isExpanded(components)).toBe(true);
+    component.toggleChildren(components);
+    expect(component.isExpanded(components)).toBe(false);
+    expect(components.children).toBe(originalChildren);
+
+    component.toggleChildren(components);
+    expect(component.isExpanded(components)).toBe(true);
+
+    component.toggleChildren(buttons);
+    expect(component.isExpanded(buttons)).toBe(false);
+    component.toggleChildren(buttons);
+    expect(component.isExpanded(buttons)).toBe(true);
+  });
+
+  it('should mark the active route and expand its groups across language-prefixed routes', async () => {
+    const harness = await RouterTestingHarness.create('/en/docs/getting-started/introduction');
+    const sidebarElement = harness.routeDebugElement?.query(By.directive(SidebarNavComponent));
+    const routedSidebar = sidebarElement?.componentInstance as SidebarNavComponent;
+    const components = routedSidebar.navItems.find(item => item.label === 'nav.components')!;
+    const buttons = components.children!.find(item => item.label === 'nav.buttons')!;
+
+    routedSidebar.toggleChildren(components);
+    routedSidebar.toggleChildren(buttons);
+    transloco.setActiveLang('pt-BR');
+
+    await harness.navigateByUrl(
+      '/pt-BR/docs/components/buttons/uibutton',
+      TestSidebarRouteComponent
+    );
+    await harness.fixture.whenStable();
+    harness.detectChanges();
+
+    const activeLink = harness.routeNativeElement?.querySelector(
+      'a[href="/pt-BR/docs/components/buttons/uibutton"]'
+    );
+
+    expect(activeLink?.classList.contains('docs-sidebar__link--active')).toBe(true);
+    expect(routedSidebar.isExpanded(components)).toBe(true);
+    expect(routedSidebar.isExpanded(buttons)).toBe(true);
   });
 });
