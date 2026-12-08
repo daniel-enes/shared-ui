@@ -12,6 +12,6 @@ export class HomePage {
   private readonly router = inject(Router);
 
   protected openButtons(): void {
-    void this.router.navigate(['/buttons']);
+    void this.router.navigate(['/buttons/ui-button']);
   }
 }

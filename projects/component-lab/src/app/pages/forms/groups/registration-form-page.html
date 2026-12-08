@@ -1,0 +1,185 @@
+<section class="container-fluid px-0" aria-labelledby="registration-title">
+  <h1 id="registration-title">Registration Form</h1>
+  <p class="text-body-secondary">
+    Experimente os controles em um formulário completo e suas validações.
+  </p>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="alert alert-info">
+        <strong>Experimente:</strong>
+        <ul class="mb-0 mt-2">
+          <li>Use <code>usuario-existente</code> no nome de usuário.</li>
+          <li>Use <code>existente@exemplo.com</code> no email.</li>
+          <li>Digite senhas diferentes ou selecione um arquivo que não seja PDF.</li>
+        </ul>
+      </div>
+
+      <form
+        uiFormContext
+        #formContext="uiFormContext"
+        (submit)="onSubmit($event, formContext)"
+        novalidate
+      >
+        <ui-form-alert [form]="registerForm" [messages]="messages" />
+
+        <section class="mb-4" aria-labelledby="field-group-heading">
+          <h2 id="field-group-heading" class="h5">FormFieldGroup e FormInput</h2>
+          <ui-form-field-group
+            label="Informações pessoais"
+            description="Dados de identificação e acesso."
+          >
+            <ui-form-input
+              [field]="registerForm.name"
+              label="Nome"
+              fieldName="name"
+              placeholder="Seu nome completo"
+              [messages]="messages"
+            />
+            <ui-form-input
+              [field]="registerForm.username"
+              label="Nome de usuário"
+              fieldName="username"
+              placeholder="seu-usuario"
+              [messages]="messages"
+            />
+            <ui-form-input
+              [field]="registerForm.email"
+              label="Email"
+              fieldName="email"
+              type="email"
+              placeholder="usuario@exemplo.com"
+              [messages]="messages"
+            />
+            <ui-form-input
+              [field]="registerForm.password"
+              label="Senha"
+              fieldName="password"
+              type="password"
+              placeholder="Digite sua senha"
+              [messages]="messages"
+            />
+            <ui-form-input
+              [field]="registerForm.confirmPassword"
+              label="Confirme sua senha"
+              fieldName="confirmPassword"
+              type="password"
+              placeholder="Digite sua senha novamente"
+              [messages]="messages"
+            />
+          </ui-form-field-group>
+        </section>
+
+        <section class="mb-4" aria-labelledby="textarea-heading">
+          <h2 id="textarea-heading" class="h5">FormTextarea</h2>
+          <ui-form-textarea
+            [field]="registerForm.description"
+            label="Descrição"
+            fieldName="description"
+            placeholder="Conte-nos um pouco sobre você"
+            [messages]="messages"
+            [rows]="5"
+          />
+        </section>
+        <section class="mb-4" aria-labelledby="select-heading">
+          <h2 id="select-heading" class="h5">FormSelect</h2>
+          <ui-form-select
+            [field]="registerForm.country"
+            label="País"
+            fieldName="country"
+            placeholder="Selecione seu país"
+            [options]="countries"
+            [messages]="messages"
+          />
+        </section>
+        <section class="mb-4" aria-labelledby="number-heading">
+          <h2 id="number-heading" class="h5">FormNumber</h2>
+          <ui-form-number
+            [field]="registerForm.age"
+            label="Idade"
+            description="A idade deve estar entre 18 e 120."
+            [hideSpinner]="true"
+            [messages]="messages"
+          />
+        </section>
+        <section class="mb-4" aria-labelledby="date-heading">
+          <h2 id="date-heading" class="h5">FormDate</h2>
+          <ui-form-date
+            [field]="registerForm.birthdate"
+            label="Data de nascimento"
+            description="Informe uma data entre 01/01/1900 e hoje."
+            [messages]="messages"
+          />
+        </section>
+        <section class="mb-4" aria-labelledby="time-heading">
+          <h2 id="time-heading" class="h5">FormTime</h2>
+          <ui-form-time
+            [field]="registerForm.preferredTime"
+            label="Horário preferido"
+            description="O intervalo pode ser alterado em incrementos de cinco minutos."
+            [step]="300"
+            [messages]="messages"
+          />
+        </section>
+        <section class="mb-4" aria-labelledby="datetime-heading">
+          <h2 id="datetime-heading" class="h5">FormDateTime</h2>
+          <ui-form-datetime
+            [field]="registerForm.appointment"
+            label="Data e horário"
+            description="Selecione uma data e horário para o agendamento."
+            [step]="300"
+            [messages]="messages"
+          />
+        </section>
+        <section class="mb-4" aria-labelledby="radio-heading">
+          <h2 id="radio-heading" class="h5">FormRadioGroup</h2>
+          <ui-form-radio-group
+            [field]="registerForm.gender"
+            label="Gênero"
+            [options]="genderOptions"
+            [messages]="messages"
+          />
+        </section>
+        <section class="mb-4" aria-labelledby="file-heading">
+          <h2 id="file-heading" class="h5">FormFile</h2>
+          <ui-form-file
+            [formField]="registerForm.attachment"
+            label="Documento"
+            description="Selecione um PDF de até 5 MB."
+            accept=".pdf,application/pdf"
+            [messages]="messages"
+          />
+        </section>
+        <section class="mb-4" aria-labelledby="switch-heading">
+          <h2 id="switch-heading" class="h5">FormSwitch</h2>
+          <ui-form-switch
+            [field]="registerForm.notificationsEnabled"
+            label="Receber notificações"
+          />
+        </section>
+        <section class="mb-4" aria-labelledby="checkbox-heading">
+          <h2 id="checkbox-heading" class="h5">FormCheckbox</h2>
+          <ui-form-checkbox
+            [field]="registerForm.acceptTerms"
+            label="Li e aceito os termos de uso."
+            [messages]="messages"
+          />
+        </section>
+
+        <button type="submit" class="btn btn-primary mt-3">
+          @if (registerForm().submitting()) {
+            Enviando...
+          } @else {
+            Cadastrar
+          }
+        </button>
+
+        @if (registered()) {
+          <p class="alert alert-success mt-3 mb-0" role="status">
+            Cadastro validado com sucesso!
+          </p>
+        }
+      </form>
+    </div>
+  </div>
+</section>

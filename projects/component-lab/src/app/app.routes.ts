@@ -9,23 +9,68 @@ export const routes: Routes = [
   },
   {
     path: 'buttons',
-    title: 'Buttons | Component Lab',
-    loadComponent: () => import('./pages/category/category-page').then(m => m.CategoryPage),
+    pathMatch: 'full',
+    redirectTo: '/buttons/ui-button',
   },
   {
     path: 'feedback',
-    title: 'Feedback | Component Lab',
-    loadComponent: () => import('./pages/category/category-page').then(m => m.CategoryPage),
+    pathMatch: 'full',
+    redirectTo: '/feedback/ui-alert',
   },
   {
     path: 'form-fields',
-    title: 'Form Fields | Component Lab',
-    loadComponent: () => import('./pages/category/category-page').then(m => m.CategoryPage),
+    pathMatch: 'full',
+    redirectTo: '/form-fields/form-input',
   },
   {
     path: 'form-groups',
-    title: 'Form Groups | Component Lab',
-    loadComponent: () => import('./pages/category/category-page').then(m => m.CategoryPage),
+    pathMatch: 'full',
+    redirectTo: '/form-groups/registration',
+  },
+  {
+    path: 'buttons/ui-button',
+    title: 'UiButton | Component Lab',
+    loadComponent: () => import('./pages/buttons/ui-button-page').then(m => m.UiButtonPage),
+  },
+  {
+    path: 'buttons/ui-button-link',
+    title: 'UiButtonLink | Component Lab',
+    loadComponent: () =>
+      import('./pages/buttons/ui-button-link-page').then(m => m.UiButtonLinkPage),
+  },
+  {
+    path: 'feedback/ui-alert',
+    title: 'UiAlert | Component Lab',
+    loadComponent: () => import('./pages/feedback/ui-alert-page').then(m => m.UiAlertPage),
+  },
+  {
+    path: 'feedback/form-alert',
+    title: 'FormAlert | Component Lab',
+    loadComponent: () => import('./pages/feedback/form-alert-page').then(m => m.FormAlertPage),
+  },
+  {
+    path: 'form-fields/form-input',
+    title: 'FormInput | Component Lab',
+    loadComponent: () =>
+      import('./pages/forms/fields/form-input-page').then(m => m.FormInputPage),
+  },
+  {
+    path: 'form-fields/form-textarea',
+    title: 'FormTextarea | Component Lab',
+    loadComponent: () =>
+      import('./pages/forms/fields/form-textarea-page').then(m => m.FormTextareaPage),
+  },
+  {
+    path: 'form-groups/registration',
+    title: 'Registration Form | Component Lab',
+    loadComponent: () =>
+      import('./pages/forms/groups/registration-form-page').then(m => m.RegistrationFormPage),
+  },
+  {
+    path: 'form-groups/multiple-forms',
+    title: 'Multiple Forms | Component Lab',
+    loadComponent: () =>
+      import('./pages/forms/groups/multiple-forms-page').then(m => m.MultipleFormsPage),
   },
   {
     path: '**',

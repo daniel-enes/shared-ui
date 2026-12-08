@@ -1,0 +1,22 @@
+<section class="container-fluid px-0" aria-labelledby="form-textarea-title">
+  <h1 id="form-textarea-title">FormTextarea</h1>
+  <p class="text-body-secondary">
+    Edite o texto para observar validação e contagem de caracteres.
+  </p>
+
+  <div class="card">
+    <div class="card-body">
+      <ui-form-textarea
+        [field]="descriptionForm.description"
+        label="Descrição"
+        placeholder="Conte-nos um pouco sobre você"
+        description="Informe entre 10 e 300 caracteres."
+        [rows]="5"
+        fieldName="description"
+      />
+
+      <h2 class="h6 mt-4">Modelo atual</h2>
+      <pre class="mb-0">{{ model() | json }}</pre>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,83 @@
+<section class="container-fluid px-0" aria-labelledby="ui-alert-title">
+  <h1 id="ui-alert-title">UiAlert</h1>
+  <p class="text-body-secondary">
+    Controle visibilidade, variante, conteúdo e fechamento do alerta.
+  </p>
+
+  <div class="card mb-4">
+    <div class="card-header">Controles</div>
+    <div class="card-body">
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <button type="button" class="btn btn-primary" (click)="show()">Exibir</button>
+        <button type="button" class="btn btn-outline-secondary" (click)="hide()">Esconder</button>
+        <button type="button" class="btn btn-outline-secondary" (click)="toggleDismissible()">
+          Fechamento: {{ dismissible() ? 'ativo' : 'inativo' }}
+        </button>
+        <button type="button" class="btn btn-outline-secondary" (click)="simulateNewOperation()">
+          Simular nova operação
+        </button>
+      </div>
+
+      <fieldset class="mb-3">
+        <legend class="form-label">Variante</legend>
+        <div class="d-flex flex-wrap gap-2">
+          <button type="button" class="btn btn-sm btn-outline-success" (click)="setVariant('success')">
+            Success
+          </button>
+          <button type="button" class="btn btn-sm btn-outline-info" (click)="setVariant('info')">
+            Info
+          </button>
+          <button type="button" class="btn btn-sm btn-outline-warning" (click)="setVariant('warning')">
+            Warning
+          </button>
+          <button type="button" class="btn btn-sm btn-outline-danger" (click)="setVariant('danger')">
+            Danger
+          </button>
+        </div>
+      </fieldset>
+
+      <div class="row g-3 align-items-end">
+        <div class="col-md-4">
+          <label for="alert-title" class="form-label">Título</label>
+          <input
+            id="alert-title"
+            class="form-control"
+            [value]="draftTitle()"
+            (input)="updateDraftTitle($event)"
+          />
+        </div>
+        <div class="col-md-6">
+          <label for="alert-message" class="form-label">Mensagem</label>
+          <input
+            id="alert-message"
+            class="form-control"
+            [value]="draftMessage()"
+            (input)="updateDraftMessage($event)"
+          />
+        </div>
+        <div class="col-md-2">
+          <button type="button" class="btn btn-secondary" (click)="applyChanges()">
+            Aplicar texto
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">Pré-visualização</div>
+    <div class="card-body">
+      <ui-alert
+        [title]="title()"
+        [message]="message()"
+        [variant]="variant()"
+        [visible]="visible()"
+        [dismissible]="dismissible()"
+        (dismissed)="onDismissed()"
+      />
+      <p class="small text-body-secondary mb-0">
+        Fechamentos: {{ dismissedCount() }}. O alerta recebe foco ao aparecer ou quando seu conteúdo muda.
+      </p>
+    </div>
+  </div>
+</section>

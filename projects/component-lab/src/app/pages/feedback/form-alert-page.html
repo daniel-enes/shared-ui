@@ -1,0 +1,42 @@
+<section class="container-fluid px-0" aria-labelledby="form-alert-title">
+  <h1 id="form-alert-title">FormAlert</h1>
+  <p class="text-body-secondary">
+    Envie o formulário vazio ou com dados inválidos para observar o resumo e os links para os campos.
+  </p>
+
+  <div class="card">
+    <div class="card-body">
+      <form
+        uiFormContext
+        #formContext="uiFormContext"
+        (submit)="onSubmit($event, formContext)"
+        novalidate
+      >
+        <ui-form-alert [form]="contactForm" />
+
+        <ui-form-input
+          [field]="contactForm.name"
+          label="Nome"
+          placeholder="Seu nome"
+          description="Informe pelo menos três caracteres."
+          fieldName="name"
+        />
+
+        <ui-form-input
+          [field]="contactForm.email"
+          label="Email"
+          type="email"
+          placeholder="nome@exemplo.com"
+          fieldName="email"
+        />
+
+        <button type="submit" class="btn btn-primary">Validar formulário</button>
+        @if (submitted()) {
+          <p class="alert alert-success mt-3 mb-0" role="status">
+            Formulário válido.
+          </p>
+        }
+      </form>
+    </div>
+  </div>
+</section>

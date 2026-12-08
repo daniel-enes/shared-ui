@@ -1,35 +1,21 @@
-<div class="container py-5">
-
-  <h2 class="mb-4">Demonstração de múltiplos formulários</h2>
+<section class="container-fluid px-0" aria-labelledby="multiple-forms-title">
+  <h1 id="multiple-forms-title">Multiple Forms</h1>
+  <p class="text-body-secondary">
+    Valide e envie cada formulário de maneira independente.
+  </p>
 
   <div class="row g-4">
-
-    <!-- Primeiro formulário -->
-    <div class="col-md-6">
-
+    <div class="col-lg-6">
       <div class="card h-100">
-        <div class="card-header">
-          Primeiro formulário
-        </div>
-
+        <div class="card-header">Primeiro formulário</div>
         <div class="card-body">
-
           <form
             uiFormContext
             #firstContext="uiFormContext"
-            (submit)="onSubmit(
-              $event,
-              firstForm,
-              firstSubmitted,
-              firstContext
-            )"
+            (submit)="onSubmit($event, firstForm, firstSubmitted, firstContext)"
             novalidate
           >
-
-            <ui-form-alert
-              [form]="firstForm"
-            />
-
+            <ui-form-alert [form]="firstForm" />
             <ui-form-input
               [field]="firstForm.username"
               inputId="first-username"
@@ -38,7 +24,6 @@
               description="Utilize pelo menos 8 caracteres."
               fieldName="username"
             />
-
             <ui-form-input
               [field]="firstForm.email"
               inputId="first-email"
@@ -47,54 +32,29 @@
               placeholder="Informe seu email"
               fieldName="email"
             />
-
-            <button
-              type="submit"
-              class="btn btn-primary"
-              [disabled]="firstForm().submitting()"
-            >
-              Enviar primeiro formulário
-            </button>
-
+            <button type="submit" class="btn btn-primary">Enviar primeiro formulário</button>
+            @if (firstSubmitted()) {
+              <p class="alert alert-success mt-3 mb-0" role="status">Formulário enviado.</p>
+            }
           </form>
-
-          <hr>
-
-          <h6>Modelo do primeiro formulário:</h6>
-          <pre>{{ firstModel() | json }}</pre>
-
+          <hr />
+          <h2 class="h6">Modelo</h2>
+          <pre class="mb-0">{{ firstModel() | json }}</pre>
         </div>
       </div>
-
     </div>
 
-
-    <!-- Segundo formulário -->
-    <div class="col-md-6">
-
+    <div class="col-lg-6">
       <div class="card h-100">
-        <div class="card-header">
-          Segundo formulário
-        </div>
-
+        <div class="card-header">Segundo formulário</div>
         <div class="card-body">
-
           <form
             uiFormContext
             #secondContext="uiFormContext"
-            (submit)="onSubmit(
-              $event,
-              secondForm,
-              secondSubmitted,
-              secondContext
-            )"
+            (submit)="onSubmit($event, secondForm, secondSubmitted, secondContext)"
             novalidate
           >
-
-            <ui-form-alert
-              [form]="secondForm"
-            />
-
+            <ui-form-alert [form]="secondForm" />
             <ui-form-input
               [field]="secondForm.username"
               inputId="second-username"
@@ -103,7 +63,6 @@
               description="Utilize pelo menos 8 caracteres."
               fieldName="username"
             />
-
             <ui-form-input
               [field]="secondForm.email"
               inputId="second-email"
@@ -112,26 +71,16 @@
               placeholder="Informe seu email"
               fieldName="email"
             />
-
-            <button
-              type="submit"
-              class="btn btn-success"
-              [disabled]="secondForm().submitting()"
-            >
-              Enviar segundo formulário
-            </button>
-
+            <button type="submit" class="btn btn-success">Enviar segundo formulário</button>
+            @if (secondSubmitted()) {
+              <p class="alert alert-success mt-3 mb-0" role="status">Formulário enviado.</p>
+            }
           </form>
-
-          <hr>
-
-          <h6>Modelo do segundo formulário:</h6>
-          <pre>{{ secondModel() | json }}</pre>
-
+          <hr />
+          <h2 class="h6">Modelo</h2>
+          <pre class="mb-0">{{ secondModel() | json }}</pre>
         </div>
       </div>
-
     </div>
-
   </div>
-</div>
+</section>

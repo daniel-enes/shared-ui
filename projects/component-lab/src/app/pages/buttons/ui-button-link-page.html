@@ -1,0 +1,31 @@
+<section class="container-fluid px-0" aria-labelledby="ui-button-link-title">
+  <h1 id="ui-button-link-title">UiButtonLink</h1>
+  <p class="text-body-secondary">
+    Navegue para outras demonstrações usando links com aparência de botão.
+  </p>
+
+  <div class="card">
+    <div class="card-header">Destinos internos</div>
+    <div class="card-body d-flex flex-wrap align-items-center gap-2">
+      <ui-button-link
+        text="FormInput"
+        icon="bi bi-input-cursor-text"
+        [routerLink]="['/form-fields/form-input']"
+        variant="primary"
+      />
+      <ui-button-link
+        text="Formulário de cadastro"
+        icon="bi bi-person-vcard"
+        [routerLink]="['/form-groups/registration']"
+        variant="outline-primary"
+      />
+      <ui-button-link
+        text="UiButton"
+        icon="bi bi-arrow-left"
+        [routerLink]="['/buttons/ui-button']"
+        variant="secondary"
+        size="sm"
+      />
+    </div>
+  </div>
+</section>

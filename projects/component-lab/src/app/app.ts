@@ -9,9 +9,33 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 })
 export class App {
   protected readonly categories = [
-    { label: 'Buttons', path: '/buttons' },
-    { label: 'Feedback', path: '/feedback' },
-    { label: 'Form Fields', path: '/form-fields' },
-    { label: 'Form Groups', path: '/form-groups' },
+    {
+      label: 'Buttons',
+      demos: [
+        { label: 'UiButton', path: '/buttons/ui-button' },
+        { label: 'UiButtonLink', path: '/buttons/ui-button-link' },
+      ],
+    },
+    {
+      label: 'Feedback',
+      demos: [
+        { label: 'UiAlert', path: '/feedback/ui-alert' },
+        { label: 'FormAlert', path: '/feedback/form-alert' },
+      ],
+    },
+    {
+      label: 'Form Fields',
+      demos: [
+        { label: 'FormInput', path: '/form-fields/form-input' },
+        { label: 'FormTextarea', path: '/form-fields/form-textarea' },
+      ],
+    },
+    {
+      label: 'Form Groups',
+      demos: [
+        { label: 'Registration Form', path: '/form-groups/registration' },
+        { label: 'Multiple Forms', path: '/form-groups/multiple-forms' },
+      ],
+    },
   ];
 }

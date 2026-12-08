@@ -8,22 +8,26 @@
 
   <div class="lab-content">
     <aside class="lab-sidebar">
-      <p class="lab-sidebar__heading">Componentes</p>
       <nav aria-label="Categorias de componentes">
-        <ul class="nav nav-pills flex-column gap-1">
-          @for (category of categories; track category.path) {
-            <li class="nav-item">
-              <a
-                class="nav-link"
-                [routerLink]="category.path"
-                routerLinkActive="active"
-                ariaCurrentWhenActive="page"
-              >
-                {{ category.label }}
-              </a>
-            </li>
+        @for (category of categories; track category.label) {
+          <section class="lab-nav-group">
+            <h2 class="lab-sidebar__heading">{{ category.label }}</h2>
+            <ul class="nav nav-pills flex-column gap-1 mb-3">
+              @for (demo of category.demos; track demo.path) {
+                <li class="nav-item">
+                  <a
+                    class="nav-link"
+                    [routerLink]="demo.path"
+                    routerLinkActive="active"
+                    ariaCurrentWhenActive="page"
+                  >
+                    {{ demo.label }}
+                  </a>
+                </li>
+              }
+            </ul>
+          </section>
           }
-        </ul>
       </nav>
     </aside>
 
