@@ -1,0 +1,34 @@
+<div class="lab-shell">
+  <header class="lab-header">
+    <a class="lab-brand" routerLink="/" aria-label="Component Lab - início">
+      <i class="bi bi-grid-3x3-gap-fill" aria-hidden="true"></i>
+      <span>Component Lab</span>
+    </a>
+  </header>
+
+  <div class="lab-content">
+    <aside class="lab-sidebar">
+      <p class="lab-sidebar__heading">Componentes</p>
+      <nav aria-label="Categorias de componentes">
+        <ul class="nav nav-pills flex-column gap-1">
+          @for (category of categories; track category.path) {
+            <li class="nav-item">
+              <a
+                class="nav-link"
+                [routerLink]="category.path"
+                routerLinkActive="active"
+                ariaCurrentWhenActive="page"
+              >
+                {{ category.label }}
+              </a>
+            </li>
+          }
+        </ul>
+      </nav>
+    </aside>
+
+    <main id="main-content" class="lab-main">
+      <router-outlet />
+    </main>
+  </div>
+</div>

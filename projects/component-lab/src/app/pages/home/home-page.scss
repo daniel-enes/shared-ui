@@ -1,0 +1,16 @@
+.home-page {
+  max-width: 48rem;
+  margin-inline: auto;
+  padding-block: clamp(1rem, 8vh, 5rem);
+}
+
+h1 {
+  margin-bottom: 1rem;
+  font-weight: 700;
+}
+
+.lead {
+  max-width: 38rem;
+  margin-bottom: 1.5rem;
+  color: var(--bs-secondary-color);
+}

@@ -35,6 +35,12 @@
     },
     {
       "path": "./projects/showcase/tsconfig.spec.json"
+    },
+    {
+      "path": "./projects/component-lab/tsconfig.app.json"
+    },
+    {
+      "path": "./projects/component-lab/tsconfig.spec.json"
     }
   ]
 }
