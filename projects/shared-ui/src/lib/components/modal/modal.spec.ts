@@ -16,7 +16,7 @@ const bootstrapMock = vi.hoisted(() => {
   class MockBootstrapModal {
     static readonly instances: MockBootstrapModal[] = [];
 
-    readonly show = vi.fn();
+    readonly show: ReturnType<typeof vi.fn>;
     readonly hide = vi.fn();
     readonly dispose = vi.fn();
     readonly fadeClassAtConstruction: boolean;
@@ -25,6 +25,10 @@ const bootstrapMock = vi.hoisted(() => {
       readonly element: HTMLElement,
       readonly options: Options,
     ) {
+      this.show = vi.fn(() => {
+        element.removeAttribute('aria-hidden');
+        element.setAttribute('aria-modal', 'true');
+      });
       this.fadeClassAtConstruction = element.classList.contains('fade');
       MockBootstrapModal.instances.push(this);
     }
@@ -303,7 +307,7 @@ describe('UiModal', () => {
   });
 
   it('renders title, accessible attributes, and projected body and footer content', async () => {
-    const { fixture, element } = await createFixture();
+    const { fixture, host, element } = await createFixture();
     const title = element.querySelector('.modal-title') as HTMLElement;
     const closeButton = element.querySelector('.btn-close') as HTMLButtonElement;
 
@@ -319,6 +323,10 @@ describe('UiModal', () => {
     expect(element.querySelector('.modal-footer .projected-footer')?.textContent).toContain(
       'Projected footer',
     );
+
+    host.open.set(true);
+    fixture.detectChanges();
+    expect(element.getAttribute('aria-modal')).toBe('true');
 
     fixture.destroy();
   });
@@ -359,7 +367,7 @@ describe('UiModal', () => {
     fixture.destroy();
   });
 
-  it('removes listeners and disposes an open instance during destruction', async () => {
+  it('removes component listeners on destruction and disposes after Bootstrap hides', async () => {
     const { fixture, host, element } = await createFixture();
     const modal = lastModal();
     const removeListener = vi.spyOn(element, 'removeEventListener');
@@ -374,8 +382,19 @@ describe('UiModal', () => {
     expect(removeListener).toHaveBeenCalledWith('show.bs.modal', expect.any(Function));
     expect(removeListener).toHaveBeenCalledWith('hidden.bs.modal', expect.any(Function));
 
+    dispatchBootstrapEvent(element, 'shown.bs.modal');
+    expect(modal.hide).toHaveBeenCalledTimes(2);
+
     dispatchBootstrapEvent(element, 'hidden.bs.modal');
     expect(modal.dispose).toHaveBeenCalledTimes(1);
+    expect(host.open()).toBe(true);
+
+    dispatchBootstrapEvent(element, 'shown.bs.modal');
+    dispatchBootstrapEvent(element, 'hidden.bs.modal');
+    dispatchBootstrapEvent(element, 'show.bs.modal');
+    expect(modal.hide).toHaveBeenCalledTimes(2);
+    expect(modal.dispose).toHaveBeenCalledTimes(1);
+    expect(host.open()).toBe(true);
 
     host.open.set(true);
     expect(modal.show).toHaveBeenCalledTimes(1);
