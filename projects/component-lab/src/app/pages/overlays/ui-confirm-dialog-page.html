@@ -25,19 +25,77 @@
 
     <section class="card" aria-labelledby="variant-confirmation-title">
       <div class="card-body">
-        <h2 id="variant-confirmation-title" class="h4">Variante e resultado booleano</h2>
-        <div class="d-flex flex-wrap gap-2">
-          <ui-button
-            text="Confirmar publicação"
-            variant="primary"
-            (clicked)="confirmWithVariant('primary')"
-          />
-          <ui-button
-            text="Publicação destrutiva"
-            variant="danger"
-            (clicked)="confirmWithVariant('danger')"
-          />
+        <h2 id="variant-confirmation-title" class="h4">Variantes visuais</h2>
+        <div class="row g-3">
+          <div class="col-12 col-md-6">
+            <label class="form-label" for="confirm-color">Cor do botão Confirmar</label>
+            <select
+              #confirmColor
+              id="confirm-color"
+              class="form-select"
+              [value]="appearance.confirmColor()"
+              (change)="setConfirmColor(confirmColor.value)"
+            >
+              @for (color of colors; track color.value) {
+                <option [value]="color.value">{{ color.label }}</option>
+              }
+            </select>
+          </div>
+          <div class="col-12 col-md-6">
+            <label class="form-label" for="confirm-style">Estilo do botão Confirmar</label>
+            <select
+              #confirmStyle
+              id="confirm-style"
+              class="form-select"
+              [value]="appearance.confirmStyle()"
+              (change)="setConfirmStyle(confirmStyle.value)"
+            >
+              @for (style of styles; track style.value) {
+                <option [value]="style.value">{{ style.label }}</option>
+              }
+            </select>
+          </div>
+          <div class="col-12 col-md-6">
+            <label class="form-label" for="cancel-color">Cor do botão Cancelar</label>
+            <select
+              #cancelColor
+              id="cancel-color"
+              class="form-select"
+              [value]="appearance.cancelColor()"
+              (change)="setCancelColor(cancelColor.value)"
+            >
+              @for (color of colors; track color.value) {
+                <option [value]="color.value">{{ color.label }}</option>
+              }
+            </select>
+          </div>
+          <div class="col-12 col-md-6">
+            <label class="form-label" for="cancel-style">Estilo do botão Cancelar</label>
+            <select
+              #cancelStyle
+              id="cancel-style"
+              class="form-select"
+              [value]="appearance.cancelStyle()"
+              (change)="setCancelStyle(cancelStyle.value)"
+            >
+              @for (style of styles; track style.value) {
+                <option [value]="style.value">{{ style.label }}</option>
+              }
+            </select>
+          </div>
         </div>
+
+        <p class="mt-3 mb-2">
+          Confirmar: {{ appearance.confirmVariant() }} · Cancelar: {{ appearance.cancelVariant() }}
+        </p>
+        <ui-button text="Abrir diálogo com estes estilos" (clicked)="confirmWithVariant()" />
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="boolean-result-title">
+      <div class="card-body">
+        <h2 id="boolean-result-title" class="h4">Resultado booleano</h2>
+        <ui-button text="Publicar avaliação" (clicked)="confirmWithVariant()" />
         <p class="mt-3 mb-0">Publicações confirmadas: {{ publicationCount() }}</p>
       </div>
     </section>

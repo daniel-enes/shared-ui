@@ -1,9 +1,9 @@
 import { Component } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
-import { UiConfirmDialogHost } from 'shared-ui';
+import { UiConfirmDialogDemoHost } from './components/ui-confirm-dialog-demo-host';
 
 @Component({
-  imports: [RouterLink, RouterLinkActive, RouterOutlet, UiConfirmDialogHost],
+  imports: [RouterLink, RouterLinkActive, RouterOutlet, UiConfirmDialogDemoHost],
   selector: 'app-root',
   styleUrl: './app.scss',
   templateUrl: './app.html',

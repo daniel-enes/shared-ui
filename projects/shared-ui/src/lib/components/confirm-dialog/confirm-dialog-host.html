@@ -6,15 +6,15 @@
   >
     <p>{{ request.message }}</p>
 
-    <div modal-footer>
+    <div modal-footer class="d-flex gap-2">
       <ui-button
         [text]="request.cancelText"
-        variant="secondary"
+        [variant]="cancelVariant(request.confirmVariant)"
         (clicked)="cancel()"
       />
       <ui-button
         [text]="request.confirmText"
-        [variant]="request.confirmVariant"
+        [variant]="solidVariant(request.confirmVariant)"
         (clicked)="confirm()"
       />
     </div>
