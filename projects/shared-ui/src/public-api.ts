@@ -55,3 +55,10 @@ export type {
   UiModalFullscreen,
   UiModalSize,
 } from './lib/components/modal/modal-options.model';
+
+export { UiConfirmDialogHost } from './lib/components/confirm-dialog/confirm-dialog-host';
+export { UiConfirmDialogService } from './lib/components/confirm-dialog/confirm-dialog.service';
+export type {
+  UiConfirmDialogData,
+  UiConfirmDialogOptions,
+} from './lib/components/confirm-dialog/confirm-dialog.service';

@@ -1,0 +1,22 @@
+@if (dialog(); as request) {
+  <ui-modal
+    [open]="open()"
+    [title]="request.title"
+    (openChange)="onOpenChange($event)"
+  >
+    <p>{{ request.message }}</p>
+
+    <div modal-footer>
+      <ui-button
+        [text]="request.cancelText"
+        variant="secondary"
+        (clicked)="cancel()"
+      />
+      <ui-button
+        [text]="request.confirmText"
+        [variant]="request.confirmVariant"
+        (clicked)="confirm()"
+      />
+    </div>
+  </ui-modal>
+}

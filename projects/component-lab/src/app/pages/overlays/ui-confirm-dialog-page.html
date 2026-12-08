@@ -1,0 +1,55 @@
+<section class="container-fluid px-0" aria-labelledby="ui-confirm-dialog-title">
+  <h1 id="ui-confirm-dialog-title">UiConfirmDialog</h1>
+  <p class="text-body-secondary">
+    Solicite confirmações pelo serviço e use o resultado booleano para controlar uma ação.
+  </p>
+
+  <div class="vstack gap-4">
+    <section class="card" aria-labelledby="simple-confirmation-title">
+      <div class="card-body">
+        <h2 id="simple-confirmation-title" class="h4">Confirmação simples</h2>
+        <ui-button text="Solicitar confirmação" (clicked)="confirmSimple()" />
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="custom-confirmation-title">
+      <div class="card-body">
+        <h2 id="custom-confirmation-title" class="h4">Textos personalizados</h2>
+        <ui-button
+          text="Remover item"
+          variant="secondary"
+          (clicked)="confirmWithCustomText()"
+        />
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="variant-confirmation-title">
+      <div class="card-body">
+        <h2 id="variant-confirmation-title" class="h4">Variante e resultado booleano</h2>
+        <div class="d-flex flex-wrap gap-2">
+          <ui-button
+            text="Confirmar publicação"
+            variant="primary"
+            (clicked)="confirmWithVariant('primary')"
+          />
+          <ui-button
+            text="Publicação destrutiva"
+            variant="danger"
+            (clicked)="confirmWithVariant('danger')"
+          />
+        </div>
+        <p class="mt-3 mb-0">Publicações confirmadas: {{ publicationCount() }}</p>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="queued-confirmations-title">
+      <div class="card-body">
+        <h2 id="queued-confirmations-title" class="h4">Solicitações consecutivas</h2>
+        <p>As duas solicitações são enfileiradas; a segunda abre após a primeira fechar.</p>
+        <ui-button text="Solicitar duas confirmações" (clicked)="confirmConsecutively()" />
+      </div>
+    </section>
+
+    <p class="mb-0" role="status">{{ result() }}</p>
+  </div>
+</section>

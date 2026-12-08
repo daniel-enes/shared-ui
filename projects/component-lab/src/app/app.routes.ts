@@ -49,6 +49,12 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/overlays/ui-modal-page').then(m => m.UiModalPage),
   },
   {
+    path: 'overlays/ui-confirm-dialog',
+    title: 'UiConfirmDialog | Component Lab',
+    loadComponent: () =>
+      import('./pages/overlays/ui-confirm-dialog-page').then(m => m.UiConfirmDialogPage),
+  },
+  {
     path: 'feedback/ui-alert',
     title: 'UiAlert | Component Lab',
     loadComponent: () => import('./pages/feedback/ui-alert-page').then(m => m.UiAlertPage),

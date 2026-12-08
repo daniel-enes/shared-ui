@@ -1,8 +1,9 @@
 import { Component } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { UiConfirmDialogHost } from 'shared-ui';
 
 @Component({
-  imports: [RouterLink, RouterLinkActive, RouterOutlet],
+  imports: [RouterLink, RouterLinkActive, RouterOutlet, UiConfirmDialogHost],
   selector: 'app-root',
   styleUrl: './app.scss',
   templateUrl: './app.html',
@@ -18,7 +19,10 @@ export class App {
     },
     {
       label: 'Overlays',
-      demos: [{ label: 'UiModal', path: '/overlays/ui-modal' }],
+      demos: [
+        { label: 'UiModal', path: '/overlays/ui-modal' },
+        { label: 'UiConfirmDialog', path: '/overlays/ui-confirm-dialog' },
+      ],
     },
     {
       label: 'Feedback',
