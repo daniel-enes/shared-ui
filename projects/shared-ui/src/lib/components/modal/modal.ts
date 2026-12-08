@@ -12,6 +12,12 @@ import {
 import Modal from 'bootstrap/js/dist/modal';
 import { UniqueIdService } from '../../forms/services/unique-id.service';
 
+interface BootstrapModalInstance {
+  show(): void;
+  hide(): void;
+  dispose(): void;
+}
+
 @Component({
   selector: 'ui-modal',
   templateUrl: './modal.html',
@@ -27,7 +33,7 @@ export class UiModal {
 
   private readonly modalElement = viewChild<ElementRef<HTMLElement>>('modalElement');
   private element: HTMLElement | null = null;
-  private modal: Modal | null = null;
+  private modal: BootstrapModalInstance | null = null;
   private modalIsActive = false;
   private destroying = false;
 

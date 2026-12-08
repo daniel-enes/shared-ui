@@ -13,6 +13,11 @@ export const routes: Routes = [
     redirectTo: '/buttons/ui-button',
   },
   {
+    path: 'overlays',
+    pathMatch: 'full',
+    redirectTo: '/overlays/ui-modal',
+  },
+  {
     path: 'feedback',
     pathMatch: 'full',
     redirectTo: '/feedback/ui-alert',
@@ -39,9 +44,9 @@ export const routes: Routes = [
       import('./pages/buttons/ui-button-link-page').then(m => m.UiButtonLinkPage),
   },
   {
-    path: 'buttons/ui-modal',
+    path: 'overlays/ui-modal',
     title: 'UiModal | Component Lab',
-    loadComponent: () => import('./pages/buttons/ui-modal-page').then(m => m.UiModalPage),
+    loadComponent: () => import('./pages/overlays/ui-modal-page').then(m => m.UiModalPage),
   },
   {
     path: 'feedback/ui-alert',

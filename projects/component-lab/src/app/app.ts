@@ -14,8 +14,11 @@ export class App {
       demos: [
         { label: 'UiButton', path: '/buttons/ui-button' },
         { label: 'UiButtonLink', path: '/buttons/ui-button-link' },
-        { label: 'UiModal', path: '/buttons/ui-modal' },
       ],
+    },
+    {
+      label: 'Overlays',
+      demos: [{ label: 'UiModal', path: '/overlays/ui-modal' }],
     },
     {
       label: 'Feedback',
