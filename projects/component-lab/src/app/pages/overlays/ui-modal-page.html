@@ -125,19 +125,48 @@
           Mudanças feitas enquanto o modal está aberto entram em vigor depois de fechá-lo e
           afetam a próxima abertura.
         </p>
-        <div class="d-flex flex-wrap gap-2">
-          @for (option of backdropOptions; track option.label) {
-            <ui-button
-              [text]="option.label"
-              variant="secondary"
-              (clicked)="backdrop.set(option.value)"
-            />
-          }
-          <ui-button
-            [text]="keyboard() ? 'Desabilitar Escape' : 'Habilitar Escape'"
-            variant="secondary"
-            (clicked)="keyboard.update(value => !value)"
+        <fieldset class="mb-3">
+          <legend class="col-form-label pt-0">Backdrop</legend>
+          <div class="row row-cols-1 row-cols-md-3 g-2">
+            @for (option of backdropOptions; track option.label) {
+              <div class="col">
+                <div class="form-check">
+                  <input
+                    class="form-check-input"
+                    type="radio"
+                    name="modal-backdrop"
+                    [id]="'modal-backdrop-' + option.value"
+                    [checked]="backdrop() === option.value"
+                    (change)="backdrop.set(option.value)"
+                  />
+                  <label
+                    class="form-check-label"
+                    [for]="'modal-backdrop-' + option.value"
+                  >
+                    {{ option.label }} ({{ option.value }})
+                  </label>
+                </div>
+              </div>
+            }
+          </div>
+        </fieldset>
+
+        <div class="form-check form-switch">
+          <input
+            #keyboardSwitch
+            class="form-check-input"
+            type="checkbox"
+            role="switch"
+            id="modal-keyboard"
+            [checked]="keyboard()"
+            (change)="keyboard.set(keyboardSwitch.checked)"
           />
+          <label class="form-check-label" for="modal-keyboard">
+            Fechamento por Escape: {{ keyboard() ? 'habilitado' : 'desabilitado' }}
+          </label>
+        </div>
+
+        <div class="mt-3">
           <ui-button text="Abrir exemplo" (clicked)="behaviorOpen.set(true)" />
         </div>
       </div>
@@ -160,12 +189,22 @@
       <div class="card-body">
         <h2 id="animation-title" class="h4">5. Animação</h2>
         <p>Alterações durante a abertura são aplicadas após fechar o modal.</p>
-        <div class="d-flex flex-wrap gap-2">
-          <ui-button
-            [text]="animation() ? 'Desativar animação' : 'Ativar animação'"
-            variant="secondary"
-            (clicked)="animation.update(value => !value)"
+        <div class="form-check form-switch mb-3">
+          <input
+            #animationSwitch
+            class="form-check-input"
+            type="checkbox"
+            role="switch"
+            id="modal-animation"
+            [checked]="animation()"
+            (change)="animation.set(animationSwitch.checked)"
           />
+          <label class="form-check-label" for="modal-animation">
+            Animação fade: {{ animation() ? 'habilitada' : 'desabilitada' }}
+          </label>
+        </div>
+
+        <div>
           <ui-button text="Abrir exemplo" (clicked)="animationOpen.set(true)" />
         </div>
       </div>

@@ -186,6 +186,7 @@ export class UiModal implements OnInit {
     this.modal?.dispose();
 
     this.modalConfiguration = configuration;
+    this.element.classList.toggle('fade', configuration.animation);
     this.animationEnabled.set(configuration.animation);
     this.modal = new Modal(this.element, {
       backdrop: configuration.backdrop,
