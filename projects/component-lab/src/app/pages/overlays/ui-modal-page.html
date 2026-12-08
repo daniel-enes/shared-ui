@@ -1,23 +1,186 @@
 <section class="container-fluid px-0" aria-labelledby="ui-modal-title">
   <h1 id="ui-modal-title">UiModal</h1>
   <p class="text-body-secondary">
-    Abra e feche o modal pelo botão, pelo controle do cabeçalho ou pelo botão do rodapé.
+    Experimente as variações de tamanho, posicionamento, rolagem, fullscreen e comportamento.
   </p>
 
-  <div class="card">
-    <div class="card-body">
-      <ui-button text="Abrir modal" icon="bi bi-window" (clicked)="showModal = true" />
-      <p class="mt-3 mb-0" role="status">
-        Estado open: <strong>{{ showModal ? 'true' : 'false' }}</strong>
-      </p>
-    </div>
+  <div class="vstack gap-4">
+    <section class="card" aria-labelledby="basic-example-title">
+      <div class="card-body">
+        <h2 id="basic-example-title" class="h4">Demonstração básica</h2>
+        <ui-button text="Abrir modal" icon="bi bi-window" (clicked)="basicOpen.set(true)" />
+        <p class="mt-3 mb-0" role="status">
+          Estado open: <strong>{{ basicOpen() ? 'true' : 'false' }}</strong>
+        </p>
+      </div>
+
+      <ui-modal
+        [open]="basicOpen()"
+        (openChange)="basicOpen.set($event)"
+        title="Detalhes"
+      >
+        <p>Conteúdo do modal projetado pelo Angular.</p>
+
+        <div modal-footer>
+          <ui-button text="Fechar" variant="secondary" (clicked)="basicOpen.set(false)" />
+        </div>
+      </ui-modal>
+    </section>
+
+    <section class="card" aria-labelledby="sizes-title">
+      <div class="card-body">
+        <h2 id="sizes-title" class="h4">1. Tamanhos</h2>
+        <p>Escolha uma variação para abrir o modal correspondente.</p>
+        <div class="d-flex flex-wrap gap-2">
+          @for (option of sizeOptions; track option.label) {
+            <ui-button
+              [text]="option.label"
+              variant="secondary"
+              (clicked)="openSize(option.value)"
+            />
+          }
+        </div>
+      </div>
+
+      <ui-modal
+        [open]="sizeOpen()"
+        (openChange)="sizeOpen.set($event)"
+        [size]="selectedSize()"
+        title="Variação de tamanho"
+      >
+        <p>O tamanho selecionado usa as classes oficiais de diálogo do Bootstrap.</p>
+        <div modal-footer>
+          <ui-button text="Fechar" variant="secondary" (clicked)="sizeOpen.set(false)" />
+        </div>
+      </ui-modal>
+    </section>
+
+    <section class="card" aria-labelledby="layout-title">
+      <div class="card-body">
+        <h2 id="layout-title" class="h4">2. Centralização e rolagem</h2>
+        <p>Altere as opções de layout e abra o modal para observar o resultado.</p>
+        <div class="d-flex flex-wrap gap-2">
+          <ui-button
+            [text]="centered() ? 'Desativar centralização' : 'Ativar centralização'"
+            variant="secondary"
+            (clicked)="centered.update(value => !value)"
+          />
+          <ui-button
+            [text]="scrollable() ? 'Desativar rolagem' : 'Ativar rolagem'"
+            variant="secondary"
+            (clicked)="scrollable.update(value => !value)"
+          />
+          <ui-button text="Abrir exemplo" (clicked)="layoutOpen.set(true)" />
+        </div>
+      </div>
+
+      <ui-modal
+        [open]="layoutOpen()"
+        (openChange)="layoutOpen.set($event)"
+        [centered]="centered()"
+        [scrollable]="scrollable()"
+        title="Centralização e rolagem"
+      >
+        <p>Ative a rolagem interna para manter o cabeçalho e o rodapé visíveis.</p>
+        @for (line of scrollContent; track line) {
+          <p>{{ line }}</p>
+        }
+        <div modal-footer>
+          <ui-button text="Fechar" variant="secondary" (clicked)="layoutOpen.set(false)" />
+        </div>
+      </ui-modal>
+    </section>
+
+    <section class="card" aria-labelledby="fullscreen-title">
+      <div class="card-body">
+        <h2 id="fullscreen-title" class="h4">3. Fullscreen e breakpoints</h2>
+        <div class="d-flex flex-wrap gap-2">
+          @for (option of fullscreenOptions; track option.label) {
+            <ui-button
+              [text]="option.label"
+              variant="secondary"
+              (clicked)="openFullscreen(option.value)"
+            />
+          }
+        </div>
+      </div>
+
+      <ui-modal
+        [open]="fullscreenOpen()"
+        (openChange)="fullscreenOpen.set($event)"
+        [fullscreen]="fullscreen()"
+        title="Fullscreen responsivo"
+      >
+        <p>O modo selecionado acompanha o breakpoint atual da janela.</p>
+        <div modal-footer>
+          <ui-button text="Fechar" variant="secondary" (clicked)="fullscreenOpen.set(false)" />
+        </div>
+      </ui-modal>
+    </section>
+
+    <section class="card" aria-labelledby="behavior-title">
+      <div class="card-body">
+        <h2 id="behavior-title" class="h4">4. Backdrop e teclado</h2>
+        <p>
+          Mudanças feitas enquanto o modal está aberto entram em vigor depois de fechá-lo e
+          afetam a próxima abertura.
+        </p>
+        <div class="d-flex flex-wrap gap-2">
+          @for (option of backdropOptions; track option.label) {
+            <ui-button
+              [text]="option.label"
+              variant="secondary"
+              (clicked)="backdrop.set(option.value)"
+            />
+          }
+          <ui-button
+            [text]="keyboard() ? 'Desabilitar Escape' : 'Habilitar Escape'"
+            variant="secondary"
+            (clicked)="keyboard.update(value => !value)"
+          />
+          <ui-button text="Abrir exemplo" (clicked)="behaviorOpen.set(true)" />
+        </div>
+      </div>
+
+      <ui-modal
+        [open]="behaviorOpen()"
+        (openChange)="behaviorOpen.set($event)"
+        [backdrop]="backdrop()"
+        [keyboard]="keyboard()"
+        title="Backdrop e teclado"
+      >
+        <p>Teste o fechamento pelo backdrop, por Escape e pelos botões do modal.</p>
+        <div modal-footer>
+          <ui-button text="Fechar" variant="secondary" (clicked)="behaviorOpen.set(false)" />
+        </div>
+      </ui-modal>
+    </section>
+
+    <section class="card" aria-labelledby="animation-title">
+      <div class="card-body">
+        <h2 id="animation-title" class="h4">5. Animação</h2>
+        <p>Alterações durante a abertura são aplicadas após fechar o modal.</p>
+        <div class="d-flex flex-wrap gap-2">
+          <ui-button
+            [text]="animation() ? 'Desativar animação' : 'Ativar animação'"
+            variant="secondary"
+            (clicked)="animation.update(value => !value)"
+          />
+          <ui-button text="Abrir exemplo" (clicked)="animationOpen.set(true)" />
+        </div>
+      </div>
+
+      <ui-modal
+        [open]="animationOpen()"
+        (openChange)="animationOpen.set($event)"
+        [animation]="animation()"
+        title="Animação"
+      >
+        <p>A animação utiliza a classe fade do Bootstrap.</p>
+        <div modal-footer>
+          <ui-button text="Fechar" variant="secondary" (clicked)="animationOpen.set(false)" />
+        </div>
+      </ui-modal>
+    </section>
   </div>
-
-  <ui-modal [(open)]="showModal" title="Detalhes">
-    <p>Conteúdo do modal projetado pelo Angular.</p>
-
-    <div modal-footer>
-      <ui-button text="Fechar" variant="secondary" (clicked)="showModal = false" />
-    </div>
-  </ui-modal>
 </section>

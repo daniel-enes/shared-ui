@@ -1,13 +1,27 @@
 <div
   #modalElement
-  class="modal fade"
+  class="modal"
+  [class.fade]="animationEnabled()"
   tabindex="-1"
   role="dialog"
   aria-hidden="true"
   [attr.aria-labelledby]="title() ? titleId : null"
   [attr.aria-label]="title() ? null : ariaLabel() || 'Diálogo'"
 >
-  <div class="modal-dialog">
+  <div
+    class="modal-dialog"
+    [class.modal-sm]="size() === 'sm'"
+    [class.modal-lg]="size() === 'lg'"
+    [class.modal-xl]="size() === 'xl'"
+    [class.modal-dialog-centered]="centered()"
+    [class.modal-dialog-scrollable]="scrollable()"
+    [class.modal-fullscreen]="fullscreen() === true"
+    [class.modal-fullscreen-sm-down]="fullscreen() === 'sm-down'"
+    [class.modal-fullscreen-md-down]="fullscreen() === 'md-down'"
+    [class.modal-fullscreen-lg-down]="fullscreen() === 'lg-down'"
+    [class.modal-fullscreen-xl-down]="fullscreen() === 'xl-down'"
+    [class.modal-fullscreen-xxl-down]="fullscreen() === 'xxl-down'"
+  >
     <div class="modal-content">
       <div class="modal-header">
         @if (title()) {

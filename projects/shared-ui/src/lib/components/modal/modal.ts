@@ -6,11 +6,18 @@ import {
   ElementRef,
   inject,
   input,
+  OnInit,
   model,
+  signal,
   viewChild,
 } from '@angular/core';
 import Modal from 'bootstrap/js/dist/modal';
 import { UniqueIdService } from '../../forms/services/unique-id.service';
+import type {
+  UiModalBackdrop,
+  UiModalFullscreen,
+  UiModalSize,
+} from './modal-options.model';
 
 interface BootstrapModalInstance {
   show(): void;
@@ -18,22 +25,40 @@ interface BootstrapModalInstance {
   dispose(): void;
 }
 
+interface ModalConfiguration {
+  backdrop: UiModalBackdrop;
+  keyboard: boolean;
+  animation: boolean;
+}
+
 @Component({
   selector: 'ui-modal',
   templateUrl: './modal.html',
   styleUrl: './modal.scss',
 })
-export class UiModal {
+export class UiModal implements OnInit {
   readonly open = model(false);
   readonly title = input('');
   readonly ariaLabel = input('Diálogo');
   readonly closeLabel = input('Fechar');
+  readonly size = input<UiModalSize>();
+  readonly centered = input(false);
+  readonly scrollable = input(false);
+  readonly fullscreen = input<UiModalFullscreen>(false);
+  /** Changes while open take effect after it closes, for the next opening. */
+  readonly backdrop = input<UiModalBackdrop>(true);
+  /** Changes while open take effect after it closes, for the next opening. */
+  readonly keyboard = input(true);
+  /** Changes while open take effect after it closes, for the next opening. */
+  readonly animation = input(true);
 
   protected readonly titleId = inject(UniqueIdService).generate('modal-title');
+  protected readonly animationEnabled = signal(true);
 
   private readonly modalElement = viewChild<ElementRef<HTMLElement>>('modalElement');
   private element: HTMLElement | null = null;
   private modal: BootstrapModalInstance | null = null;
+  private modalConfiguration: ModalConfiguration | null = null;
   private modalIsActive = false;
   private destroying = false;
 
@@ -50,7 +75,10 @@ export class UiModal {
 
     if (this.destroying) {
       this.disposeModal();
+      return;
     }
+
+    this.applyConfigurationIfClosed(this.readConfiguration());
   };
 
   private readonly hideAfterShown = (): void => {
@@ -79,7 +107,21 @@ export class UiModal {
       }
     });
 
+    effect(() => {
+      const configuration = this.readConfiguration();
+
+      if (!this.modal || this.destroying) {
+        return;
+      }
+
+      this.applyConfigurationIfClosed(configuration);
+    });
+
     inject(DestroyRef).onDestroy(() => this.destroyModal());
+  }
+
+  ngOnInit(): void {
+    this.animationEnabled.set(this.animation());
   }
 
   protected close(): void {
@@ -94,13 +136,63 @@ export class UiModal {
     }
 
     this.element = element;
-    this.modal = new Modal(element);
-    element.addEventListener('show.bs.modal', this.onShow);
-    element.addEventListener('hidden.bs.modal', this.onHidden);
+    this.createModal(this.readConfiguration());
 
     if (this.open()) {
-      this.modal.show();
+      this.modal?.show();
     }
+  }
+
+  private readConfiguration(): ModalConfiguration {
+    return {
+      backdrop: this.backdrop(),
+      keyboard: this.keyboard(),
+      animation: this.animation(),
+    };
+  }
+
+  private applyConfigurationIfClosed(configuration: ModalConfiguration): void {
+    if (
+      !this.element ||
+      this.modalIsActive ||
+      this.open() ||
+      this.destroying ||
+      this.hasSameConfiguration(configuration)
+    ) {
+      return;
+    }
+
+    this.createModal(configuration);
+  }
+
+  private hasSameConfiguration(configuration: ModalConfiguration): boolean {
+    const current = this.modalConfiguration;
+
+    return (
+      current !== null &&
+      current.backdrop === configuration.backdrop &&
+      current.keyboard === configuration.keyboard &&
+      current.animation === configuration.animation
+    );
+  }
+
+  private createModal(configuration: ModalConfiguration): void {
+    if (!this.element) {
+      return;
+    }
+
+    this.element.removeEventListener('show.bs.modal', this.onShow);
+    this.element.removeEventListener('hidden.bs.modal', this.onHidden);
+    this.modal?.dispose();
+
+    this.modalConfiguration = configuration;
+    this.animationEnabled.set(configuration.animation);
+    this.modal = new Modal(this.element, {
+      backdrop: configuration.backdrop,
+      keyboard: configuration.keyboard,
+    });
+    this.element.addEventListener('show.bs.modal', this.onShow);
+    this.element.addEventListener('hidden.bs.modal', this.onHidden);
   }
 
   private destroyModal(): void {
@@ -134,6 +226,7 @@ export class UiModal {
 
     this.modal?.dispose();
     this.modal = null;
+    this.modalConfiguration = null;
     this.element = null;
     this.modalIsActive = false;
   }

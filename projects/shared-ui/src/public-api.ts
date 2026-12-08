@@ -50,3 +50,8 @@ export { UiAlert } from './lib/components/alert/alert/alert';
 export type { UiAlertVariant } from './lib/components/alert/alert/alert-variant.model';
 
 export { UiModal } from './lib/components/modal/modal';
+export type {
+  UiModalBackdrop,
+  UiModalFullscreen,
+  UiModalSize,
+} from './lib/components/modal/modal-options.model';
