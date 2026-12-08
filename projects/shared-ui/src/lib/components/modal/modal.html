@@ -1,0 +1,33 @@
+<div
+  #modalElement
+  class="modal fade"
+  tabindex="-1"
+  role="dialog"
+  aria-hidden="true"
+  [attr.aria-labelledby]="title() ? titleId : null"
+  [attr.aria-label]="title() ? null : ariaLabel() || 'Diálogo'"
+>
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        @if (title()) {
+          <h1 class="modal-title fs-5" [id]="titleId">{{ title() }}</h1>
+        }
+        <button
+          type="button"
+          class="btn-close"
+          [attr.aria-label]="closeLabel()"
+          (click)="close()"
+        ></button>
+      </div>
+
+      <div class="modal-body">
+        <ng-content />
+      </div>
+
+      <div class="modal-footer">
+        <ng-content select="[modal-footer]" />
+      </div>
+    </div>
+  </div>
+</div>

@@ -48,3 +48,5 @@ export type { RouterLinkTarget } from './lib/components/button/button-link/butto
 
 export { UiAlert } from './lib/components/alert/alert/alert';
 export type { UiAlertVariant } from './lib/components/alert/alert/alert-variant.model';
+
+export { UiModal } from './lib/components/modal/modal';

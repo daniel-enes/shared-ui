@@ -39,6 +39,11 @@ export const routes: Routes = [
       import('./pages/buttons/ui-button-link-page').then(m => m.UiButtonLinkPage),
   },
   {
+    path: 'buttons/ui-modal',
+    title: 'UiModal | Component Lab',
+    loadComponent: () => import('./pages/buttons/ui-modal-page').then(m => m.UiModalPage),
+  },
+  {
     path: 'feedback/ui-alert',
     title: 'UiAlert | Component Lab',
     loadComponent: () => import('./pages/feedback/ui-alert-page').then(m => m.UiAlertPage),

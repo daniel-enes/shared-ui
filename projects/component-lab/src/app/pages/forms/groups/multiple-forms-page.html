@@ -32,7 +32,13 @@
               placeholder="Informe seu email"
               fieldName="email"
             />
-            <button type="submit" class="btn btn-primary">Enviar primeiro formulário</button>
+            <button
+              type="submit"
+              class="btn btn-primary"
+              [disabled]="firstForm().submitting()"
+            >
+              Enviar primeiro formulário
+            </button>
             @if (firstSubmitted()) {
               <p class="alert alert-success mt-3 mb-0" role="status">Formulário enviado.</p>
             }
@@ -71,7 +77,13 @@
               placeholder="Informe seu email"
               fieldName="email"
             />
-            <button type="submit" class="btn btn-success">Enviar segundo formulário</button>
+            <button
+              type="submit"
+              class="btn btn-success"
+              [disabled]="secondForm().submitting()"
+            >
+              Enviar segundo formulário
+            </button>
             @if (secondSubmitted()) {
               <p class="alert alert-success mt-3 mb-0" role="status">Formulário enviado.</p>
             }

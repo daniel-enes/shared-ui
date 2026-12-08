@@ -1,0 +1,23 @@
+<section class="container-fluid px-0" aria-labelledby="ui-modal-title">
+  <h1 id="ui-modal-title">UiModal</h1>
+  <p class="text-body-secondary">
+    Abra e feche o modal pelo botão, pelo controle do cabeçalho ou pelo botão do rodapé.
+  </p>
+
+  <div class="card">
+    <div class="card-body">
+      <ui-button text="Abrir modal" icon="bi bi-window" (clicked)="showModal = true" />
+      <p class="mt-3 mb-0" role="status">
+        Estado open: <strong>{{ showModal ? 'true' : 'false' }}</strong>
+      </p>
+    </div>
+  </div>
+
+  <ui-modal [(open)]="showModal" title="Detalhes">
+    <p>Conteúdo do modal projetado pelo Angular.</p>
+
+    <div modal-footer>
+      <ui-button text="Fechar" variant="secondary" (clicked)="showModal = false" />
+    </div>
+  </ui-modal>
+</section>
