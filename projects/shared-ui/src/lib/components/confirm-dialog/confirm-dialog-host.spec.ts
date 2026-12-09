@@ -80,7 +80,7 @@ describe('UiConfirmDialogHost', () => {
       message: 'Deseja publicar?',
       confirmText: 'Publicar',
       cancelText: 'Voltar',
-      confirmVariant: 'success',
+      confirmVariant: 'outline-danger',
     });
     fixture.detectChanges();
     await fixture.whenStable();
@@ -93,9 +93,9 @@ describe('UiConfirmDialogHost', () => {
     expect(modalElement.textContent).toContain('Publicar avaliação');
     expect(modalElement.textContent).toContain('Deseja publicar?');
     expect(buttons[0].textContent).toContain('Voltar');
-    expect(buttons[0].classList).toContain('btn-outline-success');
+    expect(buttons[0].classList).toContain('btn-secondary');
     expect(buttons[1].textContent).toContain('Publicar');
-    expect(buttons[1].classList).toContain('btn-success');
+    expect(buttons[1].classList).toContain('btn-outline-danger');
 
     buttons[1].click();
     fixture.detectChanges();

@@ -9,12 +9,12 @@
     <div modal-footer class="d-flex gap-2">
       <ui-button
         [text]="request.cancelText"
-        [variant]="cancelVariant(request.confirmVariant)"
+        variant="secondary"
         (clicked)="cancel()"
       />
       <ui-button
         [text]="request.confirmText"
-        [variant]="solidVariant(request.confirmVariant)"
+        [variant]="request.confirmVariant"
         (clicked)="confirm()"
       />
     </div>
