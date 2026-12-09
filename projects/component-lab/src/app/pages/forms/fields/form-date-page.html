@@ -1,0 +1,35 @@
+<section class="container-fluid px-0" aria-labelledby="form-date-title">
+  <h1 id="form-date-title">FormDate</h1>
+  <p class="text-body-secondary">
+    Informe uma data entre 01/01/2000 e 31/12/2026. A validação é aplicada ao campo.
+  </p>
+
+  <div class="card">
+    <div class="card-body">
+      <ui-form-date
+        [field]="dateForm.date"
+        label="Data"
+        fieldName="date"
+        description="Campo obrigatório; os limites são verificados pela validação do formulário."
+        [messages]="messages"
+      />
+
+      <div class="form-check mt-3">
+        <input
+          #disabledControl
+          id="form-date-disabled"
+          class="form-check-input"
+          type="checkbox"
+          [checked]="isDisabled()"
+          (change)="isDisabled.set(disabledControl.checked)"
+        />
+        <label class="form-check-label" for="form-date-disabled">
+          Desabilitar o campo
+        </label>
+      </div>
+
+      <h2 class="h6 mt-4">Modelo atual</h2>
+      <pre class="mb-0">{{ model() | json }}</pre>
+    </div>
+  </div>
+</section>

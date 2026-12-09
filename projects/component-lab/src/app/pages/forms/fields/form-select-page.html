@@ -1,0 +1,36 @@
+<section class="container-fluid px-0" aria-labelledby="form-select-title">
+  <h1 id="form-select-title">FormSelect</h1>
+  <p class="text-body-secondary">
+    Escolha uma opção para atualizar o modelo. Saia do campo sem selecionar para ver a validação.
+  </p>
+
+  <div class="card">
+    <div class="card-body">
+      <ui-form-select
+        [field]="countryForm.country"
+        label="País"
+        fieldName="country"
+        placeholder="Selecione um país"
+        description="A lista também contém uma opção indisponível."
+        [options]="countries"
+      />
+
+      <div class="form-check mt-3">
+        <input
+          #disabledControl
+          id="form-select-disabled"
+          class="form-check-input"
+          type="checkbox"
+          [checked]="isDisabled()"
+          (change)="isDisabled.set(disabledControl.checked)"
+        />
+        <label class="form-check-label" for="form-select-disabled">
+          Desabilitar o campo
+        </label>
+      </div>
+
+      <h2 class="h6 mt-4">Modelo atual</h2>
+      <pre class="mb-0">{{ model() | json }}</pre>
+    </div>
+  </div>
+</section>

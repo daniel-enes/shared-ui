@@ -77,6 +77,66 @@ export const routes: Routes = [
       import('./pages/forms/fields/form-textarea-page').then(m => m.FormTextareaPage),
   },
   {
+    path: 'form-fields/form-select',
+    title: 'FormSelect | Component Lab',
+    loadComponent: () =>
+      import('./pages/forms/fields/form-select-page').then(m => m.FormSelectPage),
+  },
+  {
+    path: 'form-fields/form-number',
+    title: 'FormNumber | Component Lab',
+    loadComponent: () =>
+      import('./pages/forms/fields/form-number-page').then(m => m.FormNumberPage),
+  },
+  {
+    path: 'form-fields/form-date',
+    title: 'FormDate | Component Lab',
+    loadComponent: () =>
+      import('./pages/forms/fields/form-date-page').then(m => m.FormDatePage),
+  },
+  {
+    path: 'form-fields/form-time',
+    title: 'FormTime | Component Lab',
+    loadComponent: () =>
+      import('./pages/forms/fields/form-time-page').then(m => m.FormTimePage),
+  },
+  {
+    path: 'form-fields/form-date-time',
+    title: 'FormDateTime | Component Lab',
+    loadComponent: () =>
+      import('./pages/forms/fields/form-date-time-page').then(m => m.FormDateTimePage),
+  },
+  {
+    path: 'form-fields/form-radio-group',
+    title: 'FormRadioGroup | Component Lab',
+    loadComponent: () =>
+      import('./pages/forms/fields/form-radio-group-page').then(m => m.FormRadioGroupPage),
+  },
+  {
+    path: 'form-fields/form-file',
+    title: 'FormFile | Component Lab',
+    loadComponent: () =>
+      import('./pages/forms/fields/form-file-page').then(m => m.FormFilePage),
+  },
+  {
+    path: 'form-fields/form-switch',
+    title: 'FormSwitch | Component Lab',
+    loadComponent: () =>
+      import('./pages/forms/fields/form-switch-page').then(m => m.FormSwitchPage),
+  },
+  {
+    path: 'form-fields/form-checkbox',
+    title: 'FormCheckbox | Component Lab',
+    loadComponent: () =>
+      import('./pages/forms/fields/form-checkbox-page').then(m => m.FormCheckboxPage),
+  },
+  {
+    path: 'form-groups/form-field-group',
+    title: 'FormFieldGroup | Component Lab',
+    loadComponent: () =>
+      import('./pages/forms/groups/form-field-group-page').then(m => m.FormFieldGroupPage),
+  },
+  {
     path: 'form-groups/registration',
     title: 'Registration Form | Component Lab',
     loadComponent: () =>

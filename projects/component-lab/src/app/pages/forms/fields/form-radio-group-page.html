@@ -1,0 +1,51 @@
+<section class="container-fluid px-0" aria-labelledby="form-radio-group-title">
+  <h1 id="form-radio-group-title">FormRadioGroup</h1>
+  <p class="text-body-secondary">
+    Escolha como prefere receber contato. A seleção atual aparece abaixo do grupo.
+  </p>
+
+  <div class="card">
+    <div class="card-body">
+      <ui-form-radio-group
+        [field]="contactForm.contactMethod"
+        label="Método de contato"
+        fieldName="contactMethod"
+        description="Selecione uma única opção."
+        [options]="contactMethods"
+        [inline]="inline()"
+      />
+
+      <div class="form-check mt-3">
+        <input
+          #inlineControl
+          id="form-radio-inline"
+          class="form-check-input"
+          type="checkbox"
+          [checked]="inline()"
+          (change)="inline.set(inlineControl.checked)"
+        />
+        <label class="form-check-label" for="form-radio-inline">
+          Exibir opções na horizontal
+        </label>
+      </div>
+      <div class="form-check mt-2">
+        <input
+          #disabledControl
+          id="form-radio-disabled"
+          class="form-check-input"
+          type="checkbox"
+          [checked]="isDisabled()"
+          (change)="isDisabled.set(disabledControl.checked)"
+        />
+        <label class="form-check-label" for="form-radio-disabled">
+          Desabilitar o grupo
+        </label>
+      </div>
+
+      <p class="mt-4 mb-2" role="status">
+        Seleção atual: <strong>{{ model().contactMethod || 'nenhuma' }}</strong>
+      </p>
+      <pre class="mb-0">{{ model() | json }}</pre>
+    </div>
+  </div>
+</section>

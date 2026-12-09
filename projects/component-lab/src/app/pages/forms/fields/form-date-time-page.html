@@ -1,0 +1,36 @@
+<section class="container-fluid px-0" aria-labelledby="form-date-time-title">
+  <h1 id="form-date-time-title">FormDateTime</h1>
+  <p class="text-body-secondary">
+    Selecione uma data e horário dentro do intervalo definido; o step corresponde a 15 minutos.
+  </p>
+
+  <div class="card">
+    <div class="card-body">
+      <ui-form-datetime
+        [field]="appointmentForm.appointment"
+        label="Agendamento"
+        fieldName="appointment"
+        description="Obrigatório; limites de data e horário são verificados pelo formulário."
+        [step]="900"
+        [messages]="messages"
+      />
+
+      <div class="form-check mt-3">
+        <input
+          #disabledControl
+          id="form-datetime-disabled"
+          class="form-check-input"
+          type="checkbox"
+          [checked]="isDisabled()"
+          (change)="isDisabled.set(disabledControl.checked)"
+        />
+        <label class="form-check-label" for="form-datetime-disabled">
+          Desabilitar o campo
+        </label>
+      </div>
+
+      <h2 class="h6 mt-4">Modelo atual</h2>
+      <pre class="mb-0">{{ model() | json }}</pre>
+    </div>
+  </div>
+</section>

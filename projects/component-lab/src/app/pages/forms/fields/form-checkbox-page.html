@@ -1,0 +1,47 @@
+<section class="container-fluid px-0" aria-labelledby="form-checkbox-title">
+  <h1 id="form-checkbox-title">FormCheckbox</h1>
+  <p class="text-body-secondary">
+    O primeiro checkbox representa uma aceitação obrigatória; os demais mostram opções independentes.
+  </p>
+
+  <div class="card">
+    <div class="card-body">
+      <ui-form-checkbox
+        [field]="preferencesForm.acceptTerms"
+        label="Aceito os termos de uso"
+        fieldName="acceptTerms"
+        description="Marque para satisfazer a validação."
+        [messages]="messages"
+      />
+
+      <div class="form-check mt-3">
+        <input
+          #disabledControl
+          id="form-checkbox-disabled"
+          class="form-check-input"
+          type="checkbox"
+          [checked]="isDisabled()"
+          (change)="isDisabled.set(disabledControl.checked)"
+        />
+        <label class="form-check-label" for="form-checkbox-disabled">
+          Desabilitar a aceitação
+        </label>
+      </div>
+
+      <fieldset class="mt-4">
+        <legend class="h6">Preferências opcionais</legend>
+        <ui-form-checkbox
+          [field]="preferencesForm.productUpdates"
+          label="Receber novidades sobre produtos"
+        />
+        <ui-form-checkbox
+          [field]="preferencesForm.eventInvitations"
+          label="Receber convites para eventos"
+        />
+      </fieldset>
+
+      <h2 class="h6 mt-4">Modelo atual</h2>
+      <pre class="mb-0">{{ model() | json }}</pre>
+    </div>
+  </div>
+</section>

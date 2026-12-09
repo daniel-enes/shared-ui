@@ -1,0 +1,50 @@
+<section class="container-fluid px-0" aria-labelledby="form-field-group-title">
+  <h1 id="form-field-group-title">FormFieldGroup</h1>
+  <p class="text-body-secondary">
+    Agrupe controles relacionados com um rótulo e uma descrição acessíveis.
+  </p>
+
+  <div class="card">
+    <div class="card-body">
+      <form (submit)="onSubmit($event)" novalidate>
+        <ui-form-field-group
+          label="Dados de contato"
+          description="Informe como identificar e localizar esta pessoa."
+        >
+          <ui-form-input
+            [field]="contactForm.firstName"
+            label="Nome"
+            fieldName="firstName"
+            inputId="contact-first-name"
+            placeholder="Seu nome"
+          />
+          <ui-form-input
+            [field]="contactForm.email"
+            label="Email"
+            fieldName="email"
+            inputId="contact-email"
+            type="email"
+            placeholder="nome@exemplo.com"
+          />
+          <ui-form-select
+            [field]="contactForm.country"
+            label="País"
+            fieldName="country"
+            inputId="contact-country"
+            [options]="countries"
+          />
+        </ui-form-field-group>
+        <button type="submit" class="btn btn-primary">Validar contato</button>
+      </form>
+
+      @if (submitted()) {
+        <p class="alert alert-success mt-3 mb-0" role="status">
+          Dados de contato válidos.
+        </p>
+      }
+
+      <h2 class="h6 mt-4">Modelo do formulário</h2>
+      <pre class="mb-0">{{ model() | json }}</pre>
+    </div>
+  </div>
+</section>

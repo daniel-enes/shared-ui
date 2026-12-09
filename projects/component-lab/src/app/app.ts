@@ -36,11 +36,21 @@ export class App {
       demos: [
         { label: 'FormInput', path: '/form-fields/form-input' },
         { label: 'FormTextarea', path: '/form-fields/form-textarea' },
+        { label: 'FormSelect', path: '/form-fields/form-select' },
+        { label: 'FormNumber', path: '/form-fields/form-number' },
+        { label: 'FormDate', path: '/form-fields/form-date' },
+        { label: 'FormTime', path: '/form-fields/form-time' },
+        { label: 'FormDateTime', path: '/form-fields/form-date-time' },
+        { label: 'FormRadioGroup', path: '/form-fields/form-radio-group' },
+        { label: 'FormFile', path: '/form-fields/form-file' },
+        { label: 'FormSwitch', path: '/form-fields/form-switch' },
+        { label: 'FormCheckbox', path: '/form-fields/form-checkbox' },
       ],
     },
     {
       label: 'Form Groups',
       demos: [
+        { label: 'FormFieldGroup', path: '/form-groups/form-field-group' },
         { label: 'Registration Form', path: '/form-groups/registration' },
         { label: 'Multiple Forms', path: '/form-groups/multiple-forms' },
       ],

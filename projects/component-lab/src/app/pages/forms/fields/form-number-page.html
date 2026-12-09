@@ -1,0 +1,36 @@
+<section class="container-fluid px-0" aria-labelledby="form-number-title">
+  <h1 id="form-number-title">FormNumber</h1>
+  <p class="text-body-secondary">
+    O campo valida valores entre 1 e 10; o step define incrementos de uma unidade.
+  </p>
+
+  <div class="card">
+    <div class="card-body">
+      <ui-form-number
+        [field]="quantityForm.quantity"
+        label="Quantidade"
+        fieldName="quantity"
+        placeholder="Informe um número"
+        description="Valor obrigatório, mínimo 1 e máximo 10."
+        [step]="1"
+      />
+
+      <div class="form-check mt-3">
+        <input
+          #disabledControl
+          id="form-number-disabled"
+          class="form-check-input"
+          type="checkbox"
+          [checked]="isDisabled()"
+          (change)="isDisabled.set(disabledControl.checked)"
+        />
+        <label class="form-check-label" for="form-number-disabled">
+          Desabilitar o campo
+        </label>
+      </div>
+
+      <h2 class="h6 mt-4">Modelo atual</h2>
+      <pre class="mb-0">{{ model() | json }}</pre>
+    </div>
+  </div>
+</section>

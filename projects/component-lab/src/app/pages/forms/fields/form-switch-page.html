@@ -1,0 +1,49 @@
+<section class="container-fluid px-0" aria-labelledby="form-switch-title">
+  <h1 id="form-switch-title">FormSwitch</h1>
+  <p class="text-body-secondary">
+    Alterne uma preferência booleana e observe o estado refletido no resultado.
+  </p>
+
+  <div class="card">
+    <div class="card-body">
+      <ui-form-switch
+        [field]="settingsForm.notificationsEnabled"
+        label="Receber notificações"
+        description="A preferência pode ser ligada ou desligada."
+        [labelPosition]="labelPosition()"
+      />
+
+      <div class="form-check mt-3">
+        <input
+          #disabledControl
+          id="form-switch-disabled"
+          class="form-check-input"
+          type="checkbox"
+          [checked]="isDisabled()"
+          (change)="isDisabled.set(disabledControl.checked)"
+        />
+        <label class="form-check-label" for="form-switch-disabled">
+          Desabilitar o controle
+        </label>
+      </div>
+      <div class="mt-3">
+        <label class="form-label" for="form-switch-label-position">Posição do rótulo</label>
+        <select
+          #positionControl
+          id="form-switch-label-position"
+          class="form-select"
+          [value]="labelPosition()"
+          (change)="labelPosition.set(positionControl.value === 'start' ? 'start' : 'end')"
+        >
+          <option value="end">Depois do switch</option>
+          <option value="start">Antes do switch</option>
+        </select>
+      </div>
+
+      <p class="mt-4 mb-2" role="status">
+        Notificações: <strong>{{ model().notificationsEnabled ? 'ligadas' : 'desligadas' }}</strong>
+      </p>
+      <pre class="mb-0">{{ model() | json }}</pre>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,36 @@
+<section class="container-fluid px-0" aria-labelledby="form-time-title">
+  <h1 id="form-time-title">FormTime</h1>
+  <p class="text-body-secondary">
+    Horários permitidos: das 09:00 às 17:00, em intervalos de 15 minutos.
+  </p>
+
+  <div class="card">
+    <div class="card-body">
+      <ui-form-time
+        [field]="timeForm.time"
+        label="Horário"
+        fieldName="time"
+        description="O intervalo é validado no formulário; step é informado em segundos."
+        [step]="900"
+        [messages]="messages"
+      />
+
+      <div class="form-check mt-3">
+        <input
+          #disabledControl
+          id="form-time-disabled"
+          class="form-check-input"
+          type="checkbox"
+          [checked]="isDisabled()"
+          (change)="isDisabled.set(disabledControl.checked)"
+        />
+        <label class="form-check-label" for="form-time-disabled">
+          Desabilitar o campo
+        </label>
+      </div>
+
+      <h2 class="h6 mt-4">Modelo atual</h2>
+      <pre class="mb-0">{{ model() | json }}</pre>
+    </div>
+  </div>
+</section>

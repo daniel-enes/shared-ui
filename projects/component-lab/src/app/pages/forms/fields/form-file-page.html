@@ -1,0 +1,39 @@
+<section class="container-fluid px-0" aria-labelledby="form-file-title">
+  <h1 id="form-file-title">FormFile</h1>
+  <p class="text-body-secondary">
+    Selecione um PDF ou PNG local. Esta demonstração não envia arquivos para nenhum servidor.
+  </p>
+
+  <div class="card">
+    <div class="card-body">
+      <ui-form-file
+        [formField]="attachmentForm.attachment"
+        label="Anexo obrigatório"
+        fieldName="attachment"
+        description="A seleção é local e pode ser removida no próprio campo."
+        accept=".pdf,application/pdf,image/png"
+      />
+
+      <div class="form-check mt-3">
+        <input
+          #disabledControl
+          id="form-file-disabled"
+          class="form-check-input"
+          type="checkbox"
+          [checked]="isDisabled()"
+          (change)="isDisabled.set(disabledControl.checked)"
+        />
+        <label class="form-check-label" for="form-file-disabled">
+          Desabilitar o campo
+        </label>
+      </div>
+
+      <p class="mt-4 mb-0" role="status">
+        Arquivo selecionado: {{ model().attachment?.name ?? 'nenhum' }}
+      </p>
+      <p class="text-body-secondary mb-0">
+        A API atual aceita um arquivo por campo e não oferece seleção múltipla.
+      </p>
+    </div>
+  </div>
+</section>
