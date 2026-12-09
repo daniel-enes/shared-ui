@@ -14,7 +14,7 @@ interface FormRadioGroupModel {
 })
 export class FormRadioGroupPage {
   protected readonly model = signal<FormRadioGroupModel>({
-    contactMethod: 'email',
+    contactMethod: '',
   });
   protected readonly isDisabled = signal(false);
   protected readonly inline = signal(false);

@@ -13,7 +13,7 @@ interface FormSelectModel {
   templateUrl: './form-select-page.html',
 })
 export class FormSelectPage {
-  protected readonly model = signal<FormSelectModel>({ country: 'PT' });
+  protected readonly model = signal<FormSelectModel>({ country: '' });
   protected readonly isDisabled = signal(false);
 
   protected readonly countryForm = form(this.model, path => {

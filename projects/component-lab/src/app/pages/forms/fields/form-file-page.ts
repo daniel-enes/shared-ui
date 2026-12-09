@@ -1,5 +1,5 @@
 import { Component, signal } from '@angular/core';
-import { disabled, form, required } from '@angular/forms/signals';
+import { disabled, FormField, form, required } from '@angular/forms/signals';
 import { FormFile } from 'shared-ui';
 
 interface FormFileModel {
@@ -8,7 +8,7 @@ interface FormFileModel {
 
 @Component({
   selector: 'app-form-file-page',
-  imports: [FormFile],
+  imports: [FormField, FormFile],
   templateUrl: './form-file-page.html',
 })
 export class FormFilePage {
