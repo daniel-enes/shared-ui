@@ -81,10 +81,13 @@ export class UiSidebarFlyoutCoordinator {
     if (!enabled && this.activeGroupId()) {
       const activeElement = this.document.activeElement;
       const focusIsInPanel = Boolean(this.panel?.contains(activeElement));
-      const focusIsOnTrigger = activeElement === this.trigger;
       this.close(restoreFocusOnClose && focusIsInPanel);
 
-      if (!restoreFocusOnClose && focusIsOnTrigger) {
+      if (
+        !restoreFocusOnClose &&
+        activeElement &&
+        activeElement === this.trigger
+      ) {
         this.blur(activeElement);
       }
     }
