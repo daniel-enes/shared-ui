@@ -1,3 +1,37 @@
+:root {
+  color-scheme: light;
+  --lab-page-background: #ffffff;
+  --lab-surface: #ffffff;
+  --lab-surface-muted: #f8f9fa;
+  --lab-text: #212529;
+  --lab-text-secondary: #6c757d;
+  --lab-border: #dee2e6;
+  --lab-accent: #0d6efd;
+  --lab-hover-surface: #e9ecef;
+  --lab-selection-surface: #cfe2ff;
+  --lab-selection-text: #084298;
+  --lab-nav-active-background: #0d6efd;
+  --lab-nav-active-text: #ffffff;
+  --lab-focus-ring: #0d6efd;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --lab-page-background: #121416;
+  --lab-surface: #1c1f23;
+  --lab-surface-muted: #252a30;
+  --lab-text: #e9ecef;
+  --lab-text-secondary: #adb5bd;
+  --lab-border: #495057;
+  --lab-accent: #6ea8fe;
+  --lab-hover-surface: #343a40;
+  --lab-selection-surface: #17365d;
+  --lab-selection-text: #cfe2ff;
+  --lab-nav-active-background: #0d6efd;
+  --lab-nav-active-text: #ffffff;
+  --lab-focus-ring: #86b7fe;
+}
+
 html,
 body {
   min-height: 100%;
@@ -5,6 +39,8 @@ body {
 
 body {
   margin: 0;
+  background-color: var(--lab-page-background);
+  color: var(--lab-text);
 }
 
 .ui-sidebar-demo__workspace

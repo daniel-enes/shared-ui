@@ -1,14 +1,33 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { ThemeService } from 'shared-ui';
+import type { ThemePreference } from 'shared-ui';
 import { UiConfirmDialogDemoHost } from './components/ui-confirm-dialog-demo-host';
 
 @Component({
   imports: [RouterLink, RouterLinkActive, RouterOutlet, UiConfirmDialogDemoHost],
   selector: 'app-root',
+  host: {
+    '[attr.data-bs-theme]': 'effectiveTheme()',
+  },
   styleUrl: './app.scss',
   templateUrl: './app.html',
 })
 export class App {
+  private readonly themeService = inject(ThemeService);
+
+  readonly selectedTheme = this.themeService.selectedTheme;
+  readonly effectiveTheme = this.themeService.effectiveTheme;
+
+  protected readonly themeModes: ReadonlyArray<{
+    value: ThemePreference;
+    label: string;
+  }> = [
+    { value: 'light', label: 'Light' },
+    { value: 'dark', label: 'Dark' },
+    { value: 'system', label: 'System' },
+  ];
+
   protected readonly categories = [
     {
       label: 'Buttons',
@@ -60,4 +79,8 @@ export class App {
       ],
     },
   ];
+
+  protected setTheme(theme: ThemePreference): void {
+    this.themeService.setTheme(theme);
+  }
 }

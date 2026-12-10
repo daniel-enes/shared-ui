@@ -10,42 +10,126 @@
 .lab-header {
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
   min-height: 4rem;
   padding-inline: 1.5rem;
-  border-bottom: 1px solid var(--bs-border-color);
-  background-color: var(--bs-body-bg);
+  border-bottom: 1px solid var(--lab-border);
+  background-color: var(--lab-surface);
 }
 
 .lab-brand {
   display: inline-flex;
   align-items: center;
   gap: 0.65rem;
-  color: var(--bs-emphasis-color);
+  color: var(--lab-text);
   font-size: 1.125rem;
   font-weight: 700;
   text-decoration: none;
 }
 
 .lab-brand i {
-  color: var(--bs-primary);
+  color: var(--lab-accent);
+}
+
+.lab-brand:focus-visible {
+  outline: 2px solid var(--lab-focus-ring);
+  outline-offset: 3px;
+  border-radius: 0.25rem;
+}
+
+.lab-header__actions {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.lab-theme-control {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.lab-theme-control__legend {
+  float: none;
+  width: auto;
+  margin: 0;
+  padding: 0;
+  color: var(--lab-text-secondary);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.lab-theme-control__options {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border: 1px solid var(--lab-border);
+  border-radius: 0.5rem;
+  background-color: var(--lab-surface-muted);
+}
+
+.lab-theme-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.55rem;
+  border: 1px solid transparent;
+  border-radius: 0.35rem;
+  color: var(--lab-text);
+  cursor: pointer;
+  font-size: 0.8125rem;
+  white-space: nowrap;
+}
+
+.lab-theme-option:hover:not(.lab-theme-option--selected) {
+  background-color: var(--lab-hover-surface);
+}
+
+.lab-theme-option--selected {
+  border-color: var(--lab-border);
+  background-color: var(--lab-selection-surface);
+  color: var(--lab-selection-text);
+  font-weight: 600;
+}
+
+.lab-theme-option__radio {
+  margin: 0;
+  accent-color: var(--lab-accent);
+}
+
+.lab-theme-option:focus-within {
+  outline: 2px solid var(--lab-focus-ring);
+  outline-offset: 2px;
+}
+
+.lab-theme-control__effective {
+  color: var(--lab-text-secondary);
+  font-size: 0.75rem;
+  white-space: nowrap;
 }
 
 .lab-content {
   display: grid;
   grid-template-columns: 16rem minmax(0, 1fr);
   min-height: calc(100vh - 4rem);
+  background-color: var(--lab-page-background);
 }
 
 .lab-sidebar {
   padding: 1.5rem 1rem;
-  border-right: 1px solid var(--bs-border-color);
-  background-color: var(--bs-tertiary-bg);
+  border-right: 1px solid var(--lab-border);
+  background-color: var(--lab-surface-muted);
 }
 
 .lab-sidebar__heading {
   margin: 0 0 0.75rem;
   padding-inline: 0.75rem;
-  color: var(--bs-secondary-color);
+  color: var(--lab-text-secondary);
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -53,23 +137,52 @@
 }
 
 .lab-sidebar .nav-link {
-  color: var(--bs-body-color);
+  color: var(--lab-text);
+}
+
+.lab-sidebar .nav-link:hover:not(.active) {
+  background-color: var(--lab-hover-surface);
+  color: var(--lab-text);
 }
 
 .lab-sidebar .nav-link.active,
 .lab-sidebar .nav-link.active:hover,
-.lab-sidebar .nav-link.active:focus,
-.lab-sidebar .nav-link.active:focus-visible,
+.lab-sidebar .nav-link.active:focus {
+  background-color: var(--lab-nav-active-background);
+  color: var(--lab-nav-active-text);
+}
+
 .lab-sidebar .nav-link.active :where(*) {
-  color: #fff;
+  color: var(--lab-nav-active-text);
+}
+
+.lab-sidebar .nav-link:focus-visible {
+  outline: 2px solid var(--lab-focus-ring);
+  outline-offset: 2px;
 }
 
 .lab-main {
   min-width: 0;
   padding: clamp(1.5rem, 4vw, 3rem);
+  background-color: var(--lab-page-background);
 }
 
 @media (max-width: 767.98px) {
+  .lab-header {
+    min-height: auto;
+    flex-wrap: wrap;
+    padding: 0.75rem 1rem;
+  }
+
+  .lab-header__actions {
+    flex: 1 1 100%;
+  }
+
+  .lab-theme-control {
+    width: 100%;
+    justify-content: space-between;
+  }
+
   .lab-content {
     grid-template-columns: minmax(0, 1fr);
     align-content: start;
@@ -88,5 +201,16 @@
 
   .lab-main {
     padding: 1.5rem 1rem;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .lab-theme-control {
+    flex-wrap: wrap;
+  }
+
+  .lab-theme-control__options {
+    width: 100%;
+    justify-content: space-between;
   }
 }
