@@ -1,0 +1,7 @@
+<div class="ui-tooltip__surface" [id]="tooltipId()" role="tooltip">
+  @if (templateContent(); as content) {
+    <ng-container [ngTemplateOutlet]="content" />
+  } @else {
+    {{ textContent() }}
+  }
+</div>

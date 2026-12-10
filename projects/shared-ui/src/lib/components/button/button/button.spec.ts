@@ -18,7 +18,13 @@ import { UiButton } from './button';
       [loadingMessage]="loadingMessage()"
       [disabled]="disabled()"
       [ariaLabel]="ariaLabel()"
+      [ariaDescribedBy]="ariaDescribedBy()"
       [title]="title()"
+      [uiTooltip]="tooltip()"
+      [uiTooltipPosition]="tooltipPosition()"
+      [uiTooltipShowDelay]="showDelay()"
+      [uiTooltipHideDelay]="hideDelay()"
+      [uiTooltipDisabled]="tooltipDisabled()"
       [fullWidth]="fullWidth()"
       (clicked)="handleClick()"
     />
@@ -44,7 +50,19 @@ class TestHostComponent {
 
   ariaLabel = signal('');
 
+  ariaDescribedBy = signal('');
+
   title = signal('');
+
+  tooltip = signal<string | null>(null);
+
+  tooltipPosition = signal<'top' | 'bottom' | 'left' | 'right'>('top');
+
+  showDelay = signal(300);
+
+  hideDelay = signal(100);
+
+  tooltipDisabled = signal(false);
 
   fullWidth = signal(false);
 
@@ -179,6 +197,25 @@ describe('UiButton', () => {
 
     expect(button.getAttribute('title')).toBe('Dica visual');
     expect(button.getAttribute('aria-label')).toBe('Remover usuário');
+  });
+
+  it('should forward tooltip descriptions and suppress duplicate native titles', () => {
+    const { fixture, button } = createFixture();
+
+    fixture.componentInstance.ariaDescribedBy.set('extra-description');
+    fixture.componentInstance.title.set('Native tooltip');
+    fixture.componentInstance.tooltip.set('Remove o registro');
+    fixture.detectChanges();
+
+    expect(button.getAttribute('aria-describedby')).toBe('extra-description');
+    expect(button.getAttribute('title')).toBeNull();
+
+    fixture.componentInstance.tooltipDisabled.set(true);
+    fixture.detectChanges();
+
+    expect(button.getAttribute('aria-describedby')).toBe('extra-description');
+    expect(button.getAttribute('title')).toBe('Native tooltip');
+    fixture.destroy();
   });
 
   it('should not set a title when neither title nor ariaLabel are provided', () => {

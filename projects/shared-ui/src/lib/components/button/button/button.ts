@@ -1,7 +1,9 @@
 import {
+  booleanAttribute,
   Component,
   computed,
   input,
+  numberAttribute,
   output
 } from '@angular/core';
 
@@ -9,6 +11,11 @@ import {
   UiButtonSize,
   UiButtonVariant
 } from '../button-variant.model';
+import { UiTooltip } from '../../tooltip/tooltip.directive';
+import type {
+  UiTooltipContent,
+  UiTooltipPosition,
+} from '../../tooltip/tooltip.model';
 
 /**
  * Executa uma ação e renderiza um elemento `<button>`.
@@ -19,6 +26,7 @@ import {
  */
 @Component({
   selector: 'ui-button',
+  imports: [UiTooltip],
   host: {
     '[class.ui-button--full-width]': 'fullWidth()'
   },
@@ -46,7 +54,19 @@ export class UiButton {
 
   readonly ariaLabel = input('');
 
+  readonly ariaDescribedBy = input('');
+
   readonly title = input('');
+
+  readonly uiTooltip = input<UiTooltipContent | null>(null);
+
+  readonly uiTooltipPosition = input<UiTooltipPosition>('top');
+
+  readonly uiTooltipShowDelay = input(300, { transform: numberAttribute });
+
+  readonly uiTooltipHideDelay = input(100, { transform: numberAttribute });
+
+  readonly uiTooltipDisabled = input(false, { transform: booleanAttribute });
 
   readonly fullWidth = input(false);
 

@@ -157,6 +157,68 @@ readonly visibleRecords = computed(() => {
 
 For remote pagination, handle the emitted page index in the application's own data-access layer, then supply the returned page index, page size, and overall total back to the paginator. The library does not prescribe a request format or backend integration. While loading, pass `[loading]="true"` to prevent duplicate navigation.
 
+## UiTooltip
+
+`UiTooltip` is a standalone directive backed by Angular CDK Overlay. Consumers of the
+library must install the compatible CDK peer dependency:
+
+```bash
+npm install @angular/cdk@^22.3.0
+```
+
+Import the directive where it is used. It works on native elements and on `UiButton`
+and `UiButtonLink`:
+
+```ts
+import { UiButton, UiTooltip } from 'shared-ui';
+
+@Component({
+  imports: [UiButton, UiTooltip],
+  // ...
+})
+export class ActionsComponent {}
+```
+
+```html
+<button
+  type="button"
+  aria-label="Remove record"
+  uiTooltip="Remove this record"
+  uiTooltipPosition="right"
+>
+  <i class="bi bi-trash" aria-hidden="true"></i>
+</button>
+
+<ui-button
+  icon="bi bi-trash"
+  ariaLabel="Remove record"
+  uiTooltip="Remove this record"
+  uiTooltipPosition="right"
+/>
+```
+
+The public inputs are `uiTooltip` (`string | TemplateRef<unknown>`),
+`uiTooltipPosition` (`top`, `bottom`, `left`, or `right`, default `top`),
+`uiTooltipShowDelay` (default 300 ms), `uiTooltipHideDelay` (default 100 ms), and
+`uiTooltipDisabled` (default `false`). The overlay tries the preferred placement first,
+then falls back to the other sides and adjusts to the viewport. It opens on pointer
+hover and keyboard focus, stays open while moving onto the panel, and closes on Escape.
+Touch pointers do not trigger the tooltip or intercept the control's action.
+
+Existing `aria-describedby` values are preserved and combined with the tooltip's unique
+ID while it is open. `UiButton` and `UiButtonLink` forward `ariaDescribedBy` to their
+native control; consumers do not need to access the generated ID. A configured tooltip
+suppresses a duplicate native `title` attribute on that control. Do not rely on a
+tooltip as the accessible name: icon-only buttons and links still need an appropriate
+`aria-label`/`ariaLabel`.
+
+Template content may use Angular markup, but must remain informational and non-
+interactive. Do not include buttons, links, inputs, or any content that needs focus.
+Tooltips use `role="tooltip"`, honor reduced-motion preferences, and are rendered in
+the CDK overlay container so they are not clipped by ancestor overflow. The directive
+guards browser-only behavior for server rendering and cleans up its overlay and event
+resources when destroyed.
+
 ## Future accessibility audit
 
 Pending follow-up: audit existing controls, especially `UiButton`, for accessible names on icon-only controls, whether a visual tooltip is needed, separation of accessible names from supplementary information, and consistency across buttons, links, and other icon-only controls. This is a future task; this documentation does not claim those APIs already exist.

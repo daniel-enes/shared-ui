@@ -73,6 +73,12 @@ export {
 } from './lib/components/sidebar/sidebar-projection.directive';
 export { UiSidebarGroupIcon } from './lib/components/sidebar/sidebar-group-icon.directive';
 
+export { UiTooltip } from './lib/components/tooltip/tooltip.directive';
+export type {
+  UiTooltipContent,
+  UiTooltipPosition,
+} from './lib/components/tooltip/tooltip.model';
+
 export { UiPagination } from './lib/components/pagination/pagination';
 export { UiPageSizeSelector } from './lib/components/pagination/page-size-selector';
 export { UiPaginationSummary } from './lib/components/pagination/pagination-summary';

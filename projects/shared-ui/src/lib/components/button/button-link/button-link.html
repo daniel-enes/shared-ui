@@ -7,7 +7,13 @@
   [rel]="rel() || undefined"
   [replaceUrl]="replaceUrl()"
   [attr.aria-label]="ariaLabel() || null"
-  [attr.title]="resolvedTitle() || null"
+  [uiTooltip]="uiTooltip()"
+  [uiTooltipPosition]="uiTooltipPosition()"
+  [uiTooltipShowDelay]="uiTooltipShowDelay()"
+  [uiTooltipHideDelay]="uiTooltipHideDelay()"
+  [uiTooltipDisabled]="uiTooltipDisabled()"
+  [aria-describedby]="ariaDescribedBy()"
+  [title]="resolvedTitle()"
   (click)="handleClick()"
 >
   @if (icon()) {

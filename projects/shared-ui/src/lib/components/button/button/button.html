@@ -4,7 +4,13 @@
   [disabled]="isDisabled()"
   [attr.aria-label]="ariaLabel() || null"
   [attr.aria-busy]="loading() ? 'true' : null"
-  [attr.title]="resolvedTitle() || null"
+  [uiTooltip]="uiTooltip()"
+  [uiTooltipPosition]="uiTooltipPosition()"
+  [uiTooltipShowDelay]="uiTooltipShowDelay()"
+  [uiTooltipHideDelay]="uiTooltipHideDelay()"
+  [uiTooltipDisabled]="uiTooltipDisabled()"
+  [aria-describedby]="ariaDescribedBy()"
+  [title]="resolvedTitle()"
   (click)="handleClick()"
 >
   @if (loading()) {

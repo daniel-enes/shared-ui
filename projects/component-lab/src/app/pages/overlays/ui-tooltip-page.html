@@ -1,0 +1,235 @@
+<section class="container-fluid px-0 ui-tooltip-demo" aria-labelledby="ui-tooltip-title">
+  <h1 id="ui-tooltip-title">UiTooltip</h1>
+  <p class="text-body-secondary">
+    Tooltips apresentam informação complementar. O texto ou o template não substitui
+    o nome acessível do controle.
+  </p>
+  <p class="alert alert-info" role="note">
+    Use os controles de tema do cabeçalho para verificar a aparência nos temas claro
+    e escuro. Os exemplos podem ser ativados com hover ou foco de teclado.
+  </p>
+
+  <div class="vstack gap-4">
+    <section class="card" aria-labelledby="tooltip-controls-title">
+      <div class="card-body">
+        <h2 id="tooltip-controls-title" class="h4">Posição e atrasos</h2>
+        <div class="row g-3 mb-4">
+          <div class="col-12 col-md-4">
+            <label class="form-label" for="tooltip-position">Posição preferida</label>
+            <select
+              id="tooltip-position"
+              class="form-select"
+              [value]="position()"
+              (change)="setPosition($event)"
+            >
+              @for (option of positions; track option) {
+                <option [value]="option">{{ option }}</option>
+              }
+            </select>
+          </div>
+          <div class="col-12 col-md-4">
+            <label class="form-label" for="tooltip-show-delay">Atraso para abrir</label>
+            <select
+              id="tooltip-show-delay"
+              class="form-select"
+              [value]="showDelay()"
+              (change)="setShowDelay($event)"
+            >
+              @for (delay of delays; track delay) {
+                <option [value]="delay">{{ delay }} ms</option>
+              }
+            </select>
+          </div>
+          <div class="col-12 col-md-4">
+            <label class="form-label" for="tooltip-hide-delay">Atraso para fechar</label>
+            <select
+              id="tooltip-hide-delay"
+              class="form-select"
+              [value]="hideDelay()"
+              (change)="setHideDelay($event)"
+            >
+              @for (delay of delays; track delay) {
+                <option [value]="delay">{{ delay }} ms</option>
+              }
+            </select>
+          </div>
+        </div>
+
+        <p class="small text-body-secondary">
+          Configuração atual: {{ position() }}, abre em {{ showDelay() }} ms e fecha
+          em {{ hideDelay() }} ms.
+        </p>
+        <div class="d-flex flex-wrap gap-2">
+          @for (option of positions; track option) {
+            <button
+              type="button"
+              class="btn btn-outline-primary"
+              [uiTooltip]="'Posição preferida: ' + option"
+              [uiTooltipPosition]="option"
+              [uiTooltipShowDelay]="showDelay()"
+              [uiTooltipHideDelay]="hideDelay()"
+            >
+              {{ option }}
+            </button>
+          }
+        </div>
+        <p class="small text-body-secondary mt-3 mb-0">
+          Passe o ponteiro ou use Tab para focar cada controle. Próximo às bordas,
+          o CDK tenta as posições alternativas e ajusta o painel ao viewport.
+        </p>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="tooltip-content-title">
+      <div class="card-body">
+        <h2 id="tooltip-content-title" class="h4">Texto e TemplateRef</h2>
+        <p>
+          Templates são destinados somente a conteúdo informativo, sem botões, links
+          ou campos que precisem receber foco.
+        </p>
+        <ng-template #customTooltip>
+          <span>
+            <strong>Informação complementar:</strong> este conteúdo vem de um
+            TemplateRef.
+          </span>
+        </ng-template>
+        <div class="d-flex flex-wrap gap-3">
+          <button
+            type="button"
+            class="btn btn-primary"
+            [uiTooltip]="'Texto complementar com a posição ' + position()"
+            [uiTooltipPosition]="position()"
+            [uiTooltipShowDelay]="showDelay()"
+            [uiTooltipHideDelay]="hideDelay()"
+          >
+            Tooltip textual
+          </button>
+          <button
+            type="button"
+            class="btn btn-secondary"
+            [uiTooltip]="customTooltip"
+            [uiTooltipPosition]="position()"
+          >
+            Tooltip com template
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="tooltip-components-title">
+      <div class="card-body">
+        <h2 id="tooltip-components-title" class="h4">
+          Elementos nativos, UiButton e UiButtonLink
+        </h2>
+        <div class="d-flex flex-wrap align-items-center gap-3">
+          <button
+            type="button"
+            class="btn btn-outline-secondary"
+            aria-describedby="tooltip-demo-description"
+            [uiTooltip]="'Informação adicional para o botão nativo'"
+          >
+            Botão nativo
+          </button>
+          <ui-button
+            icon="bi bi-trash"
+            ariaLabel="Remover registro"
+            ariaDescribedBy="tooltip-demo-description"
+            uiTooltip="Remove o registro selecionado"
+            [uiTooltipPosition]="position()"
+            [uiTooltipShowDelay]="showDelay()"
+            [uiTooltipHideDelay]="hideDelay()"
+          />
+          <ui-button-link
+            routerLink="/overlays/ui-tooltip"
+            icon="bi bi-info-circle"
+            ariaLabel="Abrir demonstração do tooltip"
+            ariaDescribedBy="tooltip-demo-description"
+            uiTooltip="Link para a demonstração do UiTooltip"
+            [uiTooltipPosition]="position()"
+          />
+        </div>
+        <span id="tooltip-demo-description" class="visually-hidden">
+          Descrição adicional preservada junto ao tooltip.
+        </span>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="tooltip-disabled-title">
+      <div class="card-body">
+        <h2 id="tooltip-disabled-title" class="h4">Estado disabled</h2>
+        <div class="form-check mb-3">
+          <input
+            id="tooltip-disabled"
+            class="form-check-input"
+            type="checkbox"
+            [checked]="disabled()"
+            (change)="setDisabled($event)"
+          />
+          <label class="form-check-label" for="tooltip-disabled">
+            Desabilitar o tooltip
+          </label>
+        </div>
+        <button
+          type="button"
+          class="btn btn-outline-primary"
+          [uiTooltip]="'Este tooltip pode ser desabilitado'"
+          [uiTooltipDisabled]="disabled()"
+        >
+          Controle com tooltip configurável
+        </button>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="tooltip-modal-title">
+      <div class="card-body">
+        <h2 id="tooltip-modal-title" class="h4">Sobre UiModal</h2>
+        <p>O tooltip é renderizado no overlay global e permanece acima do modal.</p>
+        <ui-button
+          text="Abrir modal"
+          (clicked)="modalOpen.set(true)"
+        />
+      </div>
+      <ui-modal
+        [open]="modalOpen()"
+        (openChange)="modalOpen.set($event)"
+        title="Tooltip sobre UiModal"
+      >
+        <p>Foque ou passe o ponteiro sobre o botão para abrir o tooltip.</p>
+        <ui-button
+          icon="bi bi-info-circle"
+          ariaLabel="Informação dentro do modal"
+          uiTooltip="O CDK posiciona este tooltip acima do modal"
+          uiTooltipPosition="top"
+        />
+        <div modal-footer>
+          <ui-button
+            text="Fechar"
+            variant="secondary"
+            (clicked)="modalOpen.set(false)"
+          />
+        </div>
+      </ui-modal>
+    </section>
+  </div>
+
+  <div class="ui-tooltip-demo__viewport-edge ui-tooltip-demo__viewport-edge--top">
+    <button
+      type="button"
+      class="btn btn-sm btn-dark"
+      [uiTooltip]="'Posição próxima à borda superior direita'"
+      uiTooltipPosition="top"
+    >
+      Borda superior
+    </button>
+  </div>
+  <div class="ui-tooltip-demo__viewport-edge ui-tooltip-demo__viewport-edge--bottom">
+    <button
+      type="button"
+      class="btn btn-sm btn-dark"
+      [uiTooltip]="'Posição próxima à borda inferior esquerda'"
+      uiTooltipPosition="left"
+    >
+      Borda inferior
+    </button>
+  </div>
+</section>

@@ -40,6 +40,7 @@ export class App {
       label: 'Overlays',
       demos: [
         { label: 'UiModal', path: '/overlays/ui-modal' },
+        { label: 'UiTooltip', path: '/overlays/ui-tooltip' },
         { label: 'UiConfirmDialog', path: '/overlays/ui-confirm-dialog' },
       ],
     },
