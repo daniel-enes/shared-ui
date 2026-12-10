@@ -103,6 +103,45 @@ describe('UiPagination', () => {
     ) as HTMLButtonElement;
   }
 
+  function expectPageWindow(
+    maxVisiblePages: number,
+    currentPageIndex: number,
+    expectedPages: number[],
+    totalPages = 20,
+  ): void {
+    const fixture = createFixture();
+    fixture.componentInstance.totalItems.set(totalPages);
+    fixture.componentInstance.pageIndex.set(currentPageIndex);
+    fixture.componentInstance.maxVisiblePages.set(maxVisiblePages);
+    fixture.detectChanges();
+
+    const renderedPages = pageNumbers(fixture);
+    let expectedEllipses = 0;
+    let previousPage: number | undefined;
+
+    for (const page of expectedPages) {
+      if (previousPage !== undefined && page - previousPage > 1) {
+        expectedEllipses++;
+      }
+
+      previousPage = page;
+    }
+
+    expect(renderedPages).toEqual(expectedPages);
+    expect(renderedPages.length).toBeLessThanOrEqual(maxVisiblePages);
+    expect(renderedPages).toContain(currentPageIndex + 1);
+    expect(
+      fixture.nativeElement.querySelectorAll('.ui-pagination__ellipsis').length,
+    ).toBe(expectedEllipses);
+
+    if (maxVisiblePages >= 3) {
+      expect(renderedPages[0]).toBe(1);
+      expect(renderedPages[renderedPages.length - 1]).toBe(totalPages);
+    }
+
+    fixture.destroy();
+  }
+
   it('creates a named navigation with the current page identified', () => {
     const fixture = createFixture();
     const nav: HTMLElement = fixture.nativeElement.querySelector('nav');
@@ -148,7 +187,11 @@ describe('UiPagination', () => {
     fixture.componentInstance.pageIndex.set(200);
     fixture.detectChanges();
 
-    expect(fixture.nativeElement.querySelector('[aria-current="page"]').textContent?.trim())
+    expect(
+      fixture.nativeElement
+        .querySelector('[aria-current="page"]')
+        .textContent?.trim(),
+    )
       .toBe('20');
     expect(navButton(fixture, 'Next page').disabled).toBe(true);
   });
@@ -160,7 +203,9 @@ describe('UiPagination', () => {
     fixture.detectChanges();
 
     expect(pageNumbers(fixture)).toEqual([1, 2, 3, 4, 5, 6]);
-    expect(fixture.nativeElement.querySelectorAll('.ui-pagination__ellipsis').length)
+    expect(
+      fixture.nativeElement.querySelectorAll('.ui-pagination__ellipsis').length,
+    )
       .toBe(0);
   });
 
@@ -187,70 +232,45 @@ describe('UiPagination', () => {
     expect(navButton(fixture, 'Next page').disabled).toBe(true);
   });
 
-  it('shows no more than five numbers and keeps both ends near the beginning', () => {
-    const fixture = createFixture();
-    fixture.componentInstance.maxVisiblePages.set(5);
-    fixture.detectChanges();
-
-    expect(pageNumbers(fixture)).toEqual([1, 2, 3, 19, 20]);
-    expect(pageNumbers(fixture).length).toBeLessThanOrEqual(5);
-    expect(fixture.nativeElement.querySelectorAll('.ui-pagination__ellipsis').length)
-      .toBe(1);
+  it('distributes five numeric buttons near the start, center, and end', () => {
+    expectPageWindow(5, 0, [1, 2, 3, 4, 20]);
+    expectPageWindow(5, 9, [1, 9, 10, 11, 20]);
+    expectPageWindow(5, 19, [1, 17, 18, 19, 20]);
   });
 
-  it('centers seven numeric pages around the current page', () => {
-    const fixture = createFixture();
-    fixture.componentInstance.totalItems.set(30);
-    fixture.componentInstance.pageIndex.set(10);
-    fixture.componentInstance.maxVisiblePages.set(7);
-    fixture.detectChanges();
-
-    expect(pageNumbers(fixture)).toEqual([1, 9, 10, 11, 12, 13, 30]);
-    expect(fixture.nativeElement.querySelector('[aria-current="page"]').textContent?.trim())
-      .toBe('11');
+  it('distributes seven numeric buttons near the start, center, and end', () => {
+    expectPageWindow(7, 0, [1, 2, 3, 4, 5, 6, 20]);
+    expectPageWindow(7, 9, [1, 8, 9, 10, 11, 12, 20]);
+    expectPageWindow(7, 19, [1, 15, 16, 17, 18, 19, 20]);
   });
 
-  it('keeps the final pages contiguous when the current page is near the end', () => {
-    const fixture = createFixture();
-    fixture.componentInstance.totalItems.set(30);
-    fixture.componentInstance.pageIndex.set(27);
-    fixture.componentInstance.maxVisiblePages.set(7);
-    fixture.detectChanges();
-
-    expect(pageNumbers(fixture)).toEqual([1, 2, 3, 27, 28, 29, 30]);
-    expect(fixture.nativeElement.querySelectorAll('.ui-pagination__ellipsis').length)
-      .toBe(1);
+  it('distributes ten numeric buttons around the current page', () => {
+    expectPageWindow(10, 9, [1, 6, 7, 8, 9, 10, 11, 12, 13, 20]);
   });
 
-  it('supports ten visible pages and includes the current page', () => {
-    const fixture = createFixture();
-    fixture.componentInstance.totalItems.set(30);
-    fixture.componentInstance.pageIndex.set(15);
-    fixture.componentInstance.maxVisiblePages.set(10);
-    fixture.detectChanges();
+  it('renders every page without ellipses when the total fits the limit', () => {
+    expectPageWindow(7, 2, [1, 2, 3, 4, 5, 6], 6);
+  });
 
-    expect(pageNumbers(fixture).length).toBe(10);
-    expect(pageNumbers(fixture)).toContain(16);
+  it('keeps the current page visible with limits one and two', () => {
+    expectPageWindow(1, 9, [10]);
+    expectPageWindow(2, 0, [1, 20]);
+    expectPageWindow(2, 10, [11, 20]);
+    expectPageWindow(2, 19, [1, 20]);
   });
 
   it('caps an excessive maximum to keep the rendered navigation bounded', () => {
     const fixture = createFixture();
-    fixture.componentInstance.totalItems.set(10_000);
+    fixture.componentInstance.totalItems.set(1_000_000_000);
     fixture.componentInstance.maxVisiblePages.set(1_000_000);
+    fixture.componentInstance.pageIndex.set(500_000_000);
     fixture.detectChanges();
 
     expect(pageNumbers(fixture).length).toBeLessThanOrEqual(15);
-  });
-
-  it('keeps the current page visible when only two numeric buttons are allowed', () => {
-    const fixture = createFixture();
-    fixture.componentInstance.pageIndex.set(10);
-    fixture.componentInstance.maxVisiblePages.set(2);
-    fixture.detectChanges();
-
-    expect(pageNumbers(fixture)).toEqual([11, 20]);
-    expect(fixture.nativeElement.querySelector('[aria-current="page"]').textContent?.trim())
-      .toBe('11');
+    expect(pageNumbers(fixture)).toContain(500_000_001);
+    expect(pageNumbers(fixture)[0]).toBe(1);
+    const renderedPages = pageNumbers(fixture);
+    expect(renderedPages[renderedPages.length - 1]).toBe(1_000_000_000);
   });
 
   it('supports icon-only controls with independent accessible labels and tooltips', () => {

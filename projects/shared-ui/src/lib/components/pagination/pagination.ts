@@ -134,55 +134,45 @@ export class UiPagination {
             ? [0, currentPageIndex]
             : [currentPageIndex, lastPageIndex];
     } else {
-      const endRunSize = Math.ceil(maxVisiblePages / 2);
+      const innerPageCount = maxVisiblePages - 2;
+      const nearStart = currentPageIndex <= innerPageCount;
+      const nearEnd = currentPageIndex >= lastPageIndex - innerPageCount;
 
-      if (currentPageIndex < endRunSize) {
-        const startRunSize = maxVisiblePages - endRunSize;
-        pageIndexes = [
-          ...Array.from({ length: endRunSize }, (_, index) => index),
-          ...Array.from(
-            { length: startRunSize },
-            (_, index) => totalPages - startRunSize + index,
-          ),
-        ];
-      } else if (currentPageIndex >= totalPages - endRunSize) {
-        const startRunSize = maxVisiblePages - endRunSize;
-        pageIndexes = [
-          ...Array.from({ length: startRunSize }, (_, index) => index),
-          ...Array.from(
-            { length: endRunSize },
-            (_, index) => totalPages - endRunSize + index,
-          ),
-        ];
+      if (nearStart || nearEnd) {
+        const useStartRun =
+          nearStart &&
+          (!nearEnd || currentPageIndex <= lastPageIndex / 2);
+
+        if (useStartRun) {
+          pageIndexes = [
+            0,
+            ...Array.from({ length: innerPageCount }, (_, index) => index + 1),
+            lastPageIndex,
+          ];
+        } else {
+          const endRunStart = lastPageIndex - innerPageCount;
+          pageIndexes = [
+            0,
+            ...Array.from(
+              { length: innerPageCount },
+              (_, index) => endRunStart + index,
+            ),
+            lastPageIndex,
+          ];
+        }
       } else {
-        const innerPageCount = maxVisiblePages - 2;
-        let start = Math.max(
+        const start = Math.max(
           1,
           Math.min(
-            currentPageIndex - Math.floor((innerPageCount - 1) / 2),
+            currentPageIndex - Math.floor(innerPageCount / 2),
             lastPageIndex - innerPageCount,
           ),
         );
-        let end = start + innerPageCount - 1;
-        const leftGap = start - 1;
-        const rightGap = lastPageIndex - end - 1;
-
-        if (leftGap === 1) {
-          start--;
-        } else if (rightGap === 1) {
-          start++;
-        }
-
-        end = start + innerPageCount - 1;
         pageIndexes = [
           0,
           ...Array.from({ length: innerPageCount }, (_, index) => start + index),
           lastPageIndex,
         ];
-
-        if (currentPageIndex < start || currentPageIndex > end) {
-          pageIndexes = [0, currentPageIndex, lastPageIndex];
-        }
       }
     }
 
