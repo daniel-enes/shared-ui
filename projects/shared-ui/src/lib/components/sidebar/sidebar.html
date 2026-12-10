@@ -1,0 +1,32 @@
+<aside
+  class="ui-sidebar"
+  [class.ui-sidebar--collapsed]="collapsed()"
+  [attr.aria-label]="ariaLabel()"
+>
+  <div class="ui-sidebar__header">
+    <div class="ui-sidebar__header-content">
+      <ng-content select="[uiSidebarHeader]" />
+    </div>
+
+    @if (showCollapseToggle()) {
+      <button
+        class="ui-sidebar__collapse-toggle"
+        type="button"
+        [attr.aria-label]="collapsed() ? 'Expandir navegação' : 'Recolher navegação'"
+        [attr.aria-expanded]="!collapsed()"
+        [attr.aria-controls]="navigationId()"
+        (click)="toggleCollapsed()"
+      >
+        <span class="ui-sidebar__toggle-icon" aria-hidden="true"></span>
+      </button>
+    }
+  </div>
+
+  <div class="ui-sidebar__navigation" [id]="navigationId()">
+    <ng-content select="[uiSidebarNavigation]" />
+  </div>
+
+  <div class="ui-sidebar__footer">
+    <ng-content select="[uiSidebarFooter]" />
+  </div>
+</aside>

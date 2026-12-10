@@ -1,0 +1,24 @@
+<div class="ui-sidebar-group">
+  <button
+    class="ui-sidebar-group__toggle"
+    type="button"
+    [disabled]="disabled()"
+    [attr.aria-expanded]="expanded()"
+    [attr.aria-controls]="submenuId"
+    (click)="toggle()"
+  >
+    <span class="ui-sidebar-group__icon">
+      <ng-content select="[uiSidebarGroupIcon]" />
+    </span>
+    <span class="ui-sidebar-group__label">{{ label() }}</span>
+    <span class="ui-sidebar-group__chevron" aria-hidden="true"></span>
+  </button>
+
+  <div
+    class="ui-sidebar-group__submenu"
+    [id]="submenuId"
+    [hidden]="!expanded()"
+  >
+    <ng-content />
+  </div>
+</div>

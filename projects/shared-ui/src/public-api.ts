@@ -62,3 +62,13 @@ export type {
   UiConfirmDialogData,
   UiConfirmDialogOptions,
 } from './lib/components/confirm-dialog/confirm-dialog.service';
+
+export { UiSidebar } from './lib/components/sidebar/sidebar';
+export { UiSidebarGroup } from './lib/components/sidebar/sidebar-group';
+export { UiSidebarLink } from './lib/components/sidebar/sidebar-link.directive';
+export {
+  UiSidebarFooter,
+  UiSidebarHeader,
+  UiSidebarNavigation,
+} from './lib/components/sidebar/sidebar-projection.directive';
+export { UiSidebarGroupIcon } from './lib/components/sidebar/sidebar-group-icon.directive';
