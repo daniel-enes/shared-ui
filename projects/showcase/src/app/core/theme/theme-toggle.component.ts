@@ -26,6 +26,12 @@ export class ThemeToggleComponent {
 
   readonly selectedTheme = this.themeService.selectedTheme;
   readonly effectiveTheme = this.themeService.effectiveTheme;
+  readonly selectedThemeLabel = computed(() => {
+    this.activeLang();
+    return this.transloco.translate(
+      `common.themeModes.${this.selectedTheme()}`,
+    );
+  });
   readonly toggleLabel = computed(() => {
     this.activeLang();
 

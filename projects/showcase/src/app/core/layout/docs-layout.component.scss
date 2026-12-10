@@ -143,8 +143,6 @@
     display: block;
     position: sticky;
     top: 0;
-    height: calc(100vh - 56px);
-    overflow-y: auto;
   }
 }
 
@@ -196,5 +194,16 @@
 
   .docs-content {
     padding: 1rem;
+  }
+}
+
+@media (max-width: 359px) {
+  .docs-header__container {
+    flex-wrap: wrap;
+    row-gap: 0.5rem;
+  }
+
+  .docs-header__actions {
+    margin-left: auto;
   }
 }

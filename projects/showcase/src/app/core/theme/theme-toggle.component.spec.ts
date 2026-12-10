@@ -75,6 +75,9 @@ describe('ThemeToggleComponent', () => {
     const button = fixture.nativeElement.querySelector('button') as HTMLButtonElement;
 
     expect(themeService.selectedTheme()).toBe('system');
+    expect(button.querySelector('.theme-toggle__label')?.textContent?.trim()).toBe(
+      'System',
+    );
     expect(button.getAttribute('aria-label')).toBe(
       'Selected preference: System. Effective appearance: Light. Activate to select Light.',
     );
@@ -84,6 +87,9 @@ describe('ThemeToggleComponent', () => {
 
     expect(themeService.selectedTheme()).toBe('light');
     expect(localStorage.getItem('shared-ui-theme')).toBe('light');
+    expect(button.querySelector('.theme-toggle__label')?.textContent?.trim()).toBe(
+      'Light',
+    );
 
     button.click();
     fixture.detectChanges();
@@ -91,6 +97,9 @@ describe('ThemeToggleComponent', () => {
     expect(themeService.selectedTheme()).toBe('dark');
     expect(localStorage.getItem('shared-ui-theme')).toBe('dark');
     expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
+    expect(button.querySelector('.theme-toggle__label')?.textContent?.trim()).toBe(
+      'Dark',
+    );
     expect(button.querySelector('.bi-sun-fill')).toBeTruthy();
 
     button.click();
@@ -110,6 +119,9 @@ describe('ThemeToggleComponent', () => {
 
     expect(themeService.selectedTheme()).toBe('system');
     expect(themeService.effectiveTheme()).toBe('dark');
+    expect(button.querySelector('.theme-toggle__label')?.textContent?.trim()).toBe(
+      'System',
+    );
     expect(button.querySelector('.bi-sun-fill')).toBeTruthy();
     expect(button.getAttribute('aria-label')).toContain('System. Effective appearance: Dark.');
   });
@@ -120,6 +132,9 @@ describe('ThemeToggleComponent', () => {
 
     const button = fixture.nativeElement.querySelector('button') as HTMLButtonElement;
 
+    expect(button.querySelector('.theme-toggle__label')?.textContent?.trim()).toBe(
+      'Sistema',
+    );
     expect(button.getAttribute('aria-label')).toContain('Preferência selecionada: Sistema.');
     expect(button.getAttribute('title')).toBe(button.getAttribute('aria-label'));
   });

@@ -66,6 +66,25 @@ describe('UiConfirmDialogHost', () => {
     return element;
   }
 
+  async function renderConfirmationModal(): Promise<void> {
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    getBootstrapModal();
+  }
+
+  function getBootstrapModal() {
+    const modal = bootstrapMock.MockBootstrapModal.instances.at(-1);
+
+    if (!modal) {
+      throw new Error('Bootstrap Modal instance was not created after rendering the confirmation');
+    }
+
+    return modal;
+  }
+
   function dispatchBootstrapEvent(element: HTMLElement, eventName: string): void {
     element.dispatchEvent(new Event(eventName, { bubbles: true }));
   }
@@ -82,11 +101,10 @@ describe('UiConfirmDialogHost', () => {
       cancelText: 'Voltar',
       confirmVariant: 'outline-danger',
     });
-    fixture.detectChanges();
-    await fixture.whenStable();
+    await renderConfirmationModal();
 
     const modalElement = getModalElement();
-    const modal = bootstrapMock.MockBootstrapModal.instances[0];
+    const modal = getBootstrapModal();
     const buttons = getModalButtons();
 
     expect(modal.show).toHaveBeenCalledTimes(1);
@@ -109,11 +127,10 @@ describe('UiConfirmDialogHost', () => {
 
   it('resolves false when the modal X button is used', async () => {
     const result = service.confirm({ message: 'Continue?' });
-    fixture.detectChanges();
-    await fixture.whenStable();
+    await renderConfirmationModal();
 
     const modalElement = getModalElement();
-    const modal = bootstrapMock.MockBootstrapModal.instances[0];
+    const modal = getBootstrapModal();
 
     (modalElement.querySelector('.btn-close') as HTMLButtonElement).click();
     fixture.detectChanges();
@@ -126,8 +143,7 @@ describe('UiConfirmDialogHost', () => {
 
   it.each(['backdrop', 'Escape'])('resolves false when closed by %s', async () => {
     const result = service.confirm({ message: 'Continue?' });
-    fixture.detectChanges();
-    await fixture.whenStable();
+    await renderConfirmationModal();
 
     dispatchBootstrapEvent(getModalElement(), 'hidden.bs.modal');
 
@@ -139,11 +155,10 @@ describe('UiConfirmDialogHost', () => {
   it('does not replace the active dialog until it is hidden, then shows the queued request', async () => {
     const first = service.confirm({ title: 'First', message: 'First request' });
     const second = service.confirm({ title: 'Second', message: 'Second request' });
-    fixture.detectChanges();
-    await fixture.whenStable();
+    await renderConfirmationModal();
 
     const firstElement = getModalElement();
-    const modal = bootstrapMock.MockBootstrapModal.instances[0];
+    const modal = getBootstrapModal();
     expect(firstElement.textContent).toContain('First request');
     expect(firstElement.textContent).not.toContain('Second request');
     expect(modal.show).toHaveBeenCalledTimes(1);
@@ -152,7 +167,7 @@ describe('UiConfirmDialogHost', () => {
     fixture.detectChanges();
     dispatchBootstrapEvent(firstElement, 'hidden.bs.modal');
     await expect(first).resolves.toBe(true);
-    fixture.detectChanges();
+    await renderConfirmationModal();
 
     const secondElement = getModalElement();
     expect(secondElement.textContent).toContain('Second request');
