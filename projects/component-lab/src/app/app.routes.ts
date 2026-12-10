@@ -66,6 +66,12 @@ export const routes: Routes = [
       import('./pages/navigation/ui-sidebar-page').then(m => m.UiSidebarPage),
   },
   {
+    path: 'navigation/ui-pagination',
+    title: 'UiPagination | Component Lab',
+    loadComponent: () =>
+      import('./pages/navigation/ui-pagination-page').then(m => m.UiPaginationPage),
+  },
+  {
     path: 'feedback/ui-alert',
     title: 'UiAlert | Component Lab',
     loadComponent: () => import('./pages/feedback/ui-alert-page').then(m => m.UiAlertPage),

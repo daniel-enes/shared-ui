@@ -45,7 +45,10 @@ export class App {
     },
     {
       label: 'Navigation',
-      demos: [{ label: 'UiSidebar', path: '/navigation/ui-sidebar' }],
+      demos: [
+        { label: 'UiPagination', path: '/navigation/ui-pagination' },
+        { label: 'UiSidebar', path: '/navigation/ui-sidebar' },
+      ],
     },
     {
       label: 'Feedback',

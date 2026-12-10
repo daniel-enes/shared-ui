@@ -73,6 +73,9 @@ export {
 } from './lib/components/sidebar/sidebar-projection.directive';
 export { UiSidebarGroupIcon } from './lib/components/sidebar/sidebar-group-icon.directive';
 
+export { UiPagination } from './lib/components/pagination/pagination';
+export type { UiPaginationLabels } from './lib/components/pagination/pagination-labels.model';
+
 export { provideTheme } from './lib/theme/theme.config';
 export type { ThemeConfig } from './lib/theme/theme.config';
 export { ThemeService } from './lib/theme/theme.service';

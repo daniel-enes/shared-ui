@@ -1,0 +1,117 @@
+<section class="container-fluid px-0" aria-labelledby="ui-pagination-title">
+  <h1 id="ui-pagination-title">UiPagination</h1>
+  <p class="text-body-secondary">
+    Navegação controlada para listas locais ou páginas carregadas pela aplicação.
+    O índice usado pela API começa em zero; os números apresentados começam em um.
+  </p>
+
+  <p class="alert alert-info" role="note">
+    A paginação local mantém os registros na aplicação e seleciona o intervalo visível.
+    Na paginação remota, a aplicação recebe os eventos de página e page size e decide
+    como carregar os dados. UiPagination não acessa serviços nem busca registros.
+  </p>
+
+  <section class="card mb-4" aria-labelledby="pagination-simple-title">
+    <div class="card-header" id="pagination-simple-title">Poucas páginas</div>
+    <div class="card-body">
+      <p class="text-body-secondary">
+        Exemplo controlado com 45 registros e 10 itens por página.
+      </p>
+      <ui-pagination
+        [pageIndex]="simplePageIndex()"
+        [pageSize]="simplePageSize"
+        [totalItems]="simpleTotalItems"
+        ariaLabel="Paginação simples"
+        (pageIndexChange)="onSimplePageIndexChange($event)"
+      />
+    </div>
+  </section>
+
+  <section class="card mb-4" aria-labelledby="pagination-many-title">
+    <div class="card-header" id="pagination-many-title">Muitas páginas e reticências</div>
+    <div class="card-body">
+      <p class="text-body-secondary">
+        Exemplo com 1.234 registros. Os botões de página permanecem limitados enquanto
+        os controles permitem chegar ao início e ao fim.
+      </p>
+      <ui-pagination
+        [pageIndex]="manyPageIndex()"
+        [pageSize]="manyPageSize"
+        [totalItems]="manyTotalItems"
+        ariaLabel="Paginação com muitas páginas"
+        (pageIndexChange)="onManyPageIndexChange($event)"
+      />
+    </div>
+  </section>
+
+  <section class="card mb-4" aria-labelledby="pagination-size-title">
+    <div class="card-header" id="pagination-size-title">Itens por página</div>
+    <div class="card-body">
+      <p class="text-body-secondary">
+        Ao mudar o page size, o componente emite o novo valor e solicita o retorno ao
+        índice zero.
+      </p>
+      <ui-pagination
+        [pageIndex]="selectablePageIndex()"
+        [pageSize]="selectablePageSize()"
+        [totalItems]="selectableTotalItems"
+        [pageSizeOptions]="pageSizeOptions"
+        ariaLabel="Paginação com seletor de itens por página"
+        (pageIndexChange)="onSelectablePageIndexChange($event)"
+        (pageSizeChange)="onSelectablePageSizeChange($event)"
+      />
+    </div>
+  </section>
+
+  <section class="card mb-4" aria-labelledby="pagination-empty-title">
+    <div class="card-header" id="pagination-empty-title">Lista vazia</div>
+    <div class="card-body">
+      <ui-pagination
+        [pageIndex]="emptyPageIndex()"
+        [pageSize]="10"
+        [totalItems]="0"
+        ariaLabel="Paginação vazia"
+        (pageIndexChange)="onEmptyPageIndexChange($event)"
+      />
+    </div>
+  </section>
+
+  <section class="card mb-4" aria-labelledby="pagination-local-title">
+    <div class="card-header" id="pagination-local-title">
+      Interação com dados locais
+    </div>
+    <div class="card-body">
+      <p class="text-body-secondary">
+        A aplicação controla os sinais e calcula o recorte dos 43 registros completos.
+        Experimente navegar e alterar o page size para observar os registros e eventos.
+      </p>
+
+      <ui-pagination
+        [pageIndex]="recordsPageIndex()"
+        [pageSize]="recordsPageSize()"
+        [totalItems]="records.length"
+        [pageSizeOptions]="pageSizeOptions"
+        ariaLabel="Paginação dos registros locais"
+        (pageIndexChange)="onRecordsPageIndexChange($event)"
+        (pageSizeChange)="onRecordsPageSizeChange($event)"
+      />
+
+      <ol class="mt-3">
+        @for (record of visibleRecords(); track record.id) {
+          <li>{{ record.name }}</li>
+        }
+      </ol>
+
+      <h2 class="h6 mt-4">Eventos recebidos</h2>
+      @if (events().length > 0) {
+        <ul class="mb-0" aria-live="polite">
+          @for (event of events(); track $index) {
+            <li><code>{{ event }}</code></li>
+          }
+        </ul>
+      } @else {
+        <p class="mb-0 text-body-secondary">Nenhuma interação registrada.</p>
+      }
+    </div>
+  </section>
+</section>
