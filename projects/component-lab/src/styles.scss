@@ -6,3 +6,35 @@ body {
 body {
   margin: 0;
 }
+
+.ui-sidebar-demo__workspace
+  ui-sidebar.ui-sidebar-host--collapsed
+  .ui-sidebar__header {
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding-inline: 0.5rem;
+}
+
+.ui-sidebar-demo__workspace
+  ui-sidebar.ui-sidebar-host--collapsed
+  .ui-sidebar__header-content {
+  flex: 0 0 auto;
+  width: 100%;
+  justify-content: center;
+}
+
+.ui-sidebar-demo__workspace
+  ui-sidebar.ui-sidebar-host--collapsed
+  .ui-sidebar__collapse-toggle {
+  order: -1;
+  align-self: center;
+}
+
+.ui-sidebar-demo__workspace
+  ui-sidebar.ui-sidebar-host--collapsed
+  [uiSidebarHeader] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
