@@ -72,3 +72,8 @@ export {
   UiSidebarNavigation,
 } from './lib/components/sidebar/sidebar-projection.directive';
 export { UiSidebarGroupIcon } from './lib/components/sidebar/sidebar-group-icon.directive';
+
+export { provideTheme } from './lib/theme/theme.config';
+export type { ThemeConfig } from './lib/theme/theme.config';
+export { ThemeService } from './lib/theme/theme.service';
+export type { EffectiveTheme, ThemePreference } from './lib/theme/theme.types';
