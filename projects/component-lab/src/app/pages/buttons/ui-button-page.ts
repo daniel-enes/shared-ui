@@ -7,13 +7,22 @@ import { UiButton, type UiButtonVariant } from 'shared-ui';
   templateUrl: './ui-button-page.html',
 })
 export class UiButtonPage {
-  protected readonly variants: UiButtonVariant[] = [
+  protected readonly solidVariants: UiButtonVariant[] = [
     'primary',
     'secondary',
     'success',
     'danger',
+  ];
+
+  protected readonly outlineVariants: UiButtonVariant[] = [
     'outline-primary',
     'outline-secondary',
+    'outline-success',
+    'outline-danger',
+    'outline-warning',
+    'outline-info',
+    'outline-light',
+    'outline-dark',
   ];
 
   protected readonly clicks = signal(0);
