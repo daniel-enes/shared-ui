@@ -38,6 +38,7 @@ const TEST_LABELS: UiPaginatorLabels = {
       [showPageSizeSelector]="showPageSizeSelector()"
       [controlPresentation]="presentation()"
       [loading]="loading()"
+      [disabled]="disabled()"
       (pageIndexChange)="onPageIndexChange($event)"
       (pageSizeChange)="onPageSizeChange($event)"
     />
@@ -53,6 +54,7 @@ class TestHostComponent {
   readonly showPageSizeSelector = signal(true);
   readonly presentation = signal<'text' | 'icon' | 'custom'>('text');
   readonly loading = signal(false);
+  readonly disabled = signal(false);
   readonly events = signal<string[]>([]);
 
   onPageIndexChange(pageIndex: number): void {

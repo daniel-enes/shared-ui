@@ -135,9 +135,10 @@ export class UiTooltip {
   private pointerOverPanel = false;
   private keyboardFocused = false;
   private dismissed = false;
+  private destroyed = false;
 
   private readonly onDocumentKeydown = (event: KeyboardEvent): void => {
-    if (event.key !== 'Escape') {
+    if (this.destroyed || event.key !== 'Escape') {
       return;
     }
 
@@ -237,6 +238,7 @@ export class UiTooltip {
   private canShow(): boolean {
     return (
       this.browser &&
+      !this.destroyed &&
       !this.uiTooltipDisabled() &&
       this.hasUsableContent()
     );
@@ -257,6 +259,10 @@ export class UiTooltip {
   }
 
   private updateVisibility(): void {
+    if (this.destroyed) {
+      return;
+    }
+
     if (!this.canShow()) {
       this.closeImmediately();
       return;
@@ -286,7 +292,7 @@ export class UiTooltip {
   }
 
   private scheduleOpen(): void {
-    if (this.isOpen() || this.showTimer !== null) {
+    if (this.destroyed || this.isOpen() || this.showTimer !== null) {
       return;
     }
 
@@ -295,14 +301,19 @@ export class UiTooltip {
     this.showTimer = setTimeout(() => {
       this.showTimer = null;
 
-      if (this.hasActiveInteraction() && !this.dismissed && this.canShow()) {
+      if (
+        !this.destroyed &&
+        this.hasActiveInteraction() &&
+        !this.dismissed &&
+        this.canShow()
+      ) {
         this.openNow();
       }
     }, delay);
   }
 
   private scheduleClose(): void {
-    if (this.hideTimer !== null) {
+    if (this.destroyed || this.hideTimer !== null) {
       return;
     }
 
@@ -310,14 +321,14 @@ export class UiTooltip {
     this.hideTimer = setTimeout(() => {
       this.hideTimer = null;
 
-      if (!this.hasActiveInteraction()) {
+      if (!this.destroyed && !this.hasActiveInteraction()) {
         this.closeImmediately();
       }
     }, delay);
   }
 
   private openNow(): void {
-    if (this.isOpen() || !this.canShow() || this.dismissed) {
+    if (this.destroyed || this.isOpen() || !this.canShow() || this.dismissed) {
       return;
     }
 
@@ -471,6 +482,11 @@ export class UiTooltip {
   }
 
   private destroy(): void {
+    if (this.destroyed) {
+      return;
+    }
+
+    this.destroyed = true;
     this.closeImmediately();
     this.overlayRef?.dispose();
     this.overlayRef = null;

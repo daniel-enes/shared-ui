@@ -63,6 +63,8 @@ class TooltipTestHost {
   readonly disabled = signal(false);
 }
 
+const activeFixtures = new Set<ComponentFixture<TooltipTestHost>>();
+
 describe('UiTooltip', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
@@ -72,11 +74,19 @@ describe('UiTooltip', () => {
   });
 
   afterEach(() => {
+    for (const fixture of activeFixtures) {
+      if (!fixture.componentRef.hostView.destroyed) {
+        fixture.destroy();
+      }
+    }
+    activeFixtures.clear();
+    vi.restoreAllMocks();
     vi.useRealTimers();
   });
 
   function createFixture() {
     const fixture = TestBed.createComponent(TooltipTestHost);
+    activeFixtures.add(fixture);
     fixture.detectChanges();
     return fixture;
   }
@@ -103,7 +113,9 @@ describe('UiTooltip', () => {
   }
 
   function tooltipPanels(): NodeListOf<HTMLElement> {
-    return document.querySelectorAll<HTMLElement>('[role="tooltip"]');
+    return TestBed.inject(OverlayContainer)
+      .getContainerElement()
+      .querySelectorAll<HTMLElement>('[role="tooltip"]');
   }
 
   it('renders string content in a uniquely identified tooltip and links it with aria-describedby', () => {
@@ -164,11 +176,13 @@ describe('UiTooltip', () => {
     ) as HTMLButtonElement;
 
     fixture.componentInstance.showDelay.set(0);
+    fixture.detectChanges();
     enter(trigger, fixture);
     advance(fixture, 0);
 
+    expect(tooltipPanels()).toHaveLength(1);
     expect(
-      document.querySelector('.custom-tooltip-content')?.textContent,
+      tooltipPanels()[0].querySelector('.custom-tooltip-content')?.textContent,
     ).toContain('Template information');
 
     fixture.destroy();
@@ -180,8 +194,15 @@ describe('UiTooltip', () => {
     const overlay = TestBed.inject(Overlay);
     const originalCreate = overlay.create.bind(overlay);
     let createdOverlay: OverlayRef | null = null;
+    const appliedStrategies: FlexibleConnectedPositionStrategy[] = [];
     vi.spyOn(overlay, 'create').mockImplementation(config => {
       createdOverlay = originalCreate(config);
+      const updatePositionStrategy =
+        createdOverlay.updatePositionStrategy.bind(createdOverlay);
+      vi.spyOn(createdOverlay, 'updatePositionStrategy').mockImplementation(strategy => {
+        appliedStrategies.push(strategy as FlexibleConnectedPositionStrategy);
+        updatePositionStrategy(strategy);
+      });
       return createdOverlay;
     });
 
@@ -219,8 +240,8 @@ describe('UiTooltip', () => {
         advance(fixture, 0);
 
         expect(createdOverlay).toBeTruthy();
-        const positionStrategy = createdOverlay!.getConfig()
-          .positionStrategy as FlexibleConnectedPositionStrategy;
+        const positionStrategy =
+          appliedStrategies[appliedStrategies.length - 1];
         expect(positionStrategy.positions[0]).toMatchObject(
           expectedAnchors[direction][position],
         );
@@ -321,6 +342,7 @@ describe('UiTooltip', () => {
     ) as HTMLButtonElement;
 
     fixture.componentInstance.showDelay.set(0);
+    fixture.detectChanges();
     enter(trigger, fixture);
     advance(fixture, 0);
 
@@ -348,6 +370,7 @@ describe('UiTooltip', () => {
     ) as HTMLButtonElement;
 
     fixture.componentInstance.showDelay.set(0);
+    fixture.detectChanges();
     enter(trigger, fixture);
     advance(fixture, 0);
 
@@ -457,6 +480,7 @@ describe('UiTooltip', () => {
       '#native-trigger',
     ) as HTMLButtonElement;
     fixture.componentInstance.showDelay.set(0);
+    fixture.detectChanges();
 
     enter(trigger, fixture);
     advance(fixture, 0);
@@ -483,7 +507,7 @@ describe('UiTooltip', () => {
     enter(trigger, fixture);
     advance(fixture, 10);
     fixture.destroy();
-    advance(fixture, 2000);
+    vi.advanceTimersByTime(2000);
 
     expect(
       addDocumentListener,
