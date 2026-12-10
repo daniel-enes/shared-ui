@@ -93,6 +93,12 @@
   border-color: var(--ui-pagination-current-background);
   background: var(--ui-pagination-current-background);
   color: var(--ui-pagination-current-color);
+
+  &:hover:not(:disabled),
+  &:active:not(:disabled) {
+    background: var(--ui-pagination-current-background);
+    color: var(--ui-pagination-current-color);
+  }
 }
 
 .ui-pagination__ellipsis {

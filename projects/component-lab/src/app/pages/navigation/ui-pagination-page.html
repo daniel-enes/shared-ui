@@ -55,7 +55,7 @@
       <div>
         <h2 class="h6">UiPaginationSummary</h2>
         <ui-pagination-summary
-          [pageIndex]="jumpPageIndex()"
+          [pageIndex]="summaryPageIndex()"
           [pageSize]="10"
           [totalItems]="237"
           [formatSummary]="summaryFormatter"
@@ -86,37 +86,36 @@
     </div>
     <div class="card-body">
       <p class="text-body-secondary">
-        Compare limites de 5, 7 e 10 botões numéricos. As reticências não entram no limite.
+        Ajuste o máximo de botões numéricos. As reticências não entram no limite;
+        navegue pelo início, centro e fim para observar a distribuição.
       </p>
-      <div class="d-grid gap-4">
-        <ui-pagination
-          [pageIndex]="maxPageIndex()"
-          [pageSize]="1"
-          [totalItems]="200"
-          [maxVisiblePages]="5"
-          ariaLabel="Máximo de cinco páginas"
-          [labels]="paginationLabels"
-          (pageIndexChange)="onMaxPageIndexChange($event)"
-        />
-        <ui-pagination
-          [pageIndex]="maxPageIndex()"
-          [pageSize]="1"
-          [totalItems]="200"
-          [maxVisiblePages]="7"
-          ariaLabel="Máximo de sete páginas"
-          [labels]="paginationLabels"
-          (pageIndexChange)="onMaxPageIndexChange($event)"
-        />
-        <ui-pagination
-          [pageIndex]="maxPageIndex()"
-          [pageSize]="1"
-          [totalItems]="200"
-          [maxVisiblePages]="10"
-          ariaLabel="Máximo de dez páginas"
-          [labels]="paginationLabels"
-          (pageIndexChange)="onMaxPageIndexChange($event)"
-        />
+      <div class="mb-3" style="max-width: 20rem">
+        <label class="form-label" for="pagination-max-visible-pages">
+          Máximo de páginas numéricas
+        </label>
+        <select
+          id="pagination-max-visible-pages"
+          class="form-select"
+          [value]="maxVisiblePageCount()"
+          (change)="onMaxVisiblePageCountChange($event)"
+        >
+          <option value="5">5</option>
+          <option value="7">7</option>
+          <option value="10">10</option>
+        </select>
       </div>
+      <p class="small text-body-secondary">
+        Limite configurado: {{ maxVisiblePageCount() }} botões numéricos.
+      </p>
+      <ui-pagination
+        [pageIndex]="maxPageIndex()"
+        [pageSize]="1"
+        [totalItems]="200"
+        [maxVisiblePages]="maxVisiblePageCount()"
+        ariaLabel="Demonstração interativa do limite de páginas"
+        [labels]="paginationLabels"
+        (pageIndexChange)="onMaxPageIndexChange($event)"
+      />
     </div>
   </section>
 
@@ -128,15 +127,15 @@
         máximo de sete páginas. O seletor volta ao índice zero ao mudar o tamanho.
       </p>
       <ui-paginator
-        [pageIndex]="paginatorPageIndex()"
-        [pageSize]="paginatorPageSize()"
+        [pageIndex]="composedPaginatorPageIndex()"
+        [pageSize]="composedPaginatorPageSize()"
         [totalItems]="237"
         [pageSizeOptions]="pageSizeOptions"
         [labels]="labels"
         [maxVisiblePages]="7"
         [showPageJump]="showPageJump()"
-        (pageIndexChange)="onPaginatorPageIndexChange($event)"
-        (pageSizeChange)="onPaginatorPageSizeChange($event)"
+        (pageIndexChange)="onComposedPaginatorPageIndexChange($event)"
+        (pageSizeChange)="onComposedPaginatorPageSizeChange($event)"
       />
       <div class="form-check mt-3">
         <input
@@ -197,15 +196,15 @@
         </div>
       </div>
       <ui-paginator
-        [pageIndex]="paginatorPageIndex()"
-        [pageSize]="paginatorPageSize()"
+        [pageIndex]="statePaginatorPageIndex()"
+        [pageSize]="statePaginatorPageSize()"
         [totalItems]="237"
         [labels]="labels"
         [disabled]="disabled()"
         [loading]="loading()"
         [showPageJump]="true"
-        (pageIndexChange)="onPaginatorPageIndexChange($event)"
-        (pageSizeChange)="onPaginatorPageSizeChange($event)"
+        (pageIndexChange)="onStatePaginatorPageIndexChange($event)"
+        (pageSizeChange)="onStatePaginatorPageSizeChange($event)"
       />
     </div>
   </section>
@@ -220,17 +219,17 @@
         partir do estado controlado.
       </p>
       <ui-paginator
-        [pageIndex]="tablePageIndex()"
-        [pageSize]="tablePageSize()"
+        [pageIndex]="localTablePageIndex()"
+        [pageSize]="localTablePageSize()"
         [totalItems]="records.length"
         [pageSizeOptions]="tablePageSizeOptions"
         [labels]="labels"
         [maxVisiblePages]="5"
-        (pageIndexChange)="onTablePageIndexChange($event)"
-        (pageSizeChange)="onTablePageSizeChange($event)"
+        (pageIndexChange)="onLocalTablePageIndexChange($event)"
+        (pageSizeChange)="onLocalTablePageSizeChange($event)"
       />
       <ol class="mt-3 mb-0">
-        @for (record of visibleRecords(); track record.id) {
+        @for (record of localVisibleRecords(); track record.id) {
           <li>{{ record.name }} — {{ record.status }}</li>
         }
       </ol>
@@ -252,7 +251,7 @@
             </tr>
           </thead>
           <tbody>
-            @for (record of visibleRecords(); track record.id) {
+            @for (record of adminVisibleRecords(); track record.id) {
               <tr>
                 <td>{{ record.id }}</td>
                 <td>{{ record.name }}</td>
@@ -271,15 +270,15 @@
         </table>
       </div>
       <ui-paginator
-        [pageIndex]="tablePageIndex()"
-        [pageSize]="tablePageSize()"
+        [pageIndex]="adminTablePageIndex()"
+        [pageSize]="adminTablePageSize()"
         [totalItems]="records.length"
         [pageSizeOptions]="adminPageSizeOptions"
         [labels]="tableLabels"
         [maxVisiblePages]="5"
         [compact]="true"
-        (pageIndexChange)="onTablePageIndexChange($event)"
-        (pageSizeChange)="onTablePageSizeChange($event)"
+        (pageIndexChange)="onAdminTablePageIndexChange($event)"
+        (pageSizeChange)="onAdminTablePageSizeChange($event)"
       />
     </div>
   </section>

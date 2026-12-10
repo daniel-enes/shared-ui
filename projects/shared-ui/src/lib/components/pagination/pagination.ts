@@ -135,45 +135,18 @@ export class UiPagination {
             : [currentPageIndex, lastPageIndex];
     } else {
       const innerPageCount = maxVisiblePages - 2;
-      const nearStart = currentPageIndex <= innerPageCount;
-      const nearEnd = currentPageIndex >= lastPageIndex - innerPageCount;
-
-      if (nearStart || nearEnd) {
-        const useStartRun =
-          nearStart &&
-          (!nearEnd || currentPageIndex <= lastPageIndex / 2);
-
-        if (useStartRun) {
-          pageIndexes = [
-            0,
-            ...Array.from({ length: innerPageCount }, (_, index) => index + 1),
-            lastPageIndex,
-          ];
-        } else {
-          const endRunStart = lastPageIndex - innerPageCount;
-          pageIndexes = [
-            0,
-            ...Array.from(
-              { length: innerPageCount },
-              (_, index) => endRunStart + index,
-            ),
-            lastPageIndex,
-          ];
-        }
-      } else {
-        const start = Math.max(
-          1,
-          Math.min(
-            currentPageIndex - Math.floor(innerPageCount / 2),
-            lastPageIndex - innerPageCount,
-          ),
-        );
-        pageIndexes = [
-          0,
-          ...Array.from({ length: innerPageCount }, (_, index) => start + index),
-          lastPageIndex,
-        ];
-      }
+      const start = Math.max(
+        1,
+        Math.min(
+          currentPageIndex - Math.floor(innerPageCount / 2),
+          lastPageIndex - innerPageCount,
+        ),
+      );
+      pageIndexes = [
+        0,
+        ...Array.from({ length: innerPageCount }, (_, index) => start + index),
+        lastPageIndex,
+      ];
     }
 
     return this.addEllipses([...new Set(pageIndexes)].sort((a, b) => a - b));

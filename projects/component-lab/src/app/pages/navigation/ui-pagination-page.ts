@@ -96,6 +96,7 @@ export class UiPaginationPage {
   protected readonly summaryFormatter = (range: UiPaginationRange): string =>
     `Página ${range.pageNumber}: registros ${range.start} a ${range.end}, total de ${range.totalItems}`;
 
+  protected readonly summaryPageIndex = signal(1);
   protected readonly simplePageIndex = signal(0);
   protected readonly iconPageIndex = signal(0);
   protected readonly pageSizePageIndex = signal(2);
@@ -104,10 +105,13 @@ export class UiPaginationPage {
   protected readonly tablePageSizeOptions = [5, 10, 20];
   protected readonly adminPageSizeOptions = [10, 25, 50];
   protected readonly jumpPageIndex = signal(1);
-  protected readonly paginatorPageIndex = signal(3);
-  protected readonly paginatorPageSize = signal(10);
+  protected readonly composedPaginatorPageIndex = signal(3);
+  protected readonly composedPaginatorPageSize = signal(10);
+  protected readonly statePaginatorPageIndex = signal(3);
+  protected readonly statePaginatorPageSize = signal(10);
   protected readonly showPageJump = signal(true);
   protected readonly maxPageIndex = signal(0);
+  protected readonly maxVisiblePageCount = signal(5);
   protected readonly disabled = signal(false);
   protected readonly loading = signal(false);
 
@@ -124,11 +128,17 @@ export class UiPaginationPage {
       };
     },
   );
-  protected readonly tablePageIndex = signal(0);
-  protected readonly tablePageSize = signal(10);
-  protected readonly visibleRecords = computed(() => {
-    const start = this.tablePageIndex() * this.tablePageSize();
-    return this.records.slice(start, start + this.tablePageSize());
+  protected readonly localTablePageIndex = signal(0);
+  protected readonly localTablePageSize = signal(10);
+  protected readonly localVisibleRecords = computed(() => {
+    const start = this.localTablePageIndex() * this.localTablePageSize();
+    return this.records.slice(start, start + this.localTablePageSize());
+  });
+  protected readonly adminTablePageIndex = signal(0);
+  protected readonly adminTablePageSize = signal(10);
+  protected readonly adminVisibleRecords = computed(() => {
+    const start = this.adminTablePageIndex() * this.adminTablePageSize();
+    return this.records.slice(start, start + this.adminTablePageSize());
   });
   protected readonly events = signal<string[]>([]);
 
@@ -160,26 +170,53 @@ export class UiPaginationPage {
     this.recordEvent(`Page jump: pageIndexChange(${pageIndex})`);
   }
 
-  protected onPaginatorPageIndexChange(pageIndex: number): void {
-    this.paginatorPageIndex.set(pageIndex);
-    this.recordEvent(`UiPaginator: pageIndexChange(${pageIndex})`);
+  protected onComposedPaginatorPageIndexChange(pageIndex: number): void {
+    this.composedPaginatorPageIndex.set(pageIndex);
+    this.recordEvent(`UiPaginator completo: pageIndexChange(${pageIndex})`);
   }
 
-  protected onPaginatorPageSizeChange(pageSize: number): void {
-    this.paginatorPageSize.set(pageSize);
-    this.recordEvent(`UiPaginator: pageSizeChange(${pageSize})`);
+  protected onComposedPaginatorPageSizeChange(pageSize: number): void {
+    this.composedPaginatorPageSize.set(pageSize);
+    this.recordEvent(`UiPaginator completo: pageSizeChange(${pageSize})`);
+  }
+
+  protected onStatePaginatorPageIndexChange(pageIndex: number): void {
+    this.statePaginatorPageIndex.set(pageIndex);
+    this.recordEvent(`Estados disabled/loading: pageIndexChange(${pageIndex})`);
+  }
+
+  protected onStatePaginatorPageSizeChange(pageSize: number): void {
+    this.statePaginatorPageSize.set(pageSize);
+    this.recordEvent(`Estados disabled/loading: pageSizeChange(${pageSize})`);
   }
 
   protected onMaxPageIndexChange(pageIndex: number): void {
     this.maxPageIndex.set(pageIndex);
   }
 
-  protected onTablePageIndexChange(pageIndex: number): void {
-    this.tablePageIndex.set(pageIndex);
+  protected onMaxVisiblePageCountChange(event: Event): void {
+    if (event.currentTarget instanceof HTMLSelectElement) {
+      const value = Number(event.currentTarget.value);
+      if ([5, 7, 10].includes(value)) {
+        this.maxVisiblePageCount.set(value);
+      }
+    }
   }
 
-  protected onTablePageSizeChange(pageSize: number): void {
-    this.tablePageSize.set(pageSize);
+  protected onLocalTablePageIndexChange(pageIndex: number): void {
+    this.localTablePageIndex.set(pageIndex);
+  }
+
+  protected onLocalTablePageSizeChange(pageSize: number): void {
+    this.localTablePageSize.set(pageSize);
+  }
+
+  protected onAdminTablePageIndexChange(pageIndex: number): void {
+    this.adminTablePageIndex.set(pageIndex);
+  }
+
+  protected onAdminTablePageSizeChange(pageSize: number): void {
+    this.adminTablePageSize.set(pageSize);
   }
 
   protected togglePageJump(event: Event): void {
