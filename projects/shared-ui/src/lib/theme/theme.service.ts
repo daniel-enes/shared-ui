@@ -10,8 +10,13 @@ import {
 import type { Signal } from '@angular/core';
 import { THEME_CONFIG } from './theme.config';
 import type { EffectiveTheme, ThemePreference } from './theme.types';
-
-const COLOR_SCHEME_QUERY = '(prefers-color-scheme: dark)';
+import {
+  COLOR_SCHEME_QUERY,
+  isThemePreference,
+  normalizeThemePreference,
+  resolveEffectiveTheme,
+  resolveSystemTheme,
+} from './theme.utils';
 
 @Injectable({ providedIn: 'root' })
 export class ThemeService {
@@ -23,7 +28,7 @@ export class ThemeService {
     : null;
   private readonly mediaQuery = this.createMediaQuery();
   private readonly systemTheme = signal<EffectiveTheme>(
-    this.mediaQuery?.matches ? 'dark' : 'light',
+    resolveSystemTheme(this.mediaQuery?.matches),
   );
   private readonly selectedThemeState = signal<ThemePreference>(
     this.readStoredTheme(),
@@ -33,12 +38,11 @@ export class ThemeService {
     this.selectedThemeState.asReadonly();
 
   readonly effectiveTheme = computed<EffectiveTheme>(() => {
-    const preference = this.selectedTheme();
-    return preference === 'system' ? this.systemTheme() : preference;
+    return resolveEffectiveTheme(this.selectedTheme(), this.systemTheme());
   });
 
   private readonly onSystemPreferenceChange = (): void => {
-    this.systemTheme.set(this.mediaQuery?.matches ? 'dark' : 'light');
+    this.systemTheme.set(resolveSystemTheme(this.mediaQuery?.matches));
     this.applyEffectiveTheme();
   };
 
@@ -131,7 +135,7 @@ export class ThemeService {
 
     try {
       const storedTheme = storage.getItem(this.config.storageKey);
-      return isThemePreference(storedTheme) ? storedTheme : 'system';
+      return normalizeThemePreference(storedTheme);
     } catch (error) {
       this.reportStorageError('read', error);
       return 'system';
@@ -178,8 +182,4 @@ export class ThemeService {
       error,
     );
   }
-}
-
-function isThemePreference(value: unknown): value is ThemePreference {
-  return value === 'system' || value === 'light' || value === 'dark';
 }

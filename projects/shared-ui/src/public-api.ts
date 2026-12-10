@@ -77,3 +77,4 @@ export { provideTheme } from './lib/theme/theme.config';
 export type { ThemeConfig } from './lib/theme/theme.config';
 export { ThemeService } from './lib/theme/theme.service';
 export type { EffectiveTheme, ThemePreference } from './lib/theme/theme.types';
+export { initializeTheme } from './lib/theme/theme-initializer';
