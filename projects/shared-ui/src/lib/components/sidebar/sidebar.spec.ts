@@ -262,7 +262,11 @@ describe('UiSidebar', () => {
       'button',
     ) as HTMLButtonElement;
 
+    openButton.focus();
+    fixture.detectChanges();
+
     expect(host.mobileOpen()).toBe(false);
+    expect(document.activeElement).toBe(openButton);
     expect(drawer.classList).toContain('ui-sidebar-host--mobile');
     expect(drawer.classList).not.toContain('ui-sidebar-host--mobile-open');
     expect(sidebar.getAttribute('aria-hidden')).toBe('true');
@@ -298,6 +302,25 @@ describe('UiSidebar', () => {
     ).toBe('Close navigation');
     host.mobileOpen.set(false);
     fixture.detectChanges();
+
+    fixture.destroy();
+    restoreViewport();
+  });
+
+  it('does not leave focus in the closed drawer when no opener had focus', () => {
+    const { fixture, host, sidebar, restoreViewport } = createMobileFixture();
+
+    host.mobileOpen.set(true);
+    fixture.detectChanges();
+    const closeButton = sidebar.querySelector(
+      '.ui-sidebar__mobile-close',
+    ) as HTMLButtonElement;
+    expect(document.activeElement).toBe(closeButton);
+
+    host.mobileOpen.set(false);
+    fixture.detectChanges();
+
+    expect(sidebar.contains(document.activeElement)).toBe(false);
 
     fixture.destroy();
     restoreViewport();

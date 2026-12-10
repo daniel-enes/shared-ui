@@ -120,6 +120,12 @@ export class UiSidebar {
           !this.hostElement.nativeElement.contains(returnTarget)
         ) {
           returnTarget.focus();
+        } else {
+          const activeElement = this.document.activeElement;
+
+          if (activeElement instanceof HTMLElement && drawer.contains(activeElement)) {
+            activeElement.blur();
+          }
         }
       });
     });
