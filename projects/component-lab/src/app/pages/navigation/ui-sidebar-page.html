@@ -1,0 +1,395 @@
+<section class="container-fluid px-0" aria-labelledby="ui-sidebar-page-title">
+  <h1 id="ui-sidebar-page-title">UiSidebar</h1>
+  <p class="text-body-secondary">
+    Experimente a navegação lateral expandida, recolhida, os flyouts e o Drawer responsivo.
+  </p>
+
+  <div class="vstack gap-4">
+    <section class="card" aria-labelledby="sidebar-demo-title">
+      <div class="card-header d-flex flex-wrap align-items-center justify-content-between gap-2">
+        <h2 id="sidebar-demo-title" class="h5 mb-0">Demonstração interativa</h2>
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <ui-button
+            class="ui-sidebar-demo__collapse-control"
+            [text]="collapsed() ? 'Expandir Sidebar' : 'Recolher Sidebar'"
+            variant="secondary"
+            (clicked)="collapsed.update(value => !value)"
+          />
+          <ui-button
+            class="ui-sidebar-demo__open-drawer"
+            text="Abrir Drawer"
+            icon="bi bi-list"
+            variant="primary"
+            (clicked)="mobileOpen.set(true)"
+          />
+        </div>
+      </div>
+
+      <div class="card-body p-0">
+        <div class="ui-sidebar-demo__workspace">
+          <ui-sidebar
+            [collapsed]="collapsed()"
+            (collapsedChange)="collapsed.set($event)"
+            [mobileOpen]="mobileOpen()"
+            (mobileOpenChange)="mobileOpen.set($event)"
+            [expandedWidth]="expandedWidth()"
+            [collapsedWidth]="collapsedWidth()"
+            [mobileBreakpoint]="mobileBreakpoint()"
+            [collapseLabel]="collapseLabel()"
+            [expandLabel]="expandLabel()"
+            [closeLabel]="closeLabel()"
+            ariaLabel="Navegação da demonstração"
+          >
+            <div uiSidebarHeader>
+              <div class="ui-sidebar-demo__brand-mark" aria-hidden="true">
+                <i class="bi bi-grid-1x2-fill"></i>
+              </div>
+              <span class="ui-sidebar-label ui-sidebar-demo__brand-name">Workspace</span>
+            </div>
+
+            <nav uiSidebarNavigation aria-label="Navegação do workspace">
+              <a uiSidebarLink href="#dashboard">
+                <i class="bi bi-speedometer2" aria-hidden="true"></i>
+                <span class="ui-sidebar-link-label">Dashboard</span>
+              </a>
+
+              <ui-sidebar-group
+                label="Projetos"
+                [expanded]="projectsExpanded()"
+                (expandedChange)="projectsExpanded.set($event)"
+              >
+                <ng-container uiSidebarGroupIcon>
+                  <i class="bi bi-kanban" aria-hidden="true"></i>
+                </ng-container>
+                <a uiSidebarLink href="#projects">
+                  <i class="bi bi-grid" aria-hidden="true"></i>
+                  <span class="ui-sidebar-link-label">Todos os projetos</span>
+                </a>
+                <a uiSidebarLink href="#active-projects">
+                  <i class="bi bi-play-circle" aria-hidden="true"></i>
+                  <span class="ui-sidebar-link-label">Em andamento</span>
+                </a>
+                <a uiSidebarLink href="#project-archive">
+                  <i class="bi bi-archive" aria-hidden="true"></i>
+                  <span class="ui-sidebar-link-label">Arquivados</span>
+                </a>
+                <a uiSidebarLink href="#project-teams">
+                  <i class="bi bi-people" aria-hidden="true"></i>
+                  <span class="ui-sidebar-link-label">Equipes</span>
+                </a>
+                <a uiSidebarLink href="#project-templates">
+                  <i class="bi bi-copy" aria-hidden="true"></i>
+                  <span class="ui-sidebar-link-label">Modelos</span>
+                </a>
+              </ui-sidebar-group>
+
+              <ui-sidebar-group
+                label="Usuários"
+                [expanded]="usersExpanded()"
+                (expandedChange)="usersExpanded.set($event)"
+              >
+                <ng-container uiSidebarGroupIcon>
+                  <i class="bi bi-people" aria-hidden="true"></i>
+                </ng-container>
+                <a uiSidebarLink href="#users">
+                  <i class="bi bi-person-lines-fill" aria-hidden="true"></i>
+                  <span class="ui-sidebar-link-label">Diretório</span>
+                </a>
+                <a uiSidebarLink href="#invitations">
+                  <i class="bi bi-envelope-plus" aria-hidden="true"></i>
+                  <span class="ui-sidebar-link-label">Convites</span>
+                </a>
+                <a uiSidebarLink href="#roles">
+                  <i class="bi bi-person-badge" aria-hidden="true"></i>
+                  <span class="ui-sidebar-link-label">Papéis e acesso</span>
+                </a>
+              </ui-sidebar-group>
+
+              <ui-sidebar-group
+                label="Relatórios"
+                [expanded]="reportsExpanded()"
+                (expandedChange)="reportsExpanded.set($event)"
+              >
+                <ng-container uiSidebarGroupIcon>
+                  <i class="bi bi-bar-chart-line" aria-hidden="true"></i>
+                </ng-container>
+                <a uiSidebarLink href="#reports">
+                  <i class="bi bi-graph-up" aria-hidden="true"></i>
+                  <span class="ui-sidebar-link-label">Visão geral</span>
+                </a>
+                <a uiSidebarLink href="#activity">
+                  <i class="bi bi-activity" aria-hidden="true"></i>
+                  <span class="ui-sidebar-link-label">Atividade</span>
+                </a>
+                <a uiSidebarLink href="#exports">
+                  <i class="bi bi-download" aria-hidden="true"></i>
+                  <span class="ui-sidebar-link-label">Exportações</span>
+                </a>
+                <a uiSidebarLink href="#usage">
+                  <i class="bi bi-pie-chart" aria-hidden="true"></i>
+                  <span class="ui-sidebar-link-label">Uso do workspace</span>
+                </a>
+              </ui-sidebar-group>
+
+              <ui-sidebar-group
+                label="Configurações"
+                [expanded]="settingsExpanded()"
+                (expandedChange)="settingsExpanded.set($event)"
+              >
+                <ng-container uiSidebarGroupIcon>
+                  <i class="bi bi-gear" aria-hidden="true"></i>
+                </ng-container>
+                <a uiSidebarLink href="#profile">
+                  <i class="bi bi-person" aria-hidden="true"></i>
+                  <span class="ui-sidebar-link-label">Perfil</span>
+                </a>
+                <a uiSidebarLink href="#workspace-settings">
+                  <i class="bi bi-building" aria-hidden="true"></i>
+                  <span class="ui-sidebar-link-label">Workspace</span>
+                </a>
+                <a uiSidebarLink href="#integrations">
+                  <i class="bi bi-plug" aria-hidden="true"></i>
+                  <span class="ui-sidebar-link-label">Integrações</span>
+                </a>
+                <a uiSidebarLink href="#notifications">
+                  <i class="bi bi-bell" aria-hidden="true"></i>
+                  <span class="ui-sidebar-link-label">Notificações</span>
+                </a>
+                <a uiSidebarLink href="#security">
+                  <i class="bi bi-shield-lock" aria-hidden="true"></i>
+                  <span class="ui-sidebar-link-label">Segurança</span>
+                </a>
+              </ui-sidebar-group>
+            </nav>
+
+            <div uiSidebarFooter>
+              <div class="ui-sidebar-demo__profile-mark" aria-hidden="true">JD</div>
+              <div class="ui-sidebar-label ui-sidebar-demo__profile-copy">
+                <strong>Joana Dias</strong>
+                <small>Administradora</small>
+              </div>
+            </div>
+          </ui-sidebar>
+
+          <section
+            class="ui-sidebar-demo__application"
+            aria-label="Conteúdo da demonstração"
+          >
+            <div class="ui-sidebar-demo__application-header">
+              <div>
+                <p class="text-body-secondary small mb-1">Workspace / Visão geral</p>
+                <h3 id="dashboard" class="h4 mb-0">Dashboard</h3>
+              </div>
+              <span class="badge text-bg-success">Tudo atualizado</span>
+            </div>
+
+            <div class="ui-sidebar-demo__application-body">
+              <p>
+                Esta área representa o conteúdo da aplicação. Os links da Sidebar navegam
+                para seções desta página e continuam sendo âncoras HTML convencionais.
+              </p>
+              <div class="row g-3">
+                <div class="col-12 col-md-4">
+                  <article class="card h-100">
+                    <div class="card-body">
+                      <p class="text-body-secondary small mb-1">Projetos ativos</p>
+                      <p class="h3 mb-0">12</p>
+                    </div>
+                  </article>
+                </div>
+                <div class="col-12 col-md-4">
+                  <article class="card h-100">
+                    <div class="card-body">
+                      <p class="text-body-secondary small mb-1">Usuários</p>
+                      <p class="h3 mb-0">48</p>
+                    </div>
+                  </article>
+                </div>
+                <div class="col-12 col-md-4">
+                  <article class="card h-100">
+                    <div class="card-body">
+                      <p class="text-body-secondary small mb-1">Relatórios</p>
+                      <p class="h3 mb-0">6 novos</p>
+                    </div>
+                  </article>
+                </div>
+              </div>
+
+              <section id="projects" class="ui-sidebar-demo__content-section">
+                <h4 class="h6">Projetos</h4>
+                <p id="active-projects">Acompanhe projetos em andamento e suas equipes.</p>
+                <span id="project-archive"></span>
+                <span id="project-teams"></span>
+                <span id="project-templates"></span>
+              </section>
+              <section id="users" class="ui-sidebar-demo__content-section">
+                <h4 class="h6">Usuários</h4>
+                <p id="invitations">Gerencie diretórios, convites e papéis de acesso.</p>
+                <span id="roles"></span>
+              </section>
+              <section id="reports" class="ui-sidebar-demo__content-section">
+                <h4 class="h6">Relatórios</h4>
+                <p id="activity">Consulte atividade, exportações e uso do workspace.</p>
+                <span id="exports"></span>
+                <span id="usage"></span>
+              </section>
+              <section id="profile" class="ui-sidebar-demo__content-section">
+                <h4 class="h6">Configurações</h4>
+                <p id="workspace-settings">
+                  Ajuste perfil, workspace, integrações, notificações e segurança.
+                </p>
+                <span id="integrations"></span>
+                <span id="notifications"></span>
+                <span id="security"></span>
+              </section>
+              <span id="dashboard-overview"></span>
+            </div>
+
+            <div class="ui-sidebar-demo__state" role="status" aria-live="polite">
+              <span>
+                Sidebar: <strong>{{ collapsed() ? 'recolhida' : 'expandida' }}</strong>
+                · largura: <strong>{{ collapsed() ? collapsedWidth() : expandedWidth() }}</strong>
+              </span>
+              <span>Grupos inline expandidos: <strong>{{ expandedGroupCount() }}</strong></span>
+              <span>Drawer mobile: <strong>{{ mobileOpen() ? 'aberto' : 'fechado' }}</strong></span>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="sidebar-controls-title">
+      <div class="card-body">
+        <h2 id="sidebar-controls-title" class="h4">Controles e configurações</h2>
+        <p>
+          Use também o botão interno para recolher. Em telas menores que o breakpoint, o
+          acionador externo abre o Drawer real da UiSidebar.
+        </p>
+
+        <div class="row g-3">
+          <div class="col-12 col-md-6">
+            <label class="form-label" for="sidebar-expanded-width">Largura expandida</label>
+            <select
+              #expandedWidthSelect
+              id="sidebar-expanded-width"
+              class="form-select"
+              [value]="expandedWidth()"
+              (change)="expandedWidth.set(expandedWidthSelect.value)"
+            >
+              @for (width of expandedWidths; track width) {
+                <option [value]="width">{{ width }}</option>
+              }
+            </select>
+          </div>
+          <div class="col-12 col-md-6">
+            <label class="form-label" for="sidebar-collapsed-width">Largura recolhida</label>
+            <select
+              #collapsedWidthSelect
+              id="sidebar-collapsed-width"
+              class="form-select"
+              [value]="collapsedWidth()"
+              (change)="collapsedWidth.set(collapsedWidthSelect.value)"
+            >
+              @for (width of collapsedWidths; track width) {
+                <option [value]="width">{{ width }}</option>
+              }
+            </select>
+          </div>
+          <div class="col-12">
+            <label class="form-label" for="sidebar-breakpoint">
+              Breakpoint mobile: {{ mobileBreakpoint() }}px
+            </label>
+            <input
+              #breakpointInput
+              id="sidebar-breakpoint"
+              class="form-range"
+              type="range"
+              min="320"
+              max="1600"
+              step="16"
+              [value]="mobileBreakpoint()"
+              (input)="setMobileBreakpoint(breakpointInput.value)"
+            />
+            <small class="text-body-secondary">
+              Redimensione a janela real para testar os modos desktop e mobile; o Drawer
+              abre abaixo do valor selecionado.
+            </small>
+          </div>
+          <div class="col-12 col-md-4">
+            <label class="form-label" for="sidebar-collapse-label">
+              Rótulo acessível: recolher
+            </label>
+            <input
+              #collapseLabelInput
+              id="sidebar-collapse-label"
+              class="form-control"
+              [value]="collapseLabel()"
+              (input)="collapseLabel.set(collapseLabelInput.value)"
+            />
+          </div>
+          <div class="col-12 col-md-4">
+            <label class="form-label" for="sidebar-expand-label">
+              Rótulo acessível: expandir
+            </label>
+            <input
+              #expandLabelInput
+              id="sidebar-expand-label"
+              class="form-control"
+              [value]="expandLabel()"
+              (input)="expandLabel.set(expandLabelInput.value)"
+            />
+          </div>
+          <div class="col-12 col-md-4">
+            <label class="form-label" for="sidebar-close-label">
+              Rótulo acessível: fechar Drawer
+            </label>
+            <input
+              #closeLabelInput
+              id="sidebar-close-label"
+              class="form-control"
+              [value]="closeLabel()"
+              (input)="closeLabel.set(closeLabelInput.value)"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="sidebar-usage-title">
+      <div class="card-body">
+        <h2 id="sidebar-usage-title" class="h4">API utilizada</h2>
+        <ul class="mb-0">
+          <li><code>collapsed</code> controla o estado desktop e a largura da Sidebar.</li>
+          <li><code>mobileOpen</code> permite abrir o Drawer por um acionador externo.</li>
+          <li><code>mobileBreakpoint</code> define a transição responsiva real.</li>
+          <li>
+            <code>uiSidebarHeader</code>, <code>uiSidebarNavigation</code> e
+            <code>uiSidebarFooter</code> identificam as regiões projetadas.
+          </li>
+          <li>
+            <code>UiSidebarGroup</code> mantém submenus inline expandida e usa flyout
+            recolhida no desktop.
+          </li>
+          <li>
+            <code>UiSidebarLink</code> estiliza âncoras nativas sem depender do Angular
+            Router.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="sidebar-a11y-title">
+      <div class="card-body">
+        <h2 id="sidebar-a11y-title" class="h4">Validação de acessibilidade</h2>
+        <ul class="mb-0">
+          <li>Use Tab e Shift+Tab para percorrer acionadores e links.</li>
+          <li>Observe o indicador de foco visível em botões, grupos e links.</li>
+          <li>Pressione Escape no flyout ou Drawer e confira o retorno do foco.</li>
+          <li>Confira os nomes acessíveis configuráveis dos controles.</li>
+          <li>Selecione um link no Drawer para verificar seu fechamento.</li>
+          <li>Redimensione a janela real para validar o breakpoint e o layout mobile.</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+</section>

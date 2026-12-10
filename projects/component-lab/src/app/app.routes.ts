@@ -18,6 +18,11 @@ export const routes: Routes = [
     redirectTo: '/overlays/ui-modal',
   },
   {
+    path: 'navigation',
+    pathMatch: 'full',
+    redirectTo: '/navigation/ui-sidebar',
+  },
+  {
     path: 'feedback',
     pathMatch: 'full',
     redirectTo: '/feedback/ui-alert',
@@ -53,6 +58,12 @@ export const routes: Routes = [
     title: 'UiConfirmDialog | Component Lab',
     loadComponent: () =>
       import('./pages/overlays/ui-confirm-dialog-page').then(m => m.UiConfirmDialogPage),
+  },
+  {
+    path: 'navigation/ui-sidebar',
+    title: 'UiSidebar | Component Lab',
+    loadComponent: () =>
+      import('./pages/navigation/ui-sidebar-page').then(m => m.UiSidebarPage),
   },
   {
     path: 'feedback/ui-alert',

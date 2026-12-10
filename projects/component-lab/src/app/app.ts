@@ -25,6 +25,10 @@ export class App {
       ],
     },
     {
+      label: 'Navigation',
+      demos: [{ label: 'UiSidebar', path: '/navigation/ui-sidebar' }],
+    },
+    {
       label: 'Feedback',
       demos: [
         { label: 'UiAlert', path: '/feedback/ui-alert' },
