@@ -1,5 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { vi } from 'vitest';
 import {
   UiSidebar,
   UiSidebarFooter,
@@ -18,9 +19,14 @@ import {
     UiSidebarNavigation,
   ],
   template: `
+    <button type="button" (click)="mobileOpen.set(true)">Open navigation</button>
     <ui-sidebar
       [collapsed]="collapsed()"
       (collapsedChange)="collapsed.set($event)"
+      [mobileOpen]="mobileOpen()"
+      (mobileOpenChange)="mobileOpen.set($event)"
+      [mobileBreakpoint]="mobileBreakpoint()"
+      [closeLabel]="closeLabel()"
       ariaLabel="Primary navigation"
       [expandedWidth]="expandedWidth()"
       [collapsedWidth]="collapsedWidth()"
@@ -37,12 +43,21 @@ import {
       </nav>
       <div uiSidebarFooter>Footer</div>
     </ui-sidebar>
-    <ui-sidebar ariaLabel="Secondary navigation" [showCollapseToggle]="false" />
+    <ui-sidebar
+      ariaLabel="Secondary navigation"
+      [mobileOpen]="secondaryMobileOpen()"
+      (mobileOpenChange)="secondaryMobileOpen.set($event)"
+      [showCollapseToggle]="false"
+    />
     <ui-sidebar id="custom-sidebar" ariaLabel="Custom navigation" [showCollapseToggle]="false" />
   `,
 })
 class TestHostComponent {
   readonly collapsed = signal(false);
+  readonly mobileOpen = signal(false);
+  readonly secondaryMobileOpen = signal(false);
+  readonly mobileBreakpoint = signal(992);
+  readonly closeLabel = signal('Fechar navegação');
   readonly expandedWidth = signal('18rem');
   readonly collapsedWidth = signal('5rem');
   readonly items = Array.from({ length: 20 }, (_, index) => `Page ${index + 1}`);
@@ -86,6 +101,31 @@ describe('UiSidebar', () => {
       sidebars,
       sidebarHosts,
     };
+  }
+
+  function changeViewportWidth(width: number): void {
+    Object.defineProperty(window, 'innerWidth', {
+      configurable: true,
+      value: width,
+    });
+    window.dispatchEvent(new Event('resize'));
+  }
+
+  function setViewportWidth(width: number): () => void {
+    const originalWidth = Object.getOwnPropertyDescriptor(window, 'innerWidth');
+    changeViewportWidth(width);
+
+    return () => {
+      if (originalWidth) {
+        Object.defineProperty(window, 'innerWidth', originalWidth);
+      }
+      window.dispatchEvent(new Event('resize'));
+    };
+  }
+
+  function createMobileFixture(width = 390) {
+    const restoreViewport = setViewportWidth(width);
+    return { ...createFixture(), restoreViewport };
   }
 
   it('creates the component in the expanded state', () => {
@@ -212,5 +252,212 @@ describe('UiSidebar', () => {
     expect(sidebarHosts[0].id).toBe(firstId);
 
     fixture.destroy();
+  });
+
+  it('keeps the mobile drawer closed initially and opens it through the model', () => {
+    const { fixture, host, sidebar, sidebarHosts, restoreViewport } =
+      createMobileFixture();
+    const drawer = sidebarHosts[0];
+    const openButton = fixture.nativeElement.querySelector(
+      'button',
+    ) as HTMLButtonElement;
+
+    expect(host.mobileOpen()).toBe(false);
+    expect(drawer.classList).toContain('ui-sidebar-host--mobile');
+    expect(drawer.classList).not.toContain('ui-sidebar-host--mobile-open');
+    expect(sidebar.getAttribute('aria-hidden')).toBe('true');
+    expect(sidebar.hasAttribute('inert')).toBe(true);
+
+    host.mobileOpen.set(true);
+    fixture.detectChanges();
+
+    const closeButton = sidebar.querySelector(
+      '.ui-sidebar__mobile-close',
+    ) as HTMLButtonElement;
+    expect(drawer.classList).toContain('ui-sidebar-host--mobile-open');
+    expect(sidebar.getAttribute('role')).toBe('dialog');
+    expect(sidebar.getAttribute('aria-modal')).toBe('true');
+    expect(sidebar.getAttribute('aria-hidden')).toBeNull();
+    expect(sidebar.hasAttribute('inert')).toBe(false);
+    expect(closeButton.getAttribute('aria-label')).toBe('Fechar navegação');
+    expect(document.activeElement).toBe(closeButton);
+
+    host.mobileOpen.set(false);
+    fixture.detectChanges();
+
+    expect(drawer.classList).not.toContain('ui-sidebar-host--mobile-open');
+    expect(document.activeElement).toBe(openButton);
+
+    host.closeLabel.set('Close navigation');
+    host.mobileOpen.set(true);
+    fixture.detectChanges();
+    expect(
+      sidebar
+        .querySelector('.ui-sidebar__mobile-close')
+        ?.getAttribute('aria-label'),
+    ).toBe('Close navigation');
+    host.mobileOpen.set(false);
+    fixture.detectChanges();
+
+    fixture.destroy();
+    restoreViewport();
+  });
+
+  it('closes the mobile drawer from its close button, backdrop, Escape, and link selection', () => {
+    const { fixture, host, sidebar, restoreViewport } = createMobileFixture();
+    const drawerHost = fixture.nativeElement.querySelector(
+      'ui-sidebar',
+    ) as HTMLElement;
+
+    host.mobileOpen.set(true);
+    fixture.detectChanges();
+    (sidebar.querySelector('.ui-sidebar__mobile-close') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    expect(host.mobileOpen()).toBe(false);
+
+    host.mobileOpen.set(true);
+    fixture.detectChanges();
+    (drawerHost.querySelector('.ui-sidebar__backdrop') as HTMLElement).click();
+    fixture.detectChanges();
+    expect(host.mobileOpen()).toBe(false);
+
+    host.mobileOpen.set(true);
+    fixture.detectChanges();
+    document.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }),
+    );
+    fixture.detectChanges();
+    expect(host.mobileOpen()).toBe(false);
+
+    host.mobileOpen.set(true);
+    fixture.detectChanges();
+    const link = sidebar.querySelector('a') as HTMLAnchorElement;
+    link.addEventListener('click', event => event.preventDefault(), { once: true });
+    link.click();
+    fixture.detectChanges();
+    expect(host.mobileOpen()).toBe(false);
+
+    fixture.destroy();
+    restoreViewport();
+  });
+
+  it('traps Tab and Shift+Tab inside the open mobile drawer', () => {
+    const { fixture, host, sidebar, restoreViewport } = createMobileFixture();
+    host.mobileOpen.set(true);
+    fixture.detectChanges();
+
+    const closeButton = sidebar.querySelector(
+      '.ui-sidebar__mobile-close',
+    ) as HTMLButtonElement;
+    const links = Array.from(sidebar.querySelectorAll('a')) as HTMLAnchorElement[];
+    const lastLink = links.at(-1) as HTMLAnchorElement;
+
+    lastLink.focus();
+    document.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'Tab', bubbles: true, cancelable: true }),
+    );
+    expect(document.activeElement).toBe(closeButton);
+
+    closeButton.focus();
+    document.dispatchEvent(
+      new KeyboardEvent('keydown', {
+        key: 'Tab',
+        shiftKey: true,
+        bubbles: true,
+        cancelable: true,
+      }),
+    );
+    expect(document.activeElement).toBe(lastLink);
+
+    fixture.destroy();
+    restoreViewport();
+  });
+
+  it('locks background scrolling until the last open sidebar closes', () => {
+    const { fixture, host, restoreViewport } = createMobileFixture();
+    const body = document.body;
+    const documentElement = document.documentElement;
+    const originalBodyOverflow = body.style.overflow;
+    const originalDocumentOverflow = documentElement.style.overflow;
+
+    host.mobileOpen.set(true);
+    fixture.detectChanges();
+    expect(body.style.overflow).toBe('hidden');
+    expect(documentElement.style.overflow).toBe('hidden');
+
+    host.secondaryMobileOpen.set(true);
+    fixture.detectChanges();
+    host.mobileOpen.set(false);
+    fixture.detectChanges();
+    expect(body.style.overflow).toBe('hidden');
+    expect(documentElement.style.overflow).toBe('hidden');
+
+    host.secondaryMobileOpen.set(false);
+    fixture.detectChanges();
+    expect(body.style.overflow).toBe(originalBodyOverflow);
+    expect(documentElement.style.overflow).toBe(originalDocumentOverflow);
+
+    fixture.destroy();
+    restoreViewport();
+  });
+
+  it('restores focus, inertness, scrolling, and listeners when destroyed while open', () => {
+    const removeWindowListener = vi.spyOn(window, 'removeEventListener');
+    const removeDocumentListener = vi.spyOn(document, 'removeEventListener');
+    const { fixture, host, restoreViewport } = createMobileFixture();
+    const body = document.body;
+    const documentElement = document.documentElement;
+    const originalBodyOverflow = body.style.overflow;
+    const originalDocumentOverflow = documentElement.style.overflow;
+    const opener = fixture.nativeElement.querySelector('button') as HTMLButtonElement;
+
+    host.mobileOpen.set(true);
+    fixture.detectChanges();
+    expect(opener.hasAttribute('inert')).toBe(true);
+    expect(body.style.overflow).toBe('hidden');
+    expect(documentElement.style.overflow).toBe('hidden');
+
+    fixture.destroy();
+
+    expect(opener.hasAttribute('inert')).toBe(false);
+    expect(body.style.overflow).toBe(originalBodyOverflow);
+    expect(documentElement.style.overflow).toBe(originalDocumentOverflow);
+    expect(removeWindowListener).toHaveBeenCalledWith('resize', expect.any(Function));
+    expect(removeDocumentListener).toHaveBeenCalledWith('keydown', expect.any(Function));
+
+    removeWindowListener.mockRestore();
+    removeDocumentListener.mockRestore();
+    restoreViewport();
+  });
+
+  it('closes when the viewport crosses the configured breakpoint and preserves desktop behavior', () => {
+    const { fixture, host, sidebar, sidebarHosts, restoreViewport } =
+      createMobileFixture(800);
+
+    expect(sidebarHosts[0].classList).toContain('ui-sidebar-host--mobile');
+    host.mobileOpen.set(true);
+    fixture.detectChanges();
+    expect(host.mobileOpen()).toBe(true);
+
+    changeViewportWidth(1000);
+    fixture.detectChanges();
+    expect(host.mobileOpen()).toBe(false);
+    expect(sidebarHosts[0].classList).not.toContain('ui-sidebar-host--mobile');
+    expect(sidebar.getAttribute('role')).toBeNull();
+
+    host.mobileBreakpoint.set(1100);
+    fixture.detectChanges();
+    expect(sidebarHosts[0].classList).toContain('ui-sidebar-host--mobile');
+    expect(sidebarHosts[0].classList).not.toContain('ui-sidebar-host--mobile-open');
+
+    host.mobileOpen.set(true);
+    fixture.detectChanges();
+    changeViewportWidth(1200);
+    fixture.detectChanges();
+    expect(host.mobileOpen()).toBe(false);
+    expect(sidebarHosts[0].classList).not.toContain('ui-sidebar-host--mobile');
+
+    fixture.destroy();
+    restoreViewport();
   });
 });

@@ -1,14 +1,38 @@
+<div
+  class="ui-sidebar__backdrop"
+  aria-hidden="true"
+  (click)="closeMobile()"
+></div>
+
 <aside
+  #drawerElement
   class="ui-sidebar"
-  [class.ui-sidebar--collapsed]="collapsed()"
+  [class.ui-sidebar--collapsed]="collapsed() && !isMobile()"
+  [class.ui-sidebar--mobile]="isMobile()"
   [attr.aria-label]="ariaLabel()"
+  [attr.role]="isMobile() && mobileOpen() ? 'dialog' : null"
+  [attr.aria-modal]="isMobile() && mobileOpen() ? 'true' : null"
+  [attr.aria-hidden]="isMobile() && !mobileOpen() ? 'true' : null"
+  [attr.inert]="isMobile() && !mobileOpen() ? '' : null"
+  tabindex="-1"
+  (click)="onSidebarClick($event)"
 >
   <div class="ui-sidebar__header">
     <div class="ui-sidebar__header-content">
       <ng-content select="[uiSidebarHeader]" />
     </div>
 
-    @if (showCollapseToggle()) {
+    @if (isMobile()) {
+      <button
+        #mobileCloseButton
+        class="ui-sidebar__mobile-close"
+        type="button"
+        [attr.aria-label]="closeLabel()"
+        (click)="closeMobile()"
+      >
+        <span class="ui-sidebar__mobile-close-icon" aria-hidden="true"></span>
+      </button>
+    } @else if (showCollapseToggle()) {
       <button
         class="ui-sidebar__collapse-toggle"
         type="button"
