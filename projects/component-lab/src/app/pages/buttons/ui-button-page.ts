@@ -12,6 +12,10 @@ export class UiButtonPage {
     'secondary',
     'success',
     'danger',
+    'warning',
+    'info',
+    'light',
+    'dark',
   ];
 
   protected readonly outlineVariants: UiButtonVariant[] = [
