@@ -1,9 +1,11 @@
 <div class="ui-sidebar-group">
   <button
+    #triggerButton
+    [id]="triggerId"
     class="ui-sidebar-group__toggle"
     type="button"
     [disabled]="disabled()"
-    [attr.aria-expanded]="expanded()"
+    [attr.aria-expanded]="submenuExpanded()"
     [attr.aria-controls]="submenuId"
     (click)="toggle()"
   >
@@ -15,9 +17,17 @@
   </button>
 
   <div
+    #submenuElement
     class="ui-sidebar-group__submenu"
+    [class.ui-sidebar-group__submenu--flyout]="flyoutMode()"
+    [class.ui-sidebar-group__submenu--flyout-open]="flyoutOpen()"
     [id]="submenuId"
-    [hidden]="!expanded()"
+    [attr.aria-hidden]="flyoutMode() && !flyoutOpen() ? 'true' : null"
+    [attr.inert]="flyoutMode() && !flyoutOpen() ? '' : null"
+    [attr.role]="flyoutOpen() ? 'region' : null"
+    [attr.aria-labelledby]="flyoutOpen() ? triggerId : null"
+    [hidden]="!flyoutMode() && !expanded()"
+    (click)="onSubmenuClick($event)"
   >
     <ng-content />
   </div>

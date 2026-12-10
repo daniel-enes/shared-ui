@@ -2,11 +2,13 @@ import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import {
   Component,
   computed,
+  contentChildren,
   effect,
   ElementRef,
   inject,
   input,
   model,
+  OnDestroy,
   PLATFORM_ID,
   signal,
   ViewEncapsulation,
@@ -14,6 +16,8 @@ import {
 } from '@angular/core';
 import { UniqueIdService } from '../../forms/services/unique-id.service';
 import { UiSidebarMobileCoordinator } from './sidebar-mobile-coordinator.service';
+import { UiSidebarFlyoutCoordinator } from './sidebar-flyout-coordinator';
+import { UiSidebarGroup } from './sidebar-group';
 
 @Component({
   selector: 'ui-sidebar',
@@ -30,12 +34,16 @@ import { UiSidebarMobileCoordinator } from './sidebar-mobile-coordinator.service
     '[style.--ui-sidebar-default-collapsed-width]': 'collapsedWidth()',
   },
 })
-export class UiSidebar {
+export class UiSidebar implements OnDestroy {
   private readonly generatedId = inject(UniqueIdService).generate('sidebar');
   private readonly document = inject(DOCUMENT);
   private readonly browser = isPlatformBrowser(inject(PLATFORM_ID));
   private readonly hostElement = inject(ElementRef<HTMLElement>);
   private readonly mobileCoordinator = inject(UiSidebarMobileCoordinator);
+  private readonly flyoutCoordinator = new UiSidebarFlyoutCoordinator(this.document);
+  private readonly sidebarGroups = contentChildren(UiSidebarGroup, {
+    descendants: true,
+  });
   private readonly drawerElement = viewChild<ElementRef<HTMLElement>>('drawerElement');
   private readonly mobileCloseButton =
     viewChild<ElementRef<HTMLButtonElement>>('mobileCloseButton');
@@ -79,6 +87,18 @@ export class UiSidebar {
     effect(() => {
       if (!this.isMobile() && this.mobileOpen()) {
         this.mobileOpen.set(false);
+      }
+    });
+
+    effect(() => {
+      const isMobile = this.isMobile();
+      this.flyoutCoordinator.setEnabled(
+        this.collapsed() && !isMobile,
+        !isMobile || this.mobileOpen(),
+      );
+
+      for (const group of this.sidebarGroups()) {
+        group.setFlyoutCoordinator(this.flyoutCoordinator);
       }
     });
 
@@ -133,6 +153,10 @@ export class UiSidebar {
 
   toggleCollapsed(): void {
     this.collapsed.update(collapsed => !collapsed);
+  }
+
+  ngOnDestroy(): void {
+    this.flyoutCoordinator.destroy();
   }
 
   protected closeMobile(): void {
