@@ -2,7 +2,8 @@
   type="button"
   class="btn btn-sm theme-toggle"
   (click)="toggleTheme()"
-  [attr.aria-label]="themeService.getAriaLabel()"
+  [attr.aria-label]="toggleLabel()"
+  [attr.title]="toggleLabel()"
 >
   @if (effectiveTheme() === 'light') {
     <i class="bi bi-moon-stars-fill theme-toggle__icon" aria-hidden="true"></i>

@@ -1,7 +1,7 @@
 import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { provideRouter } from '@angular/router';
+import { provideTheme } from 'shared-ui';
 import { routes } from './app.routes';
-import { ThemeService } from './core/theme/theme.service';
 import { LangSyncService } from './core/i18n/lang-sync.service';
 import { provideTransloco } from '@jsverse/transloco';
 import { provideHttpClient } from '@angular/common/http';
@@ -11,7 +11,7 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
-    ThemeService,
+    provideTheme(),
     LangSyncService,
     provideHttpClient(),
     provideTransloco({

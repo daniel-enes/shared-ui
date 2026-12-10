@@ -4,6 +4,13 @@ const translations = {
   en: {
     common: {
       skipToContent: 'Skip to main content',
+      themeModes: {
+        system: 'System',
+        light: 'Light',
+        dark: 'Dark',
+      },
+      themeToggleLabel:
+        'Selected preference: {{selected}}. Effective appearance: {{effective}}. Activate to select {{next}}.',
       language: 'Language',
       navigation: 'Main navigation',
       expand: 'Expand',
@@ -56,6 +63,13 @@ const translations = {
   'pt-BR': {
     common: {
       skipToContent: 'Pular para o conteúdo principal',
+      themeModes: {
+        system: 'Sistema',
+        light: 'Claro',
+        dark: 'Escuro',
+      },
+      themeToggleLabel:
+        'Preferência selecionada: {{selected}}. Aparência aplicada: {{effective}}. Ative para selecionar {{next}}.',
       language: 'Idioma',
       navigation: 'Navegação principal',
       expand: 'Expandir',

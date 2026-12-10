@@ -2,6 +2,12 @@
   "common": {
     "skipToContent": "Skip to main content",
     "theme": "Theme",
+    "themeModes": {
+      "system": "System",
+      "light": "Light",
+      "dark": "Dark"
+    },
+    "themeToggleLabel": "Selected preference: {{selected}}. Effective appearance: {{effective}}. Activate to select {{next}}.",
     "language": "Language",
     "english": "English",
     "portuguese": "Português",
