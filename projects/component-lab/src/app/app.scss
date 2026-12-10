@@ -56,6 +56,14 @@
   color: var(--bs-body-color);
 }
 
+.lab-sidebar .nav-link.active,
+.lab-sidebar .nav-link.active:hover,
+.lab-sidebar .nav-link.active:focus,
+.lab-sidebar .nav-link.active:focus-visible,
+.lab-sidebar .nav-link.active :where(*) {
+  color: #fff;
+}
+
 .lab-main {
   min-width: 0;
   padding: clamp(1.5rem, 4vw, 3rem);
