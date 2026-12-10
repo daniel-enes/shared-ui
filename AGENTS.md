@@ -9,6 +9,15 @@
 
 Treat the current source and `projects/shared-ui/src/public-api.ts` as authoritative. Keep documentation and examples clear about what is implemented; do not present proposals or planned work as existing functionality.
 
+## Theme system
+
+- Theme preference resolution and persistence belong to `projects/shared-ui`. Consumer applications should use its public `provideTheme()`, `initializeTheme()`, and `ThemeService` APIs.
+- Do not duplicate validation, persistence, system-preference resolution, or `matchMedia` observation in consumer applications.
+- Theme color tokens, palettes, and visual identity belong to each consuming application, not to the shared service.
+- Theme-toggle controls remain application-specific unless a future architecture decision explicitly moves them into the library.
+- Calling `initializeTheme()` in `main.ts` before `bootstrapApplication()` is not a guarantee of application before the browser's first paint. Treat any synchronous `<head>` initializer as a separate requirement and keep its settings aligned with the shared API.
+- Test `ThemeService` behavior in `shared-ui`. Consumer applications should focus tests on provider wiring, service consumption, UI state, and integration with their own translations and styles.
+
 ## 2. Angular and TypeScript conventions
 
 - Follow the Angular and TypeScript versions configured by the workspace. The current lockfile resolves Angular 22.3.0 and TypeScript 6.0.3; do not update dependencies as incidental cleanup.

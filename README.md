@@ -61,6 +61,14 @@ Components: `UiSidebar`, `UiSidebarGroup`, and `UiSidebarLink`.
 
 Projection directives: `UiSidebarHeader`, `UiSidebarNavigation`, `UiSidebarFooter`, and `UiSidebarGroupIcon`.
 
+### Theme
+
+Service: `ThemeService`.
+
+Provider and initializer: `provideTheme()` and `initializeTheme()`.
+
+Types: `ThemeConfig`, `ThemePreference`, and `EffectiveTheme`.
+
 ### Starter scaffold
 
 `SharedUi` is also exported from the generated library starter file. It is scaffolding, not a component feature catalogue.
@@ -145,9 +153,96 @@ const confirmed = await this.confirmDialog.confirm({
 });
 ```
 
+## Theme management
+
+The shared theme mechanism separates the selected preference from the theme that is actually applied:
+
+- `ThemePreference` is `'light' | 'dark' | 'system'`.
+- `EffectiveTheme` is `'light' | 'dark'`.
+- When `system` is selected, `ThemeService` resolves the effective theme from `prefers-color-scheme` and reacts to later system changes.
+- The effective value, never `system`, is written to the configured attribute on `document.documentElement`.
+
+Register `provideTheme()` in the application's environment providers and call `initializeTheme()` synchronously before `bootstrapApplication()`:
+
+```ts
+// app.config.ts
+import { provideTheme } from 'shared-ui';
+
+export const appConfig = {
+  providers: [provideTheme()],
+};
+```
+
+```ts
+// main.ts
+import { bootstrapApplication } from '@angular/platform-browser';
+import { initializeTheme } from 'shared-ui';
+import { appConfig } from './app/app.config';
+import { App } from './app/app';
+
+initializeTheme();
+bootstrapApplication(App, appConfig);
+```
+
+`initializeTheme()` applies the stored or system-derived effective theme before Angular bootstraps. The service then manages ongoing preference changes:
+
+```ts
+import { inject } from '@angular/core';
+import { ThemeService } from 'shared-ui';
+import type { ThemePreference } from 'shared-ui';
+
+export class ThemeControls {
+  private readonly themeService = inject(ThemeService);
+
+  readonly selectedTheme = this.themeService.selectedTheme;
+  readonly effectiveTheme = this.themeService.effectiveTheme;
+
+  setTheme(theme: ThemePreference): void {
+    this.themeService.setTheme(theme);
+  }
+}
+```
+
+`selectedTheme` is a read-only signal of the user's preference; `effectiveTheme` is a read-only computed signal of the applied `light` or `dark` result. A consumer's interface should use `selectedTheme` to mark the selected option and can display `effectiveTheme` separately. The library intentionally does not prescribe a theme-toggle component or labels.
+
+### Configuration and persistence
+
+`ThemeConfig` currently supports only `storageKey` and `documentAttribute`. Defaults are `shared-ui-theme` and `data-theme`. If an application customizes either value, define one config object and pass it to both APIs:
+
+```ts
+import type { ThemeConfig } from 'shared-ui';
+
+export const themeConfig: ThemeConfig = {
+  storageKey: 'portal-theme',
+  documentAttribute: 'data-theme',
+};
+```
+
+```ts
+initializeTheme(themeConfig);
+```
+
+```ts
+provideTheme(themeConfig);
+```
+
+Only `light`, `dark`, and `system` are accepted. Missing or invalid stored values resolve to `system`; selecting `system` removes the storage key, while explicit `light` and `dark` preferences are persisted. The service listens for storage events for the configured key and updates its in-memory state when another tab changes or removes that preference.
+
+The service guards browser-only APIs. If `localStorage` is unavailable or throws, the in-memory preference still changes but cannot be persisted; storage failures are reported with a warning. Without `matchMedia`, `system` resolves to `light` and cannot react to OS changes. The initializer falls back to `light` when the system preference cannot be read, and does nothing if there is no document to update.
+
+`initializeTheme()` runs before Angular bootstrap, but it runs only after the application JavaScript has loaded and does not guarantee application before the browser's first paint. To prevent a first-paint flash, an application may also need a synchronous script in its HTML `<head>`; keep that script aligned with the same storage key, accepted values, and document attribute. The library does not generate or inject this script. Browser API guards are not a claim of complete SSR or hydration support.
+
 ## Component Lab
 
 The Component Lab is the executable catalogue for the library. It demonstrates real exported components rather than substitutes, and its pages are useful references for composition, configuration, and interactive behavior. Consult the corresponding page when changing a component, and keep a demo aligned with the public API when updating that demo is within task scope.
+
+### Theme integration
+
+The Component Lab is a consumer example of the shared theme API. Its [app configuration](projects/component-lab/src/app/app.config.ts) registers `provideTheme()`, and [main.ts](projects/component-lab/src/main.ts) calls `initializeTheme()` before bootstrapping Angular. The root [App component](projects/component-lab/src/app/app.ts) injects `ThemeService`; its header controls in [app.html](projects/component-lab/src/app/app.html) offer Light, Dark, and System.
+
+The radio selection follows `selectedTheme()`, so System remains selected when the OS changes. The adjacent applied-theme label and the app's `data-bs-theme` binding follow `effectiveTheme()`. `ThemeService` applies `data-theme` on the document root; the Component Lab keeps its own light/dark color tokens in [styles.scss](projects/component-lab/src/styles.scss).
+
+The Lab calls `initializeTheme()` before Angular bootstrap, but does not thereby guarantee pre-paint initialization. Its theme selector is application UI; the shared library remains responsible for preference persistence, system resolution, and cross-tab synchronization.
 
 The workspace maps the `shared-ui` import to `dist/shared-ui`; build the library before building or testing an application that imports it.
 
