@@ -1,0 +1,29 @@
+:host {
+  display: block;
+}
+
+.ui-paginator {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+}
+
+.ui-paginator--compact {
+  gap: 0.5rem;
+  font-size: 0.875rem;
+}
+
+@media (max-width: 36rem) {
+  .ui-paginator {
+    justify-content: center;
+  }
+
+  ui-pagination,
+  ui-pagination-summary,
+  ui-page-size-selector,
+  ui-page-jump {
+    max-width: 100%;
+  }
+}

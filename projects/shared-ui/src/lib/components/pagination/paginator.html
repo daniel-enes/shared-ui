@@ -1,0 +1,51 @@
+<div
+  class="ui-paginator"
+  [class.ui-paginator--compact]="compact()"
+  [attr.aria-busy]="loading() ? 'true' : null"
+>
+  <ui-pagination
+    [pageIndex]="pageIndex()"
+    [pageSize]="pageSize()"
+    [totalItems]="totalItems()"
+    [maxVisiblePages]="maxVisiblePages()"
+    [ariaLabel]="labels().ariaLabel"
+    [labels]="paginationLabels()"
+    [controlPresentation]="controlPresentation()"
+    [controlTemplates]="controlTemplates()"
+    [disabled]="disabled()"
+    [loading]="loading()"
+    (pageIndexChange)="onPageIndexChange($event)"
+  />
+
+  @if (showSummary()) {
+    <ui-pagination-summary
+      [pageIndex]="pageIndex()"
+      [pageSize]="pageSize()"
+      [totalItems]="totalItems()"
+      [formatSummary]="summaryLabels().format"
+      [emptyText]="summaryLabels().emptyText"
+    />
+  }
+
+  @if (showPageSizeSelector()) {
+    <ui-page-size-selector
+      [pageSize]="pageSize()"
+      [pageSizeOptions]="pageSizeOptions()"
+      [labels]="pageSizeLabels()"
+      [disabled]="interactionDisabled()"
+      (pageSizeChange)="onPageSizeChange($event)"
+      (pageIndexChange)="onPageIndexChange($event)"
+    />
+  }
+
+  @if (showPageJump()) {
+    <ui-page-jump
+      [pageIndex]="pageIndex()"
+      [pageSize]="pageSize()"
+      [totalItems]="totalItems()"
+      [labels]="pageJumpLabels()"
+      [disabled]="interactionDisabled()"
+      (pageIndexChange)="onPageIndexChange($event)"
+    />
+  }
+</div>

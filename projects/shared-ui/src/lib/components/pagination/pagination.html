@@ -1,89 +1,109 @@
-<div class="ui-pagination">
-  <nav [attr.aria-label]="ariaLabel()">
-    <ul class="ui-pagination__pages">
-      <li>
-        <button
-          type="button"
-          class="ui-pagination__button"
-          [attr.aria-label]="resolvedLabels().firstPage"
-          [disabled]="!canGoPrevious()"
-          (click)="goToFirstPage()"
-        >
-          {{ resolvedLabels().firstPage }}
-        </button>
-      </li>
-      <li>
-        <button
-          type="button"
-          class="ui-pagination__button"
-          [attr.aria-label]="resolvedLabels().previousPage"
-          [disabled]="!canGoPrevious()"
-          (click)="goToPreviousPage()"
-        >
-          {{ resolvedLabels().previousPage }}
-        </button>
-      </li>
-
-      @for (item of pageItems(); track $index) {
-        <li>
-          @if (item === null) {
-            <span class="ui-pagination__ellipsis" aria-hidden="true">…</span>
-          } @else {
-            <button
-              type="button"
-              class="ui-pagination__button ui-pagination__number"
-              [class.ui-pagination__button--current]="item === currentPageIndex()"
-              [attr.aria-label]="pageLabel(item + 1)"
-              [attr.aria-current]="item === currentPageIndex() ? 'page' : null"
-              (click)="requestPage(item)"
-            >
-              {{ item + 1 }}
-            </button>
-          }
-        </li>
-      }
-
-      <li>
-        <button
-          type="button"
-          class="ui-pagination__button"
-          [attr.aria-label]="resolvedLabels().nextPage"
-          [disabled]="!canGoNext()"
-          (click)="goToNextPage()"
-        >
-          {{ resolvedLabels().nextPage }}
-        </button>
-      </li>
-      <li>
-        <button
-          type="button"
-          class="ui-pagination__button"
-          [attr.aria-label]="resolvedLabels().lastPage"
-          [disabled]="!canGoNext()"
-          (click)="goToLastPage()"
-        >
-          {{ resolvedLabels().lastPage }}
-        </button>
-      </li>
-    </ul>
-  </nav>
-
-  <p class="ui-pagination__summary" aria-live="polite" aria-atomic="true">
-    {{ summaryText() }}
-  </p>
-
-  @if (pageSizeOptionsWithCurrent().length > 0) {
-    <div class="ui-pagination__size">
-      <label [for]="pageSizeSelectId">{{ resolvedLabels().itemsPerPage }}</label>
-      <select
-        [id]="pageSizeSelectId"
-        [value]="normalizedPageSize()"
-        (change)="changePageSize($event)"
+<nav
+  class="ui-pagination"
+  [attr.aria-label]="ariaLabel()"
+  [attr.aria-busy]="loading() ? 'true' : null"
+>
+  <ul class="ui-pagination__pages">
+    <li>
+      <button
+        type="button"
+        class="ui-pagination__button"
+        [attr.aria-label]="labels().firstPage.ariaLabel"
+        [attr.title]="labels().firstPage.tooltip || null"
+        [disabled]="!canGoPrevious() || totalPages() === 0"
+        (click)="goToFirstPage()"
       >
-        @for (option of pageSizeOptionsWithCurrent(); track option) {
-          <option [value]="option">{{ option }}</option>
+        @if (controlPresentation() === 'icon') {
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M5 4v12M15 5l-5 5 5 5M10 5 5 10l5 5" />
+          </svg>
+        } @else if (controlPresentation() === 'custom' && controlTemplate('firstPage')) {
+          <ng-container [ngTemplateOutlet]="controlTemplate('firstPage')" />
+        } @else {
+          <span aria-hidden="true">{{ labels().firstPage.text }}</span>
         }
-      </select>
-    </div>
-  }
-</div>
+      </button>
+    </li>
+    <li>
+      <button
+        type="button"
+        class="ui-pagination__button"
+        [attr.aria-label]="labels().previousPage.ariaLabel"
+        [attr.title]="labels().previousPage.tooltip || null"
+        [disabled]="!canGoPrevious()"
+        (click)="goToPreviousPage()"
+      >
+        @if (controlPresentation() === 'icon') {
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <path d="m12 4-6 6 6 6" />
+          </svg>
+        } @else if (controlPresentation() === 'custom' && controlTemplate('previousPage')) {
+          <ng-container [ngTemplateOutlet]="controlTemplate('previousPage')" />
+        } @else {
+          <span aria-hidden="true">{{ labels().previousPage.text }}</span>
+        }
+      </button>
+    </li>
+
+    @for (item of pageItems(); track $index) {
+      <li>
+        @if (item === null) {
+          <span class="ui-pagination__ellipsis" aria-hidden="true">…</span>
+        } @else {
+          <button
+            type="button"
+            class="ui-pagination__button ui-pagination__number"
+            [class.ui-pagination__button--current]="item === currentPageIndex()"
+            [attr.aria-label]="labels().pageLabel(item + 1)"
+            [attr.aria-current]="item === currentPageIndex() ? 'page' : null"
+            [disabled]="interactionsDisabled()"
+            (click)="requestPage(item)"
+          >
+            {{ item + 1 }}
+          </button>
+        }
+      </li>
+    }
+
+    <li>
+      <button
+        type="button"
+        class="ui-pagination__button"
+        [attr.aria-label]="labels().nextPage.ariaLabel"
+        [attr.title]="labels().nextPage.tooltip || null"
+        [disabled]="!canGoNext()"
+        (click)="goToNextPage()"
+      >
+        @if (controlPresentation() === 'icon') {
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <path d="m8 4 6 6-6 6" />
+          </svg>
+        } @else if (controlPresentation() === 'custom' && controlTemplate('nextPage')) {
+          <ng-container [ngTemplateOutlet]="controlTemplate('nextPage')" />
+        } @else {
+          <span aria-hidden="true">{{ labels().nextPage.text }}</span>
+        }
+      </button>
+    </li>
+    <li>
+      <button
+        type="button"
+        class="ui-pagination__button"
+        [attr.aria-label]="labels().lastPage.ariaLabel"
+        [attr.title]="labels().lastPage.tooltip || null"
+        [disabled]="!canGoNext()"
+        (click)="goToLastPage()"
+      >
+        @if (controlPresentation() === 'icon') {
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M15 4v12M5 5l5 5-5 5m5-10 5 5-5 5" />
+          </svg>
+        } @else if (controlPresentation() === 'custom' && controlTemplate('lastPage')) {
+          <ng-container [ngTemplateOutlet]="controlTemplate('lastPage')" />
+        } @else {
+          <span aria-hidden="true">{{ labels().lastPage.text }}</span>
+        }
+      </button>
+    </li>
+  </ul>
+</nav>

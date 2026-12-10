@@ -65,18 +65,47 @@ For more information on using the Angular CLI, including detailed command refere
 
 ## UiPagination
 
-`UiPagination` provides accessible navigation controls for both local and remote pagination. It does not retrieve or slice data: the consuming application owns the page state and data loading.
+The pagination feature provides five standalone components:
 
-The `pageIndex` input and `pageIndexChange` output use zero-based indexes; the displayed page numbers start at 1. `pageSize`, `totalItems`, and optional `pageSizeOptions` configure the page range and optional selector. The component computes the page count, visible page buttons, and displayed record range. When a different page size is selected, it emits `pageSizeChange` and then requests `pageIndexChange` with `0`; the consumer should update both controlled inputs.
+- `UiPagination` renders page navigation and numbered buttons.
+- `UiPageSizeSelector` renders a controlled page-size selector.
+- `UiPaginationSummary` formats the current record interval.
+- `UiPageJump` validates and submits a direct page number.
+- `UiPaginator` composes those controls without owning their state.
+
+All page indexes in the API are zero-based; visual page numbers start at 1. The consuming application owns `pageIndex`, `pageSize`, totals, and data. `UiPagination` never fetches or slices records. Its `maxVisiblePages` input defaults to 7, includes the first and last pages when possible, and is capped at 15 to keep rendering bounded. Ellipses do not count toward the limit.
+
+### Composed usage
+
+The composed component requires consumer-supplied labels so library UI does not impose a language. Page-size options have a default `[10, 25, 50]`; pass a different array when appropriate.
 
 ```ts
 import { signal } from '@angular/core';
-import { UiPagination } from 'shared-ui';
+import { UiPaginator } from 'shared-ui';
+import type { UiPaginatorLabels } from 'shared-ui';
 
 export class RecordsPage {
   readonly pageIndex = signal(0);
   readonly pageSize = signal(10);
-  readonly totalItems = 125;
+  readonly totalItems = signal(237);
+  readonly pageSizeOptions = [10, 25, 50];
+  readonly labels: UiPaginatorLabels = {
+    ariaLabel: 'Records pagination',
+    pagination: {
+      pageLabel: page => `Page ${page}`,
+      firstPage: { ariaLabel: 'First page', text: 'First', tooltip: 'Go to first page' },
+      previousPage: { ariaLabel: 'Previous page', text: 'Previous' },
+      nextPage: { ariaLabel: 'Next page', text: 'Next' },
+      lastPage: { ariaLabel: 'Last page', text: 'Last' },
+    },
+    pageSize: { label: 'Rows per page' },
+    pageJump: { label: 'Go to page', confirm: 'Go' },
+    summary: {
+      format: ({ start, end, totalItems }) =>
+        `${start}–${end} of ${totalItems} records`,
+      emptyText: 'No records',
+    },
+  };
 
   onPageIndexChange(pageIndex: number): void {
     this.pageIndex.set(pageIndex);
@@ -89,46 +118,45 @@ export class RecordsPage {
 ```
 
 ```html
-<ui-pagination
+<ui-paginator
   [pageIndex]="pageIndex()"
   [pageSize]="pageSize()"
-  [totalItems]="totalItems"
-  [pageSizeOptions]="[10, 25, 50]"
+  [totalItems]="totalItems()"
+  [pageSizeOptions]="pageSizeOptions"
+  [labels]="labels"
+  [maxVisiblePages]="7"
+  [showPageJump]="true"
   (pageIndexChange)="onPageIndexChange($event)"
   (pageSizeChange)="onPageSizeChange($event)"
 />
 ```
 
-For local pagination, keep the full filtered collection in the application and slice it using `pageIndex * pageSize` and `pageSize`. For remote pagination, handle the emitted page and size changes in the application to request the relevant records, then pass the returned page's index, size, and overall record count back to the component. The component has no HTTP or backend contract.
+The page-size selector emits `pageSizeChange` followed by `pageIndexChange(0)` when its value changes. The consumer should update both controlled inputs. `UiPaginator` defaults the selector and summary to visible, direct page jump to hidden, and accepts `disabled` or `loading` to block interactive controls. Its `compact` input tightens layout without removing navigation.
 
-For example, a local consumer can derive the visible rows from its complete collection:
+### Individual controls and customization
 
-```ts
-import { computed, signal } from '@angular/core';
+Each component may be imported and used alone. `UiPagination` requires a navigation `ariaLabel` and `UiPaginationLabels`; every action label has its own `ariaLabel` and visible `text`, with optional `tooltip`. `UiPaginatorLabels` carries the navigation `ariaLabel` alongside the labels for all composed controls. The `controlPresentation` input selects `text`, `icon`, or `custom`. Icon controls use inline decorative SVGs; custom controls receive a `UiPaginationControlTemplates` map of Angular `TemplateRef`s keyed by `firstPage`, `previousPage`, `nextPage`, and `lastPage`. Missing custom templates fall back to the configured text. Tooltips temporarily use the native `title` attribute; they are independent of, and never replace, accessible names. This leaves room for future integration with a library tooltip component.
 
-export class LocalRecordsPage {
-  readonly pageIndex = signal(0);
-  readonly pageSize = signal(10);
-  readonly records = signal<readonly string[]>([]);
-  readonly visibleRecords = computed(() => {
-    const start = this.pageIndex() * this.pageSize();
-    return this.records().slice(start, start + this.pageSize());
-  });
-}
-```
+`UiPageSizeSelector` accepts controlled `pageSize`, `pageSizeOptions`, a required accessible label, optional `optionLabel` formatter, `visible`, and `disabled`. Its default options are `[10, 25, 50]`. It omits an “all records” option because that value has no consistent finite page-size meaning, especially for remote data.
 
-A remote consumer can use its own data-access method when the controlled page changes; the method and request format belong to that application:
+`UiPaginationSummary` receives `pageIndex`, `pageSize`, `totalItems`, a required `formatSummary` function, and `emptyText`. The formatter receives a `UiPaginationRange` containing the current page, start/end indexes, and total; applications can construct language-specific sentence structures rather than replace fixed words. The empty text is used when the total is zero.
+
+`UiPageJump` receives the controlled pagination values and required `label` and `confirm` texts. Its numeric input is restricted to the valid one-based page range and emits a zero-based index only for a valid, different page. Native form submission supports Enter.
+
+### Local and remote data
+
+For local pagination, keep the complete filtered collection in the consuming application and derive the visible rows:
 
 ```ts
-onPageIndexChange(pageIndex: number): void {
-  this.pageIndex.set(pageIndex);
-  this.loadPage(pageIndex, this.pageSize());
-}
-
-onPageSizeChange(pageSize: number): void {
-  this.pageSize.set(pageSize);
-  // UiPagination also emits pageIndexChange(0), which triggers the page load.
-}
+readonly records = signal<readonly string[]>([]);
+readonly visibleRecords = computed(() => {
+  const start = this.pageIndex() * this.pageSize();
+  return this.records().slice(start, start + this.pageSize());
+});
 ```
 
-The optional `labels` input accepts a partial `UiPaginationLabels` object to localize navigation buttons, the page number's accessible name, the page-size selector, and both populated and empty summaries. The page label template supports `{page}`; the range summary supports `{start}`, `{end}`, and `{total}`. `ariaLabel` names the navigation landmark. Invalid page bounds and page sizes are normalized for rendering, and the page-number control remains bounded when the result contains many pages.
+For remote pagination, handle the emitted page index in the application's own data-access layer, then supply the returned page index, page size, and overall total back to the paginator. The library does not prescribe a request format or backend integration. While loading, pass `[loading]="true"` to prevent duplicate navigation.
+
+## Future accessibility audit
+
+Pending follow-up: audit existing controls, especially `UiButton`, for accessible names on icon-only controls, whether a visual tooltip is needed, separation of accessible names from supplementary information, and consistency across buttons, links, and other icon-only controls. This is a future task; this documentation does not claim those APIs already exist.

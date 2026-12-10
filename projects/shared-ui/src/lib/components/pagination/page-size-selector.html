@@ -1,0 +1,15 @@
+@if (visible() && options().length > 1) {
+  <div class="ui-page-size-selector">
+    <label [for]="selectId">{{ labels().label }}</label>
+    <select
+      [id]="selectId"
+      [value]="normalizedPageSize()"
+      [disabled]="disabled()"
+      (change)="changePageSize($event)"
+    >
+      @for (option of options(); track option) {
+        <option [value]="option">{{ optionLabel(option) }}</option>
+      }
+    </select>
+  </div>
+}

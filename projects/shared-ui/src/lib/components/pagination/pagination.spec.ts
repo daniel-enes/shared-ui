@@ -1,8 +1,20 @@
-import { Component, signal } from '@angular/core';
+import { Component, computed, signal, viewChild } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
+import type {
+  UiPaginationControlTemplates,
+  UiPaginationLabels,
+} from './pagination.model';
 import { UiPagination } from './pagination';
-import type { UiPaginationLabels } from './pagination-labels.model';
+import type { TemplateRef } from '@angular/core';
+
+const TEST_LABELS: UiPaginationLabels = {
+  pageLabel: page => `Page ${page}`,
+  firstPage: { ariaLabel: 'First page', text: 'First', tooltip: 'Go to first' },
+  previousPage: { ariaLabel: 'Previous page', text: 'Previous' },
+  nextPage: { ariaLabel: 'Next page', text: 'Next' },
+  lastPage: { ariaLabel: 'Last page', text: 'Last' },
+};
 
 @Component({
   imports: [UiPagination],
@@ -11,38 +23,61 @@ import type { UiPaginationLabels } from './pagination-labels.model';
       [pageIndex]="pageIndex()"
       [pageSize]="pageSize()"
       [totalItems]="totalItems()"
-      [pageSizeOptions]="pageSizeOptions()"
-      [ariaLabel]="ariaLabel()"
+      [maxVisiblePages]="maxVisiblePages()"
+      ariaLabel="Records pagination"
       [labels]="labels()"
+      [controlPresentation]="presentation()"
+      [disabled]="disabled()"
+      [loading]="loading()"
       (pageIndexChange)="onPageIndexChange($event)"
-      (pageSizeChange)="onPageSizeChange($event)"
     />
   `,
 })
 class TestHostComponent {
   readonly pageIndex = signal(0);
-  readonly pageSize = signal(10);
-  readonly totalItems = signal(95);
-  readonly pageSizeOptions = signal<readonly number[]>([]);
-  readonly ariaLabel = signal('Navegação de registros');
-  readonly labels = signal<Partial<UiPaginationLabels>>({});
-  readonly events = signal<string[]>([]);
+  readonly pageSize = signal(1);
+  readonly totalItems = signal(20);
+  readonly maxVisiblePages = signal(7);
+  readonly labels = signal(TEST_LABELS);
+  readonly presentation = signal<'text' | 'icon' | 'custom'>('text');
+  readonly disabled = signal(false);
+  readonly loading = signal(false);
+  readonly changes = signal<number[]>([]);
 
   onPageIndexChange(pageIndex: number): void {
-    this.events.update(events => [...events, `page:${pageIndex}`]);
+    this.changes.update(changes => [...changes, pageIndex]);
     this.pageIndex.set(pageIndex);
   }
+}
 
-  onPageSizeChange(pageSize: number): void {
-    this.events.update(events => [...events, `size:${pageSize}`]);
-    this.pageSize.set(pageSize);
-  }
+@Component({
+  imports: [UiPagination],
+  template: `
+    <ng-template #firstControl><span>Start over</span></ng-template>
+    <ui-pagination
+      [pageIndex]="1"
+      [pageSize]="1"
+      [totalItems]="20"
+      ariaLabel="Custom pagination"
+      [labels]="labels"
+      controlPresentation="custom"
+      [controlTemplates]="controlTemplates()"
+    />
+  `,
+})
+class CustomTemplateHostComponent {
+  readonly labels = TEST_LABELS;
+  private readonly firstControl = viewChild<TemplateRef<unknown>>('firstControl');
+  readonly controlTemplates = computed<UiPaginationControlTemplates>(() => {
+    const firstPage = this.firstControl();
+    return firstPage ? { firstPage } : {};
+  });
 }
 
 describe('UiPagination', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [TestHostComponent],
+      imports: [TestHostComponent, CustomTemplateHostComponent],
     }).compileComponents();
   });
 
@@ -52,246 +87,214 @@ describe('UiPagination', () => {
     return fixture;
   }
 
-  function pageButton(fixture: ComponentFixture<TestHostComponent>, page: number): HTMLButtonElement {
-    return fixture.nativeElement.querySelector(
-      `button[aria-label="Página ${page}"]`,
-    ) as HTMLButtonElement;
+  function pageNumbers(fixture: ComponentFixture<TestHostComponent>): number[] {
+    const buttons = fixture.nativeElement.querySelectorAll(
+      '.ui-pagination__number',
+    ) as NodeListOf<HTMLButtonElement>;
+    return Array.from(buttons, button => Number(button.textContent?.trim()));
   }
 
-  function navigationButton(
+  function navButton(
     fixture: ComponentFixture<TestHostComponent>,
-    label: string,
+    ariaLabel: string,
   ): HTMLButtonElement {
     return fixture.nativeElement.querySelector(
-      `button[aria-label="${label}"]`,
+      `button[aria-label="${ariaLabel}"]`,
     ) as HTMLButtonElement;
   }
 
-  it('creates an accessible pagination navigation', () => {
+  it('creates a named navigation with the current page identified', () => {
     const fixture = createFixture();
     const nav: HTMLElement = fixture.nativeElement.querySelector('nav');
-    const summary: HTMLElement = fixture.nativeElement.querySelector(
-      '.ui-pagination__summary',
+    const currentPage = fixture.nativeElement.querySelector(
+      '[aria-current="page"]',
     );
 
-    expect(nav).toBeTruthy();
-    expect(nav.getAttribute('aria-label')).toBe('Navegação de registros');
-    expect(summary.getAttribute('aria-live')).toBe('polite');
-    expect(summary.getAttribute('aria-atomic')).toBe('true');
-    expect(pageButton(fixture, 1)).toBeTruthy();
+    expect(nav.getAttribute('aria-label')).toBe('Records pagination');
+    expect(currentPage.textContent?.trim()).toBe('1');
+    expect(currentPage.getAttribute('aria-label')).toBe('Page 1');
   });
 
-  it('calculates and renders the page count from total items and page size', () => {
-    const fixture = createFixture();
-    const pageButtons = fixture.nativeElement.querySelectorAll(
-      '.ui-pagination__number',
-    );
-
-    expect(pageButtons.length).toBe(4);
-    expect(pageButton(fixture, 3)).toBeTruthy();
-    expect(fixture.nativeElement.textContent).toContain('Exibindo 1-10 de 95 registros');
-  });
-
-  it('requests the next page and reflects the controlled value', () => {
+  it('requests valid page changes and keeps the page index controlled', () => {
     const fixture = createFixture();
 
-    navigationButton(fixture, 'Próxima página').click();
+    navButton(fixture, 'Next page').click();
     fixture.detectChanges();
 
-    expect(fixture.componentInstance.events()).toEqual(['page:1']);
+    expect(fixture.componentInstance.changes()).toEqual([1]);
     expect(fixture.componentInstance.pageIndex()).toBe(1);
-    expect(pageButton(fixture, 2).getAttribute('aria-current')).toBe('page');
-    expect(fixture.nativeElement.textContent).toContain('Exibindo 11-20 de 95 registros');
   });
 
-  it('requests the first and previous pages within the valid range', () => {
-    const fixture = createFixture();
-    fixture.componentInstance.pageIndex.set(4);
-    fixture.detectChanges();
-
-    navigationButton(fixture, 'Página anterior').click();
-    fixture.detectChanges();
-    navigationButton(fixture, 'Primeira página').click();
-    fixture.detectChanges();
-
-    expect(fixture.componentInstance.events()).toEqual(['page:3', 'page:0']);
-    expect(fixture.componentInstance.pageIndex()).toBe(0);
-  });
-
-  it('requests the last page and disables forward navigation there', () => {
+  it('disables previous and first controls at the beginning', () => {
     const fixture = createFixture();
 
-    navigationButton(fixture, 'Última página').click();
-    fixture.detectChanges();
-
-    expect(fixture.componentInstance.events()).toEqual(['page:9']);
-    expect(fixture.componentInstance.pageIndex()).toBe(9);
-    expect(navigationButton(fixture, 'Próxima página').disabled).toBe(true);
-    expect(navigationButton(fixture, 'Última página').disabled).toBe(true);
+    expect(navButton(fixture, 'First page').disabled).toBe(true);
+    expect(navButton(fixture, 'Previous page').disabled).toBe(true);
+    expect(navButton(fixture, 'Next page').disabled).toBe(false);
   });
 
-  it('emits a page index when a numbered page is selected', () => {
+  it('disables next and last controls at the end', () => {
     const fixture = createFixture();
-    fixture.componentInstance.pageIndex.set(4);
+    fixture.componentInstance.pageIndex.set(19);
     fixture.detectChanges();
 
-    pageButton(fixture, 6).click();
-    fixture.detectChanges();
-
-    expect(fixture.componentInstance.events()).toEqual(['page:5']);
-    expect(pageButton(fixture, 6).getAttribute('aria-current')).toBe('page');
+    expect(navButton(fixture, 'Next page').disabled).toBe(true);
+    expect(navButton(fixture, 'Last page').disabled).toBe(true);
+    expect(navButton(fixture, 'Previous page').disabled).toBe(false);
   });
 
-  it('does not request indexes outside the valid page range', () => {
+  it('normalizes out-of-range page indexes before rendering or emitting', () => {
     const fixture = createFixture();
-    fixture.componentInstance.pageIndex.set(100);
+    fixture.componentInstance.pageIndex.set(200);
     fixture.detectChanges();
 
-    expect(pageButton(fixture, 10).getAttribute('aria-current')).toBe('page');
-    expect(navigationButton(fixture, 'Próxima página').disabled).toBe(true);
-
-    pageButton(fixture, 1).click();
-    fixture.detectChanges();
-    expect(fixture.componentInstance.events()).toEqual(['page:0']);
+    expect(fixture.nativeElement.querySelector('[aria-current="page"]').textContent?.trim())
+      .toBe('20');
+    expect(navButton(fixture, 'Next page').disabled).toBe(true);
   });
 
-  it('renders ellipses and a bounded number of page buttons for many pages', () => {
+  it('renders all numeric pages when their count is within the configured maximum', () => {
     const fixture = createFixture();
-    fixture.componentInstance.totalItems.set(1_000_000);
-    fixture.componentInstance.pageIndex.set(50_000);
-    fixture.componentInstance.pageSize.set(1);
+    fixture.componentInstance.totalItems.set(6);
+    fixture.componentInstance.maxVisiblePages.set(7);
     fixture.detectChanges();
 
-    const pageButtons = fixture.nativeElement.querySelectorAll(
-      '.ui-pagination__number',
-    );
-    const ellipses = fixture.nativeElement.querySelectorAll(
-      '.ui-pagination__ellipsis',
-    );
-
-    expect(pageButtons.length).toBeLessThanOrEqual(7);
-    expect(ellipses.length).toBe(2);
-    expect(pageButton(fixture, 50_001).getAttribute('aria-current')).toBe('page');
+    expect(pageNumbers(fixture)).toEqual([1, 2, 3, 4, 5, 6]);
+    expect(fixture.nativeElement.querySelectorAll('.ui-pagination__ellipsis').length)
+      .toBe(0);
   });
 
-  it('does not render ellipses when the page count fits the compact range', () => {
-    const fixture = createFixture();
-    fixture.componentInstance.totalItems.set(70);
-    fixture.detectChanges();
-
-    expect(fixture.nativeElement.querySelectorAll('.ui-pagination__ellipsis').length).toBe(0);
-    expect(fixture.nativeElement.querySelectorAll('.ui-pagination__number').length).toBe(7);
-  });
-
-  it('emits the new page size and requests the first page when the size changes', () => {
-    const fixture = createFixture();
-    fixture.componentInstance.pageIndex.set(4);
-    fixture.componentInstance.pageSizeOptions.set([10, 20, 50]);
-    fixture.detectChanges();
-
-    const select: HTMLSelectElement = fixture.nativeElement.querySelector('select');
-    select.value = '20';
-    select.dispatchEvent(new Event('change', { bubbles: true }));
-    fixture.detectChanges();
-
-    expect(fixture.componentInstance.events()).toEqual(['size:20', 'page:0']);
-    expect(fixture.componentInstance.pageSize()).toBe(20);
-    expect(fixture.componentInstance.pageIndex()).toBe(0);
-  });
-
-  it('does not emit for the currently selected page size', () => {
-    const fixture = createFixture();
-    fixture.componentInstance.pageSizeOptions.set([10, 20]);
-    fixture.detectChanges();
-
-    const select: HTMLSelectElement = fixture.nativeElement.querySelector('select');
-    select.value = '10';
-    select.dispatchEvent(new Event('change', { bubbles: true }));
-
-    expect(fixture.componentInstance.events()).toEqual([]);
-  });
-
-  it('filters invalid page size options and retains the current size in the selector', () => {
-    const fixture = createFixture();
-    fixture.componentInstance.pageSize.set(5);
-    fixture.componentInstance.pageSizeOptions.set([20, 10, 10, 0, -2, 2.5]);
-    fixture.detectChanges();
-
-    const select: HTMLSelectElement = fixture.nativeElement.querySelector('select');
-
-    expect(Array.from(select.options).map(option => Number(option.value))).toEqual([
-      5,
-      10,
-      20,
-    ]);
-  });
-
-  it('associates the page-size label with its native select control', () => {
-    const fixture = createFixture();
-    fixture.componentInstance.pageSizeOptions.set([10, 25]);
-    fixture.detectChanges();
-
-    const label: HTMLLabelElement = fixture.nativeElement.querySelector(
-      '.ui-pagination__size label',
-    );
-    const select: HTMLSelectElement = fixture.nativeElement.querySelector('select');
-
-    expect(label.htmlFor).toBe(select.id);
-    expect(label.textContent).toContain('Itens por página');
-  });
-
-  it('shows an empty summary and disables navigation when there are no records', () => {
+  it('disables every navigation control and renders no page numbers for an empty list', () => {
     const fixture = createFixture();
     fixture.componentInstance.totalItems.set(0);
     fixture.detectChanges();
 
-    expect(fixture.nativeElement.textContent).toContain('Nenhum registro');
-    expect(fixture.nativeElement.querySelectorAll('.ui-pagination__number').length).toBe(0);
-
+    expect(pageNumbers(fixture)).toEqual([]);
     for (const button of fixture.nativeElement.querySelectorAll('button')) {
       expect((button as HTMLButtonElement).disabled).toBe(true);
     }
-
-    expect(fixture.componentInstance.events()).toEqual([]);
+    expect(fixture.componentInstance.changes()).toEqual([]);
   });
 
-  it('shows the correct range when the total is smaller than the page size', () => {
+  it('keeps a single page enabled when the total is smaller than the page size', () => {
     const fixture = createFixture();
+    fixture.componentInstance.pageSize.set(10);
     fixture.componentInstance.totalItems.set(3);
     fixture.detectChanges();
 
-    expect(fixture.nativeElement.textContent).toContain('Exibindo 1-3 de 3 registros');
-    expect(fixture.nativeElement.querySelectorAll('.ui-pagination__number').length).toBe(1);
-    expect(navigationButton(fixture, 'Página anterior').disabled).toBe(true);
-    expect(navigationButton(fixture, 'Próxima página').disabled).toBe(true);
+    expect(pageNumbers(fixture)).toEqual([1]);
+    expect(navButton(fixture, 'Previous page').disabled).toBe(true);
+    expect(navButton(fixture, 'Next page').disabled).toBe(true);
   });
 
-  it('normalizes invalid numeric inputs and clamps the displayed page', () => {
+  it('shows no more than five numbers and keeps both ends near the beginning', () => {
     const fixture = createFixture();
-    fixture.componentInstance.pageIndex.set(-3);
-    fixture.componentInstance.pageSize.set(0);
-    fixture.componentInstance.totalItems.set(-1);
+    fixture.componentInstance.maxVisiblePages.set(5);
     fixture.detectChanges();
 
-    expect(fixture.nativeElement.textContent).toContain('Nenhum registro');
-    expect(fixture.nativeElement.querySelectorAll('.ui-pagination__number').length).toBe(0);
-    expect(navigationButton(fixture, 'Primeira página').disabled).toBe(true);
+    expect(pageNumbers(fixture)).toEqual([1, 2, 3, 19, 20]);
+    expect(pageNumbers(fixture).length).toBeLessThanOrEqual(5);
+    expect(fixture.nativeElement.querySelectorAll('.ui-pagination__ellipsis').length)
+      .toBe(1);
   });
 
-  it('uses configurable labels for the navigation, page, selector, and summary', () => {
+  it('centers seven numeric pages around the current page', () => {
     const fixture = createFixture();
-    fixture.componentInstance.labels.set({
-      firstPage: 'Go to beginning',
-      page: 'Page {page}',
-      itemsPerPage: 'Rows per page',
-      rangeSummary: 'Rows {start}-{end}; total {total}',
-    });
-    fixture.componentInstance.pageSizeOptions.set([10, 25]);
+    fixture.componentInstance.totalItems.set(30);
+    fixture.componentInstance.pageIndex.set(10);
+    fixture.componentInstance.maxVisiblePages.set(7);
     fixture.detectChanges();
 
-    expect(navigationButton(fixture, 'Go to beginning')).toBeTruthy();
-    expect(pageButton(fixture, 1).getAttribute('aria-label')).toBe('Page 1');
-    expect(fixture.nativeElement.textContent).toContain('Rows 1-10; total 95');
-    expect(fixture.nativeElement.textContent).toContain('Rows per page');
+    expect(pageNumbers(fixture)).toEqual([1, 9, 10, 11, 12, 13, 30]);
+    expect(fixture.nativeElement.querySelector('[aria-current="page"]').textContent?.trim())
+      .toBe('11');
+  });
+
+  it('keeps the final pages contiguous when the current page is near the end', () => {
+    const fixture = createFixture();
+    fixture.componentInstance.totalItems.set(30);
+    fixture.componentInstance.pageIndex.set(27);
+    fixture.componentInstance.maxVisiblePages.set(7);
+    fixture.detectChanges();
+
+    expect(pageNumbers(fixture)).toEqual([1, 2, 3, 27, 28, 29, 30]);
+    expect(fixture.nativeElement.querySelectorAll('.ui-pagination__ellipsis').length)
+      .toBe(1);
+  });
+
+  it('supports ten visible pages and includes the current page', () => {
+    const fixture = createFixture();
+    fixture.componentInstance.totalItems.set(30);
+    fixture.componentInstance.pageIndex.set(15);
+    fixture.componentInstance.maxVisiblePages.set(10);
+    fixture.detectChanges();
+
+    expect(pageNumbers(fixture).length).toBe(10);
+    expect(pageNumbers(fixture)).toContain(16);
+  });
+
+  it('caps an excessive maximum to keep the rendered navigation bounded', () => {
+    const fixture = createFixture();
+    fixture.componentInstance.totalItems.set(10_000);
+    fixture.componentInstance.maxVisiblePages.set(1_000_000);
+    fixture.detectChanges();
+
+    expect(pageNumbers(fixture).length).toBeLessThanOrEqual(15);
+  });
+
+  it('keeps the current page visible when only two numeric buttons are allowed', () => {
+    const fixture = createFixture();
+    fixture.componentInstance.pageIndex.set(10);
+    fixture.componentInstance.maxVisiblePages.set(2);
+    fixture.detectChanges();
+
+    expect(pageNumbers(fixture)).toEqual([11, 20]);
+    expect(fixture.nativeElement.querySelector('[aria-current="page"]').textContent?.trim())
+      .toBe('11');
+  });
+
+  it('supports icon-only controls with independent accessible labels and tooltips', () => {
+    const fixture = createFixture();
+    fixture.componentInstance.presentation.set('icon');
+    fixture.detectChanges();
+
+    const first = navButton(fixture, 'First page');
+
+    expect(first.querySelector('svg')).toBeTruthy();
+    expect(first.textContent?.trim()).toBe('');
+    expect(first.title).toBe('Go to first');
+  });
+
+  it('uses the supplied template content in custom presentation mode', () => {
+    const fixture = TestBed.createComponent(CustomTemplateHostComponent);
+    fixture.detectChanges();
+    fixture.detectChanges();
+
+    const first: HTMLButtonElement = fixture.nativeElement.querySelector(
+      'button[aria-label="First page"]',
+    );
+
+    expect(first.textContent).toContain('Start over');
+    expect(first.getAttribute('aria-label')).toBe('First page');
+  });
+
+  it('falls back to configured text for custom controls without a template', () => {
+    const fixture = createFixture();
+    fixture.componentInstance.presentation.set('custom');
+    fixture.detectChanges();
+
+    expect(navButton(fixture, 'First page').textContent?.trim()).toBe('First');
+  });
+
+  it('blocks navigation while disabled or loading', () => {
+    const fixture = createFixture();
+    fixture.componentInstance.loading.set(true);
+    fixture.detectChanges();
+
+    expect(navButton(fixture, 'Next page').disabled).toBe(true);
+    navButton(fixture, 'Next page').click();
+    expect(fixture.componentInstance.changes()).toEqual([]);
+    expect(fixture.nativeElement.querySelector('nav').getAttribute('aria-busy'))
+      .toBe('true');
   });
 });

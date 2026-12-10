@@ -1,0 +1,20 @@
+<form class="ui-page-jump" (submit)="submitPage($event)">
+  <label [for]="inputId">{{ labels().label }}</label>
+  <input
+    [id]="inputId"
+    type="number"
+    min="1"
+    [max]="totalPages()"
+    step="1"
+    required
+    [value]="draftPage()"
+    [disabled]="interactionsDisabled()"
+    (input)="updateDraftPage($event)"
+  />
+  <button
+    type="submit"
+    [disabled]="!canSubmit()"
+  >
+    {{ labels().confirm }}
+  </button>
+</form>

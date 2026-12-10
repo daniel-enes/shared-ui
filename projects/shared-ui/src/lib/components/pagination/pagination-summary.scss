@@ -1,0 +1,15 @@
+:host {
+  --ui-pagination-color: var(--bs-body-color, #212529);
+
+  display: block;
+}
+
+:host-context([data-theme='dark']),
+:host-context([data-bs-theme='dark']) {
+  --ui-pagination-color: var(--bs-body-color, #f8f9fa);
+}
+
+.ui-pagination-summary {
+  margin: 0;
+  color: var(--ui-pagination-color);
+}

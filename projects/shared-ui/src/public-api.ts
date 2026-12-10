@@ -74,7 +74,23 @@ export {
 export { UiSidebarGroupIcon } from './lib/components/sidebar/sidebar-group-icon.directive';
 
 export { UiPagination } from './lib/components/pagination/pagination';
-export type { UiPaginationLabels } from './lib/components/pagination/pagination-labels.model';
+export { UiPageSizeSelector } from './lib/components/pagination/page-size-selector';
+export { UiPaginationSummary } from './lib/components/pagination/pagination-summary';
+export { UiPageJump } from './lib/components/pagination/page-jump';
+export { UiPaginator } from './lib/components/pagination/paginator';
+export type {
+  UiPageJumpLabels,
+  UiPageSizeSelectorLabels,
+  UiPaginationAction,
+  UiPaginationActionLabel,
+  UiPaginationControlPresentation,
+  UiPaginationControlTemplates,
+  UiPaginationLabels,
+  UiPaginationRange,
+  UiPaginationSummaryFormatter,
+  UiPaginationSummaryLabels,
+  UiPaginatorLabels,
+} from './lib/components/pagination/pagination.model';
 
 export { provideTheme } from './lib/theme/theme.config';
 export type { ThemeConfig } from './lib/theme/theme.config';
