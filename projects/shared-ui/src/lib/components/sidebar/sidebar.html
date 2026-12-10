@@ -12,7 +12,7 @@
       <button
         class="ui-sidebar__collapse-toggle"
         type="button"
-        [attr.aria-label]="collapsed() ? 'Expandir navegação' : 'Recolher navegação'"
+        [attr.aria-label]="collapsed() ? expandLabel() : collapseLabel()"
         [attr.aria-expanded]="!collapsed()"
         [attr.aria-controls]="navigationId()"
         (click)="toggleCollapsed()"

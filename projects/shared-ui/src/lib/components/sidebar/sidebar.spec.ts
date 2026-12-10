@@ -48,10 +48,23 @@ class TestHostComponent {
   readonly items = Array.from({ length: 20 }, (_, index) => `Page ${index + 1}`);
 }
 
+@Component({
+  standalone: true,
+  imports: [UiSidebar],
+  template: `
+    <ui-sidebar
+      ariaLabel="Localized navigation"
+      collapseLabel="Hide navigation"
+      expandLabel="Show navigation"
+    />
+  `,
+})
+class CustomLabelsHostComponent {}
+
 describe('UiSidebar', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [TestHostComponent],
+      imports: [TestHostComponent, CustomLabelsHostComponent],
     }).compileComponents();
   });
 
@@ -109,6 +122,25 @@ describe('UiSidebar', () => {
     expect(host.collapsed()).toBe(false);
     expect(sidebar.classList).not.toContain('ui-sidebar--collapsed');
     expect(button.getAttribute('aria-expanded')).toBe('true');
+
+    fixture.destroy();
+  });
+
+  it('uses custom accessible labels and updates them when collapsed state changes', () => {
+    const fixture = TestBed.createComponent(CustomLabelsHostComponent);
+    fixture.detectChanges();
+
+    const button = fixture.nativeElement.querySelector(
+      '.ui-sidebar__collapse-toggle',
+    ) as HTMLButtonElement;
+
+    expect(button.getAttribute('aria-label')).toBe('Hide navigation');
+
+    button.click();
+    fixture.detectChanges();
+
+    expect(button.getAttribute('aria-label')).toBe('Show navigation');
+    expect(button.getAttribute('aria-expanded')).toBe('false');
 
     fixture.destroy();
   });

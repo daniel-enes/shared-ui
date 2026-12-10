@@ -29,6 +29,8 @@ export class UiSidebar {
   readonly ariaLabel = input.required<string>();
   readonly expandedWidth = input('16rem');
   readonly collapsedWidth = input('4.5rem');
+  readonly collapseLabel = input('Recolher navegação');
+  readonly expandLabel = input('Expandir navegação');
   readonly showCollapseToggle = input(true);
 
   readonly resolvedId = computed(() => this.id() ?? this.generatedId);
