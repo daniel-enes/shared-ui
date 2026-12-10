@@ -20,6 +20,7 @@ import type {
   FlexibleConnectedPositionStrategy,
   OverlayRef,
 } from '@angular/cdk/overlay';
+import { Directionality } from '@angular/cdk/bidi';
 import { FocusMonitor } from '@angular/cdk/a11y';
 import { Overlay } from '@angular/cdk/overlay';
 import { ComponentPortal } from '@angular/cdk/portal';
@@ -117,6 +118,7 @@ export class UiTooltip {
   private readonly browser = isPlatformBrowser(inject(PLATFORM_ID));
   private readonly hostElement = inject(ElementRef<HTMLElement>);
   private readonly viewContainerRef = inject(ViewContainerRef);
+  private readonly directionality = inject(Directionality);
   private readonly focusMonitor = inject(FocusMonitor);
   private readonly overlay = inject(Overlay);
   private readonly renderer = inject(Renderer2);
@@ -135,14 +137,23 @@ export class UiTooltip {
   private dismissed = false;
 
   private readonly onDocumentKeydown = (event: KeyboardEvent): void => {
-    if (event.key !== 'Escape' || !this.isOpen()) {
+    if (event.key !== 'Escape') {
       return;
     }
 
-    event.preventDefault();
-    event.stopPropagation();
-    this.dismissed = true;
-    this.closeImmediately();
+    if (this.isOpen()) {
+      event.preventDefault();
+      event.stopPropagation();
+      this.dismissed = true;
+      this.closeImmediately();
+      return;
+    }
+
+    if (this.showTimer !== null) {
+      this.dismissed = true;
+      this.clearShowTimer();
+      this.stopListeningForEscape();
+    }
   };
 
   constructor() {
@@ -173,6 +184,7 @@ export class UiTooltip {
       const content = this.uiTooltip();
       const disabled = this.uiTooltipDisabled();
       const position = this.uiTooltipPosition();
+      const direction = this.directionality.value;
 
       untracked(() => {
         if (!this.browser || disabled || !this.hasUsableContent(content)) {
@@ -182,7 +194,7 @@ export class UiTooltip {
 
         if (this.overlayRef && this.isOpen()) {
           this.overlayRef.updatePositionStrategy(
-            this.createPositionStrategy(position),
+            this.createPositionStrategy(position, direction),
           );
           this.panelRef?.setInput('content', content);
         }
@@ -253,7 +265,10 @@ export class UiTooltip {
     if (this.hasActiveInteraction()) {
       this.clearHideTimer();
 
-      if (!this.dismissed) {
+      if (this.keyboardFocused) {
+        this.clearShowTimer();
+        this.openNow();
+      } else if (!this.dismissed) {
         this.scheduleOpen();
       }
 
@@ -265,6 +280,8 @@ export class UiTooltip {
 
     if (this.isOpen()) {
       this.scheduleClose();
+    } else {
+      this.stopListeningForEscape();
     }
   }
 
@@ -273,6 +290,7 @@ export class UiTooltip {
       return;
     }
 
+    this.listenForEscape();
     const delay = this.readDelay(this.uiTooltipShowDelay(), DEFAULT_SHOW_DELAY);
     this.showTimer = setTimeout(() => {
       this.showTimer = null;
@@ -327,17 +345,7 @@ export class UiTooltip {
       }
 
       overlayRef.updatePosition();
-      this.document.addEventListener(
-        'keydown',
-        this.onDocumentKeydown,
-        true,
-      );
-      this.removeEscapeListener = () =>
-        this.document.removeEventListener(
-          'keydown',
-          this.onDocumentKeydown,
-          true,
-        );
+      this.listenForEscape();
       this.isOpen.set(true);
     } catch (error) {
       this.closeImmediately();
@@ -361,12 +369,26 @@ export class UiTooltip {
 
   private createPositionStrategy(
     preferredPosition = this.uiTooltipPosition(),
+    direction = this.directionality.value,
   ): FlexibleConnectedPositionStrategy {
+    const positionFor = (position: UiTooltipPosition): ConnectedPosition => {
+      const anchors = TOOLTIP_POSITIONS[position];
+      if (position === 'top' || position === 'bottom') {
+        return anchors;
+      }
+
+      const originIsStart =
+        (position === 'left') !== (direction === 'rtl');
+
+      return {
+        ...anchors,
+        originX: originIsStart ? 'start' : 'end',
+        overlayX: originIsStart ? 'end' : 'start',
+      };
+    };
     const positions = [
-      TOOLTIP_POSITIONS[preferredPosition],
-      ...POSITION_FALLBACKS[preferredPosition].map(
-        position => TOOLTIP_POSITIONS[position],
-      ),
+      positionFor(preferredPosition),
+      ...POSITION_FALLBACKS[preferredPosition].map(positionFor),
     ];
 
     return this.overlay
@@ -427,6 +449,21 @@ export class UiTooltip {
       clearTimeout(this.hideTimer);
       this.hideTimer = null;
     }
+  }
+
+  private listenForEscape(): void {
+    if (this.removeEscapeListener) {
+      return;
+    }
+
+    this.document.addEventListener('keydown', this.onDocumentKeydown, true);
+    this.removeEscapeListener = () =>
+      this.document.removeEventListener('keydown', this.onDocumentKeydown, true);
+  }
+
+  private stopListeningForEscape(): void {
+    this.removeEscapeListener?.();
+    this.removeEscapeListener = null;
   }
 
   private readDelay(value: number, fallback: number): number {

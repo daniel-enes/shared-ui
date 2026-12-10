@@ -1,6 +1,7 @@
 import { Component, PLATFORM_ID, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
+import { Directionality } from '@angular/cdk/bidi';
 import {
   FlexibleConnectedPositionStrategy,
   Overlay,
@@ -190,56 +191,124 @@ describe('UiTooltip', () => {
     fixture.componentInstance.showDelay.set(0);
 
     const expectedAnchors: Record<
-      UiTooltipPosition,
-      Pick<ConnectedPosition, 'originX' | 'originY'>
+      'ltr' | 'rtl',
+      Record<UiTooltipPosition, Pick<ConnectedPosition, 'originX' | 'originY'>>
     > = {
-      top: { originX: 'center', originY: 'top' },
-      bottom: { originX: 'center', originY: 'bottom' },
-      left: { originX: 'start', originY: 'center' },
-      right: { originX: 'end', originY: 'center' },
+      ltr: {
+        top: { originX: 'center', originY: 'top' },
+        bottom: { originX: 'center', originY: 'bottom' },
+        left: { originX: 'start', originY: 'center' },
+        right: { originX: 'end', originY: 'center' },
+      },
+      rtl: {
+        top: { originX: 'center', originY: 'top' },
+        bottom: { originX: 'center', originY: 'bottom' },
+        left: { originX: 'end', originY: 'center' },
+        right: { originX: 'start', originY: 'center' },
+      },
     };
+    const directionality = TestBed.inject(Directionality);
 
-    for (const position of ['top', 'bottom', 'left', 'right'] as const) {
-      fixture.componentInstance.position.set(position);
-      fixture.detectChanges();
-      enter(trigger, fixture);
-      advance(fixture, 0);
+    for (const direction of ['ltr', 'rtl'] as const) {
+      directionality.valueSignal.set(direction);
 
-      expect(createdOverlay).toBeTruthy();
-      const positionStrategy = createdOverlay!.getConfig()
-        .positionStrategy as FlexibleConnectedPositionStrategy;
-      expect(positionStrategy.positions[0]).toMatchObject(
-        expectedAnchors[position],
-      );
-      expect(positionStrategy.positions).toHaveLength(4);
+      for (const position of ['top', 'bottom', 'left', 'right'] as const) {
+        fixture.componentInstance.position.set(position);
+        fixture.detectChanges();
+        enter(trigger, fixture);
+        advance(fixture, 0);
 
-      leave(trigger, fixture);
-      advance(fixture, 100);
+        expect(createdOverlay).toBeTruthy();
+        const positionStrategy = createdOverlay!.getConfig()
+          .positionStrategy as FlexibleConnectedPositionStrategy;
+        expect(positionStrategy.positions[0]).toMatchObject(
+          expectedAnchors[direction][position],
+        );
+        expect(positionStrategy.positions).toHaveLength(4);
+
+        leave(trigger, fixture);
+        advance(fixture, 100);
+      }
     }
 
+    directionality.valueSignal.set('ltr');
     fixture.destroy();
   });
 
-  it('opens on keyboard focus and closes after focus leaves', () => {
+  it('opens immediately on keyboard focus and associates its description without the hover delay', () => {
     vi.useFakeTimers();
     const fixture = createFixture();
     const trigger = fixture.nativeElement.querySelector(
       '#native-trigger',
     ) as HTMLButtonElement;
+    fixture.componentInstance.showDelay.set(1000);
+    fixture.detectChanges();
 
     document.dispatchEvent(
       new KeyboardEvent('keydown', { key: 'Tab', bubbles: true }),
     );
     trigger.focus();
     fixture.detectChanges();
-    advance(fixture, 300);
 
     expect(tooltipPanels()).toHaveLength(1);
+    const tooltipId = tooltipPanels()[0].id;
+    expect(trigger.getAttribute('aria-describedby')?.split(/\s+/)).toContain(
+      'existing-description',
+    );
+    expect(trigger.getAttribute('aria-describedby')?.split(/\s+/)).toContain(
+      tooltipId,
+    );
+
+    document.dispatchEvent(
+      new KeyboardEvent('keydown', {
+        key: 'Escape',
+        bubbles: true,
+        cancelable: true,
+      }),
+    );
+    fixture.detectChanges();
+    expect(tooltipPanels()).toHaveLength(0);
+    expect(trigger.getAttribute('aria-describedby')).toBe(
+      'existing-description',
+    );
+    advance(fixture, 1200);
+    expect(tooltipPanels()).toHaveLength(0);
 
     trigger.blur();
     fixture.detectChanges();
     advance(fixture, 100);
     expect(tooltipPanels()).toHaveLength(0);
+
+    fixture.destroy();
+  });
+
+  it('cancels a pending pointer tooltip on Escape without consuming the key event', () => {
+    vi.useFakeTimers();
+    const fixture = createFixture();
+    const trigger = fixture.nativeElement.querySelector(
+      '#native-trigger',
+    ) as HTMLButtonElement;
+
+    enter(trigger, fixture);
+    advance(fixture, 100);
+    expect(tooltipPanels()).toHaveLength(0);
+
+    const escape = new KeyboardEvent('keydown', {
+      key: 'Escape',
+      bubbles: true,
+      cancelable: true,
+    });
+    document.dispatchEvent(escape);
+    fixture.detectChanges();
+    expect(escape.defaultPrevented).toBe(false);
+
+    advance(fixture, 1000);
+    expect(tooltipPanels()).toHaveLength(0);
+
+    leave(trigger, fixture);
+    enter(trigger, fixture);
+    advance(fixture, 300);
+    expect(tooltipPanels()).toHaveLength(1);
 
     fixture.destroy();
   });
