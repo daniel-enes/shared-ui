@@ -8,7 +8,7 @@ import {
   UiSidebarHeader,
   UiSidebarLink,
   UiSidebarNavigation,
-} from 'shared-ui';
+} from '@daniel-enes/shared-ui';
 
 @Component({
   selector: 'app-ui-sidebar-page',

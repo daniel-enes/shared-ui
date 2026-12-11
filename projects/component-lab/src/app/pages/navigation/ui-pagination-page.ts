@@ -5,13 +5,13 @@ import {
   UiPagination,
   UiPaginationSummary,
   UiPaginator,
-} from 'shared-ui';
+} from '@daniel-enes/shared-ui';
 import type {
   UiPaginationControlPresentation,
   UiPaginationLabels,
   UiPaginationRange,
   UiPaginatorLabels,
-} from 'shared-ui';
+} from '@daniel-enes/shared-ui';
 
 interface DemoRecord {
   id: number;

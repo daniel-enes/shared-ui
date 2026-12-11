@@ -1,5 +1,5 @@
 import { bootstrapApplication } from '@angular/platform-browser';
-import { initializeTheme } from 'shared-ui';
+import { initializeTheme } from '@daniel-enes/shared-ui';
 import { appConfig } from './app/app.config';
 import { App } from './app/app';
 

@@ -1,7 +1,7 @@
 import { JsonPipe } from '@angular/common';
 import { Component, signal } from '@angular/core';
 import { email, form, required, submit } from '@angular/forms/signals';
-import { FormFieldGroup, FormInput, FormSelect, type FormSelectOption } from 'shared-ui';
+import { FormFieldGroup, FormInput, FormSelect, type FormSelectOption } from '@daniel-enes/shared-ui';
 
 interface ContactModel {
   firstName: string;

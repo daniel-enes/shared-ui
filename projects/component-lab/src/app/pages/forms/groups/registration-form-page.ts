@@ -29,7 +29,7 @@ import {
   FormTime,
   type FormRadioGroupOption,
   type FormSelectOption,
-} from 'shared-ui';
+} from '@daniel-enes/shared-ui';
 import { REGISTRATION_FORM_MESSAGES } from './registration-form-messages';
 
 interface RegistrationModel {

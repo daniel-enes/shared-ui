@@ -1,4 +1,4 @@
-import type { ValidationMessageConfig } from 'shared-ui';
+import type { ValidationMessageConfig } from '@daniel-enes/shared-ui';
 
 export const REGISTRATION_FORM_MESSAGES: ValidationMessageConfig = {
   fields: {

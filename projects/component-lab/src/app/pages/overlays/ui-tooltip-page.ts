@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
-import { UiButton, UiButtonLink, UiModal, UiTooltip } from 'shared-ui';
-import type { UiTooltipPosition } from 'shared-ui';
+import { UiButton, UiButtonLink, UiModal, UiTooltip } from '@daniel-enes/shared-ui';
+import type { UiTooltipPosition } from '@daniel-enes/shared-ui';
 
 @Component({
   selector: 'app-ui-tooltip-page',

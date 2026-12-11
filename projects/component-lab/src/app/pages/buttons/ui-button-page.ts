@@ -1,5 +1,5 @@
 import { Component, signal } from '@angular/core';
-import { UiButton, type UiButtonVariant } from 'shared-ui';
+import { UiButton, type UiButtonVariant } from '@daniel-enes/shared-ui';
 
 @Component({
   selector: 'app-ui-button-page',

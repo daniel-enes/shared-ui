@@ -28,10 +28,17 @@ The published package declares these peer dependency ranges:
 - Bootstrap: `^5.3.9`.
 - RxJS: `^7.4.0`.
 
-Install the library and its UI peers in an Angular application:
+Install the package in an Angular application:
 
 ```sh
-npm install shared-ui @angular/cdk@^22.3.0 bootstrap@^5.3.9
+npm install @daniel-enes/shared-ui
+```
+
+Ensure the application's Angular, CDK, Bootstrap, and RxJS versions satisfy the
+peer dependency ranges above. Install missing UI peers with:
+
+```sh
+npm install @angular/cdk@^22.3.0 bootstrap@^5.3.9
 ```
 
 The consuming application must provide Bootstrap CSS. For an Angular CLI
@@ -120,12 +127,13 @@ Types: `ThemeConfig`, `ThemePreference`, and `EffectiveTheme`.
 
 ## Usage examples
 
-Import standalone components from the `shared-ui` package entry point and add them to the consuming standalone component's `imports`.
+Import standalone components from the `@daniel-enes/shared-ui` package entry
+point and add them to the consuming standalone component's `imports`.
 
 ### Button
 
 ```ts
-import { UiButton } from 'shared-ui';
+import { UiButton } from '@daniel-enes/shared-ui';
 ```
 
 ```html
@@ -139,7 +147,7 @@ import { UiButton } from 'shared-ui';
 ```ts
 import { signal } from '@angular/core';
 import { form, required } from '@angular/forms/signals';
-import { FormInput } from 'shared-ui';
+import { FormInput } from '@daniel-enes/shared-ui';
 
 readonly model = signal({ username: '' });
 readonly userForm = form(this.model, (path) => required(path.username));
@@ -162,7 +170,7 @@ import {
   UiSidebarHeader,
   UiSidebarLink,
   UiSidebarNavigation,
-} from 'shared-ui';
+} from '@daniel-enes/shared-ui';
 
 readonly collapsed = signal(false);
 readonly mobileOpen = signal(false);
@@ -214,7 +222,7 @@ Register `provideTheme()` in the application's environment providers and call `i
 
 ```ts
 // app.config.ts
-import { provideTheme } from 'shared-ui';
+import { provideTheme } from '@daniel-enes/shared-ui';
 
 export const appConfig = {
   providers: [provideTheme()],
@@ -224,7 +232,7 @@ export const appConfig = {
 ```ts
 // main.ts
 import { bootstrapApplication } from '@angular/platform-browser';
-import { initializeTheme } from 'shared-ui';
+import { initializeTheme } from '@daniel-enes/shared-ui';
 import { appConfig } from './app/app.config';
 import { App } from './app/app';
 
@@ -236,8 +244,8 @@ bootstrapApplication(App, appConfig);
 
 ```ts
 import { inject } from '@angular/core';
-import { ThemeService } from 'shared-ui';
-import type { ThemePreference } from 'shared-ui';
+import { ThemeService } from '@daniel-enes/shared-ui';
+import type { ThemePreference } from '@daniel-enes/shared-ui';
 
 export class ThemeControls {
   private readonly themeService = inject(ThemeService);
@@ -258,7 +266,7 @@ export class ThemeControls {
 `ThemeConfig` currently supports only `storageKey` and `documentAttribute`. Defaults are `shared-ui-theme` and `data-theme`. If an application customizes either value, define one config object and pass it to both APIs:
 
 ```ts
-import type { ThemeConfig } from 'shared-ui';
+import type { ThemeConfig } from '@daniel-enes/shared-ui';
 
 export const themeConfig: ThemeConfig = {
   storageKey: 'portal-theme',
@@ -293,8 +301,8 @@ consumer-formatted text; the library does not apply pluralization rules.
 Configure validation messages explicitly, including a localized fallback:
 
 ```ts
-import { UI_VALIDATION_MESSAGES } from 'shared-ui';
-import type { ValidationMessageConfig } from 'shared-ui';
+import { UI_VALIDATION_MESSAGES } from '@daniel-enes/shared-ui';
+import type { ValidationMessageConfig } from '@daniel-enes/shared-ui';
 
 const validationMessages: ValidationMessageConfig = {
   defaults: {
@@ -328,7 +336,11 @@ The radio selection follows `selectedTheme()`, so System remains selected when t
 
 The Lab calls `initializeTheme()` before Angular bootstrap, but does not thereby guarantee pre-paint initialization. Its theme selector is application UI; the shared library remains responsible for preference persistence, system resolution, and cross-tab synchronization.
 
-The workspace maps the `shared-ui` import to `dist/shared-ui`; build the library before building or testing an application that imports it.
+The workspace maps `@daniel-enes/shared-ui` to `dist/shared-ui`; build the
+Angular project before building or testing an application that imports the
+library. The legacy `shared-ui` TypeScript alias remains for the unchanged
+Showcase project. In build and test commands below, `shared-ui` is the Angular
+workspace project name, not the npm package name.
 
 ## Development
 

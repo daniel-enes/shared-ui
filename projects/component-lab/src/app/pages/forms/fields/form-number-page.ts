@@ -1,7 +1,7 @@
 import { JsonPipe } from '@angular/common';
 import { Component, signal } from '@angular/core';
 import { disabled, form, max, min, required } from '@angular/forms/signals';
-import { FormNumber } from 'shared-ui';
+import { FormNumber } from '@daniel-enes/shared-ui';
 
 interface FormNumberModel {
   quantity: number;

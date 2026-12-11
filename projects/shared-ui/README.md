@@ -10,7 +10,13 @@ The package supports Angular `^22.3.0` and declares peer dependencies on
 Use an Angular application whose versions satisfy these peer ranges.
 
 ```sh
-npm install shared-ui @angular/cdk@^22.3.0 bootstrap@^5.3.9
+npm install @daniel-enes/shared-ui
+```
+
+Install missing UI peer dependencies if they are not already present:
+
+```sh
+npm install @angular/cdk@^22.3.0 bootstrap@^5.3.9
 ```
 
 The application must load Bootstrap CSS globally. With Angular CLI, add the
@@ -32,7 +38,8 @@ module directly; a global Bootstrap JavaScript bundle is not required.
 
 ## Public component catalogue
 
-All components are standalone and imported from the package root (`shared-ui`).
+All components are standalone and imported from the package root
+(`@daniel-enes/shared-ui`).
 
 - **Forms:** `FormInput`, `FormAlert`, `FormTextarea`, `FormSelect`, `FormNumber`,
   `FormDate`, `FormTime`, `FormDateTime`, `FormCheckbox`, `FormRadioGroup`,
@@ -58,7 +65,7 @@ Import the standalone components used by a consumer component. User-facing text
 is supplied by the application:
 
 ```ts
-import { UiButton } from 'shared-ui';
+import { UiButton } from '@daniel-enes/shared-ui';
 ```
 
 ```html
@@ -70,7 +77,7 @@ import { UiButton } from 'shared-ui';
 ```ts
 import { signal } from '@angular/core';
 import { form, required } from '@angular/forms/signals';
-import { FormInput } from 'shared-ui';
+import { FormInput } from '@daniel-enes/shared-ui';
 
 readonly model = signal({ username: '' });
 readonly userForm = form(this.model, path => required(path.username));
@@ -92,7 +99,7 @@ both when customizing its storage key or document attribute:
 
 ```ts
 import { bootstrapApplication } from '@angular/platform-browser';
-import { initializeTheme, provideTheme } from 'shared-ui';
+import { initializeTheme, provideTheme } from '@daniel-enes/shared-ui';
 
 const themeConfig = {
   storageKey: 'application-theme',
@@ -135,7 +142,8 @@ npm run test -- shared-ui
 ```
 
 Tests use Angular `TestBed` and Vitest. The Component Lab can be run with
-`npm start -- component-lab`; application targets that import `shared-ui` use
+`npm start -- component-lab`; application targets that import
+`@daniel-enes/shared-ui` use
 the built `dist/shared-ui` package.
 
 ## License
@@ -161,8 +169,8 @@ The composed component requires consumer-supplied labels so library UI does not 
 
 ```ts
 import { signal } from '@angular/core';
-import { UiPaginator } from 'shared-ui';
-import type { UiPaginatorLabels } from 'shared-ui';
+import { UiPaginator } from '@daniel-enes/shared-ui';
+import type { UiPaginatorLabels } from '@daniel-enes/shared-ui';
 
 export class RecordsPage {
   readonly pageIndex = signal(0);
@@ -250,7 +258,7 @@ Import the directive where it is used. It works on native elements and on `UiBut
 and `UiButtonLink`:
 
 ```ts
-import { UiButton, UiTooltip } from 'shared-ui';
+import { UiButton, UiTooltip } from '@daniel-enes/shared-ui';
 
 @Component({
   imports: [UiButton, UiTooltip],
@@ -301,19 +309,21 @@ resources when destroyed.
 
 ## UiPopover
 
-`UiPopover` is a standalone directive using Angular CDK Overlay. Install `shared-ui`
-and its compatible Angular, CDK, Bootstrap CSS, and RxJS peer dependencies; CDK is
-already a peer dependency of this library, not an additional dependency of Popover.
+`UiPopover` is a standalone directive using Angular CDK Overlay. Install
+`@daniel-enes/shared-ui` and provide its compatible Angular, CDK, Bootstrap CSS,
+and RxJS peer dependencies. CDK is already a peer dependency of this library,
+not an additional dependency of Popover.
 
 ```bash
-npm install shared-ui @angular/cdk@^22.3.0 bootstrap
+npm install @daniel-enes/shared-ui
+npm install @angular/cdk@^22.3.0 bootstrap
 ```
 
 Import `UiPopover` for native controls, and `UiButton` when using the library button:
 
 ```ts
 import { Component, signal } from '@angular/core';
-import { UiButton, UiPopover } from 'shared-ui';
+import { UiButton, UiPopover } from '@daniel-enes/shared-ui';
 
 @Component({
   imports: [UiButton, UiPopover],
@@ -395,8 +405,8 @@ item in the same object. Router destinations use the existing `RouterLinkTarget`
 type, excluding `null` and `undefined` for breadcrumb links.
 
 ```ts
-import { UiBreadcrumbs } from 'shared-ui';
-import type { BreadcrumbItem } from 'shared-ui';
+import { UiBreadcrumbs } from '@daniel-enes/shared-ui';
+import type { BreadcrumbItem } from '@daniel-enes/shared-ui';
 
 export class UserDetailsPage {
   readonly breadcrumbs: readonly BreadcrumbItem[] = [
@@ -454,7 +464,7 @@ import {
   UiButton,
   UiFilterPanel,
   UiFilterPanelActions,
-} from 'shared-ui';
+} from '@daniel-enes/shared-ui';
 
 @Component({
   imports: [FormInput, UiButton, UiFilterPanel, UiFilterPanelActions],
@@ -499,7 +509,7 @@ add `aria-live` and does not move focus automatically.
 
 ```ts
 import { ViewChild, signal } from '@angular/core';
-import { UiResultsRegion } from 'shared-ui';
+import { UiResultsRegion } from '@daniel-enes/shared-ui';
 
 interface RecordItem {
   id: string;
@@ -605,8 +615,8 @@ fallback. Configure a message for each validation kind that can be shown, and a
 localized `fallback` for other kinds:
 
 ```ts
-import { UI_VALIDATION_MESSAGES } from 'shared-ui';
-import type { ValidationMessageConfig } from 'shared-ui';
+import { UI_VALIDATION_MESSAGES } from '@daniel-enes/shared-ui';
+import type { ValidationMessageConfig } from '@daniel-enes/shared-ui';
 
 const validationMessages: ValidationMessageConfig = {
   defaults: {

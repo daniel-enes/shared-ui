@@ -1,7 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { CdkScrollable } from '@angular/cdk/scrolling';
-import { UiButton, UiModal, UiPopover, UiTooltip } from 'shared-ui';
-import type { UiPopoverPosition } from 'shared-ui';
+import { UiButton, UiModal, UiPopover, UiTooltip } from '@daniel-enes/shared-ui';
+import type { UiPopoverPosition } from '@daniel-enes/shared-ui';
 
 @Component({
   selector: 'app-ui-popover-page',

@@ -1,6 +1,6 @@
 import type { ValueProvider } from '@angular/core';
-import { UI_VALIDATION_MESSAGES } from 'shared-ui';
-import type { ValidationMessageConfig } from 'shared-ui';
+import { UI_VALIDATION_MESSAGES } from '@daniel-enes/shared-ui';
+import type { ValidationMessageConfig } from '@daniel-enes/shared-ui';
 
 const validationMessages: ValidationMessageConfig = {
   defaults: {

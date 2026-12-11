@@ -18,7 +18,7 @@ import {
   FormInput,
   FormAlert,
   FormContextDirective
-} from 'shared-ui';
+} from '@daniel-enes/shared-ui';
 import { validationMessageTestProvider } from '../../../../test-support/validation-message-provider';
 
 @Component({

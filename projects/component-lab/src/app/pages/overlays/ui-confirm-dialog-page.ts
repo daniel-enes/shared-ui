@@ -1,5 +1,5 @@
 import { Component, inject, signal } from '@angular/core';
-import { UiButton, UiConfirmDialogService } from 'shared-ui';
+import { UiButton, UiConfirmDialogService } from '@daniel-enes/shared-ui';
 import { UiConfirmDialogDemoSettings } from '../../components/ui-confirm-dialog-demo-settings';
 import type {
   UiConfirmDialogDemoColor,

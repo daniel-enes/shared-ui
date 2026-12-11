@@ -9,7 +9,7 @@ import {
   UiFilterPanel,
   UiFilterPanelActions,
   UiResultsRegion,
-} from 'shared-ui';
+} from '@daniel-enes/shared-ui';
 
 interface FilterModel {
   name: string;

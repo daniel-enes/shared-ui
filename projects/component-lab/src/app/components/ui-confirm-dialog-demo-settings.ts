@@ -1,5 +1,5 @@
 import { computed, Injectable, signal } from '@angular/core';
-import type { UiButtonVariant } from 'shared-ui';
+import type { UiButtonVariant } from '@daniel-enes/shared-ui';
 
 export type UiConfirmDialogDemoColor =
   | 'primary'

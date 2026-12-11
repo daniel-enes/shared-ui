@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
-import { UiBreadcrumbs } from 'shared-ui';
-import type { BreadcrumbItem } from 'shared-ui';
+import { UiBreadcrumbs } from '@daniel-enes/shared-ui';
+import type { BreadcrumbItem } from '@daniel-enes/shared-ui';
 
 @Component({
   selector: 'app-ui-breadcrumbs-page',

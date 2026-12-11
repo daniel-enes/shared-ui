@@ -1,7 +1,7 @@
 import { JsonPipe } from '@angular/common';
 import { Component, signal } from '@angular/core';
 import { disabled, form, required } from '@angular/forms/signals';
-import { FormSelect, type FormSelectOption } from 'shared-ui';
+import { FormSelect, type FormSelectOption } from '@daniel-enes/shared-ui';
 
 interface FormSelectModel {
   country: string;

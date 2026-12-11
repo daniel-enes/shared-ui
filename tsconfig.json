@@ -12,6 +12,7 @@
     "experimentalDecorators": true,
     "importHelpers": true,
     "paths": {
+      "@daniel-enes/shared-ui": ["./dist/shared-ui"],
       "shared-ui": ["./dist/shared-ui"]
     },
     "target": "ES2022",

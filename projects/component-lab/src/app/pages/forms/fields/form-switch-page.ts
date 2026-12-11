@@ -1,7 +1,7 @@
 import { JsonPipe } from '@angular/common';
 import { Component, signal } from '@angular/core';
 import { disabled, form } from '@angular/forms/signals';
-import { FormSwitch } from 'shared-ui';
+import { FormSwitch } from '@daniel-enes/shared-ui';
 
 interface FormSwitchModel {
   notificationsEnabled: boolean;

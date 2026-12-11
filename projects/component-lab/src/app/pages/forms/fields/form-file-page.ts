@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { disabled, FormField, form, required } from '@angular/forms/signals';
-import { FormFile } from 'shared-ui';
+import { FormFile } from '@daniel-enes/shared-ui';
 
 interface FormFileModel {
   attachment: File | null;

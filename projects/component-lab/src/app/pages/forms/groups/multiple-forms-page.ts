@@ -8,7 +8,7 @@ import {
   submit,
 } from '@angular/forms/signals';
 import type { FieldTree } from '@angular/forms/signals';
-import { FormAlert, FormContextDirective, FormInput } from 'shared-ui';
+import { FormAlert, FormContextDirective, FormInput } from '@daniel-enes/shared-ui';
 
 interface AccountModel {
   username: string;

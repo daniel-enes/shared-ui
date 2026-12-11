@@ -6,7 +6,7 @@ import {
   required,
   submit,
 } from '@angular/forms/signals';
-import { FormAlert, FormContextDirective, FormInput } from 'shared-ui';
+import { FormAlert, FormContextDirective, FormInput } from '@daniel-enes/shared-ui';
 
 interface ContactModel {
   name: string;

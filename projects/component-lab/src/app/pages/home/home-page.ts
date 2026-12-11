@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { Router } from '@angular/router';
-import { UiButton } from 'shared-ui';
+import { UiButton } from '@daniel-enes/shared-ui';
 
 @Component({
   selector: 'app-home-page',

@@ -1,7 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
-import { ThemeService } from 'shared-ui';
-import type { ThemePreference } from 'shared-ui';
+import { ThemeService } from '@daniel-enes/shared-ui';
+import type { ThemePreference } from '@daniel-enes/shared-ui';
 import { UiConfirmDialogDemoHost } from './components/ui-confirm-dialog-demo-host';
 
 @Component({

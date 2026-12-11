@@ -3,7 +3,7 @@ import {
   UiButton,
   UiConfirmDialogService,
   UiModal,
-} from 'shared-ui';
+} from '@daniel-enes/shared-ui';
 import { UiConfirmDialogDemoSettings } from './ui-confirm-dialog-demo-settings';
 
 @Component({

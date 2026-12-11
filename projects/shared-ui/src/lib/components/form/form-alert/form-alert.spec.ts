@@ -16,7 +16,7 @@ import {
   FormAlert,
   FormInput,
   FormContextDirective
-} from 'shared-ui';
+} from '@daniel-enes/shared-ui';
 
 import { By } from '@angular/platform-browser';
 import { validationMessageTestProvider } from '../../../../../test-support/validation-message-provider';

@@ -1,5 +1,5 @@
 import { Component, signal } from '@angular/core';
-import { UiAlert, type UiAlertVariant } from 'shared-ui';
+import { UiAlert, type UiAlertVariant } from '@daniel-enes/shared-ui';
 
 @Component({
   selector: 'app-ui-alert-page',

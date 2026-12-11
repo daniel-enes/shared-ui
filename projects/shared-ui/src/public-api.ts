@@ -1,5 +1,5 @@
 /*
- * Public API Surface of shared-ui
+ * Public API Surface of @daniel-enes/shared-ui
  */
 
 export * from './lib/forms/models/validation-message.model';

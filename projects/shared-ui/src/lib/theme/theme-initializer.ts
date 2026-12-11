@@ -16,7 +16,7 @@ import {
  *
  * ```ts
  * import { bootstrapApplication } from '@angular/platform-browser';
- * import { initializeTheme, provideTheme } from 'shared-ui';
+ * import { initializeTheme, provideTheme } from '@daniel-enes/shared-ui';
  * import { App } from './app/app';
  *
  * const themeConfig = {

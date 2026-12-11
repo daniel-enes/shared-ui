@@ -1,7 +1,7 @@
 import { JsonPipe } from '@angular/common';
 import { Component, signal } from '@angular/core';
 import { disabled, form, validate } from '@angular/forms/signals';
-import { FormCheckbox, type ValidationMessageConfig } from 'shared-ui';
+import { FormCheckbox, type ValidationMessageConfig } from '@daniel-enes/shared-ui';
 
 interface FormCheckboxModel {
   acceptTerms: boolean;

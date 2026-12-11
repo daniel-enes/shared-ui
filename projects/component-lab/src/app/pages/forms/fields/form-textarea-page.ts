@@ -1,7 +1,7 @@
 import { JsonPipe } from '@angular/common';
 import { Component, signal } from '@angular/core';
 import { form, maxLength, minLength, required } from '@angular/forms/signals';
-import { FormTextarea } from 'shared-ui';
+import { FormTextarea } from '@daniel-enes/shared-ui';
 
 interface FormTextareaModel {
   description: string;

@@ -1,10 +1,10 @@
 import { Component, signal } from '@angular/core';
-import { UiButton, UiModal } from 'shared-ui';
+import { UiButton, UiModal } from '@daniel-enes/shared-ui';
 import type {
   UiModalBackdrop,
   UiModalFullscreen,
   UiModalSize,
-} from 'shared-ui';
+} from '@daniel-enes/shared-ui';
 
 @Component({
   selector: 'app-ui-modal-page',

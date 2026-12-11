@@ -1,5 +1,5 @@
 {
-  "name": "shared-ui",
+  "name": "@daniel-enes/shared-ui",
   "version": "0.0.1",
   "description": "Reusable, accessible Angular UI components and services for application interfaces.",
   "license": "MIT",

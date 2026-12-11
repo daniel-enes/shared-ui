@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { UiButtonLink } from 'shared-ui';
+import { UiButtonLink } from '@daniel-enes/shared-ui';
 
 @Component({
   selector: 'app-ui-button-link-page',

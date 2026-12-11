@@ -1,7 +1,7 @@
 import { JsonPipe } from '@angular/common';
 import { Component, signal } from '@angular/core';
 import { disabled, form, required, validate } from '@angular/forms/signals';
-import { FormTime, type ValidationMessageConfig } from 'shared-ui';
+import { FormTime, type ValidationMessageConfig } from '@daniel-enes/shared-ui';
 
 interface FormTimeModel {
   time: string;

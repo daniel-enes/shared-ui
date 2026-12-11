@@ -3,8 +3,8 @@ import { provideRouter } from '@angular/router';
 import {
   provideTheme,
   UI_VALIDATION_MESSAGES,
-} from 'shared-ui';
-import type { ValidationMessageConfig } from 'shared-ui';
+} from '@daniel-enes/shared-ui';
+import type { ValidationMessageConfig } from '@daniel-enes/shared-ui';
 import { routes } from './app.routes';
 
 const validationMessages: ValidationMessageConfig = {
