@@ -1,6 +1,11 @@
 import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import {
+  NavigationEnd,
+  provideRouter,
+  Router,
+} from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
+import { filter, firstValueFrom } from 'rxjs';
 
 import { routes } from '../../app.routes';
 
@@ -37,6 +42,14 @@ describe('UiSidebarRouterDemoPage', () => {
     }
 
     return link;
+  }
+
+  function setViewportWidth(width: number): void {
+    Object.defineProperty(window, 'innerWidth', {
+      configurable: true,
+      value: width,
+    });
+    window.dispatchEvent(new Event('resize'));
   }
 
   it('renders the default route, updates the active link, and keeps the Sidebar mounted', async () => {
@@ -107,5 +120,61 @@ describe('UiSidebarRouterDemoPage', () => {
     expect(
       shell.querySelector('button[aria-label="Recolher navegação"]'),
     ).toBeTruthy();
+  });
+
+  it('opens and closes the mobile Sidebar, then continues navigating through its links', async () => {
+    setViewportWidth(800);
+    const harness = await RouterTestingHarness.create(
+      '/navigation/ui-sidebar-router/overview',
+    );
+    const shell = harness.routeNativeElement as HTMLElement;
+    const sidebarElement = shell.querySelector(
+      'aside[aria-label="Navegação do portal administrativo"]',
+    );
+    const openButton = Array.from(
+      shell.querySelectorAll<HTMLButtonElement>('button'),
+    ).find(button => button.textContent?.includes('Abrir navegação'));
+
+    if (!sidebarElement || !openButton) {
+      throw new Error('The mobile Sidebar controls were not rendered');
+    }
+
+    const sidebar = sidebarElement;
+    expect(sidebar.getAttribute('aria-hidden')).toBe('true');
+    expect(sidebar.hasAttribute('inert')).toBe(true);
+
+    openButton.click();
+    harness.detectChanges();
+
+    expect(sidebar.getAttribute('role')).toBe('dialog');
+    expect(sidebar.getAttribute('aria-modal')).toBe('true');
+    expect(sidebar.hasAttribute('aria-hidden')).toBe(false);
+    expect(sidebar.hasAttribute('inert')).toBe(false);
+
+    const closeButton = shell.querySelector(
+      'button[aria-label="Fechar navegação"]',
+    ) as HTMLButtonElement;
+    closeButton.click();
+    harness.detectChanges();
+
+    expect(sidebar.getAttribute('aria-hidden')).toBe('true');
+    expect(sidebar.hasAttribute('inert')).toBe(true);
+
+    openButton.click();
+    harness.detectChanges();
+
+    const requestsLink = getSidebarLink(shell, 'Solicitações');
+    const router = TestBed.inject(Router);
+    const navigationEnd = firstValueFrom(
+      router.events.pipe(filter(event => event instanceof NavigationEnd)),
+    );
+    requestsLink.click();
+    await navigationEnd;
+    harness.detectChanges();
+
+    expect(router.url).toBe('/navigation/ui-sidebar-router/requests');
+    expect(shell.querySelector('main h2')?.textContent).toContain('Solicitações');
+    expect(requestsLink.classList).toContain('active');
+    expect(sidebar.getAttribute('aria-hidden')).toBe('true');
   });
 });
