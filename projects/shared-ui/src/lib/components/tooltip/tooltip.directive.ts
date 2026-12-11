@@ -26,7 +26,7 @@ import { Overlay } from '@angular/cdk/overlay';
 import { ComponentPortal } from '@angular/cdk/portal';
 import type { ComponentRef } from '@angular/core';
 import { UniqueIdService } from '../../forms/services/unique-id.service';
-import { UiTooltipOverlayLayer } from './tooltip-overlay-layer.service';
+import { UiOverlayLayer } from '../overlay/overlay-layer.service';
 import { UiTooltipPanel } from './tooltip-panel';
 import type { UiTooltipContent, UiTooltipPosition } from './tooltip.model';
 
@@ -73,7 +73,7 @@ const POSITION_FALLBACKS: Record<UiTooltipPosition, UiTooltipPosition[]> = {
 };
 
 @Directive({
-  selector: '[uiTooltip]',
+  selector: '[uiTooltip]:not(ui-button):not(ui-button-link)',
   exportAs: 'uiTooltip',
   host: {
     '(pointerenter)': 'onPointerEnter($event)',
@@ -122,7 +122,7 @@ export class UiTooltip {
   private readonly focusMonitor = inject(FocusMonitor);
   private readonly overlay = inject(Overlay);
   private readonly renderer = inject(Renderer2);
-  private readonly overlayLayer = inject(UiTooltipOverlayLayer);
+  private readonly overlayLayer = inject(UiOverlayLayer);
 
   private overlayRef: OverlayRef | null = null;
   private panelRef: ComponentRef<UiTooltipPanel> | null = null;

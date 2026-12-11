@@ -60,6 +60,12 @@ export const routes: Routes = [
       import('./pages/overlays/ui-tooltip-page').then(m => m.UiTooltipPage),
   },
   {
+    path: 'overlays/ui-popover',
+    title: 'UiPopover | Component Lab',
+    loadComponent: () =>
+      import('./pages/overlays/ui-popover-page').then(m => m.UiPopoverPage),
+  },
+  {
     path: 'overlays/ui-confirm-dialog',
     title: 'UiConfirmDialog | Component Lab',
     loadComponent: () =>

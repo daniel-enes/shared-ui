@@ -1,0 +1,101 @@
+<section class="container-fluid px-0" aria-labelledby="popover-page-title">
+  <h1 id="popover-page-title">UiPopover</h1>
+  <p class="text-body-secondary">
+    Abra os painéis por clique, Enter ou Espaço. Use os controles do cabeçalho
+    para conferir os temas claro e escuro.
+  </p>
+
+  <div class="vstack gap-4">
+    <section class="card">
+      <div class="card-body">
+        <h2 class="h4">Texto e posições</h2>
+        <div class="d-flex flex-wrap gap-2">
+          @for (position of positions; track position) {
+            <button type="button" class="btn btn-outline-primary"
+              [uiPopover]="'Conteúdo na posição preferida: ' + position"
+              [uiPopoverPosition]="position">
+              {{ position }}
+            </button>
+          }
+          <ui-button icon="bi bi-info-circle"
+            ariaLabel="Mais informações sobre o prazo"
+            uiPopover="O prazo começa após a abertura do período." />
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-body">
+        <h2 class="h4">Template e conteúdo interativo</h2>
+        <ng-template #interactive>
+          <p>Este painel contém controles Angular.</p>
+          <button type="button" class="btn btn-sm btn-primary"
+            (click)="actionCount.update(value => value + 1)">
+            Registrar interação
+          </button>
+          <a class="ms-2" href="#popover-page-title">Voltar ao título</a>
+        </ng-template>
+        <ui-button text="Abrir conteúdo customizado" [uiPopover]="interactive" />
+        <p class="mt-3 mb-0" role="status">Interações: {{ actionCount() }}</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-body">
+        <h2 class="h4">Controle externo e estado desabilitado</h2>
+        <ui-button text="Acionador controlado" uiPopover="Estado compartilhado com o consumidor."
+          [(uiPopoverOpen)]="controlledOpen" [uiPopoverDisabled]="disabled()" />
+        <button type="button" class="btn btn-secondary ms-2"
+          (click)="controlledOpen.set(true)" [disabled]="disabled()">
+          Abrir externamente
+        </button>
+        <button type="button" class="btn btn-secondary ms-2" (click)="controlledOpen.set(false)">
+          Fechar externamente
+        </button>
+        <label class="d-block mt-3">
+          <input type="checkbox" [checked]="disabled()"
+            (change)="disabled.set(!disabled())" />
+          Desabilitar popover
+        </label>
+        <p class="mb-0">Aberto: {{ controlledOpen() ? 'sim' : 'não' }}</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-body">
+        <h2 class="h4">Container rolável</h2>
+        <div class="popover-demo__scroll" cdkScrollable>
+          <div class="popover-demo__scroll-content">
+            <button type="button" class="btn btn-outline-primary"
+              uiPopover="O painel acompanha o acionador durante a rolagem.">
+              Abra e role o container
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-body">
+        <h2 class="h4">Modal e Tooltip simultâneos</h2>
+        <p>Abra o modal, depois o popover, e passe o ponteiro pelo outro botão.</p>
+        <ui-button text="Abrir modal" (clicked)="modalOpen.set(true)" />
+      </div>
+      <ui-modal [(open)]="modalOpen" title="Popover sobre UiModal">
+        <ng-template #modalContent>
+          <p>Este conteúdo interativo permanece dentro do contexto de foco do modal.</p>
+          <button type="button" class="btn btn-sm btn-primary"
+            (click)="actionCount.update(value => value + 1)">Interagir</button>
+        </ng-template>
+        <ui-button text="Abrir popover" [uiPopover]="modalContent" />
+        <button type="button" class="btn btn-outline-secondary ms-2"
+          uiTooltip="Tooltip simultâneo" [uiTooltipShowDelay]="0">
+          Tooltip
+        </button>
+        <div modal-footer>
+          <ui-button text="Fechar" variant="secondary" (clicked)="modalOpen.set(false)" />
+        </div>
+      </ui-modal>
+    </section>
+  </div>
+</section>

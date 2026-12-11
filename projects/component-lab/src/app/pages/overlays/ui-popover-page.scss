@@ -1,0 +1,11 @@
+.popover-demo__scroll {
+  max-height: 12rem;
+  overflow: auto;
+  border: 1px solid var(--bs-border-color);
+}
+
+.popover-demo__scroll-content {
+  min-width: 40rem;
+  min-height: 24rem;
+  padding: 8rem 2rem;
+}

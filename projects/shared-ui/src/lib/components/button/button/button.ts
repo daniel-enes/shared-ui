@@ -3,6 +3,7 @@ import {
   Component,
   computed,
   input,
+  model,
   numberAttribute,
   output
 } from '@angular/core';
@@ -12,6 +13,8 @@ import {
   UiButtonVariant
 } from '../button-variant.model';
 import { UiTooltip } from '../../tooltip/tooltip.directive';
+import { UiPopover } from '../../popover/popover.directive';
+import type { UiPopoverContent, UiPopoverPosition } from '../../popover/popover.model';
 import type {
   UiTooltipContent,
   UiTooltipPosition,
@@ -26,7 +29,7 @@ import type {
  */
 @Component({
   selector: 'ui-button',
-  imports: [UiTooltip],
+  imports: [UiTooltip, UiPopover],
   host: {
     '[class.ui-button--full-width]': 'fullWidth()'
   },
@@ -67,6 +70,14 @@ export class UiButton {
   readonly uiTooltipHideDelay = input(100, { transform: numberAttribute });
 
   readonly uiTooltipDisabled = input(false, { transform: booleanAttribute });
+
+  readonly uiPopover = input<UiPopoverContent | null>(null);
+
+  readonly uiPopoverPosition = input<UiPopoverPosition>('top');
+
+  readonly uiPopoverOpen = model(false);
+
+  readonly uiPopoverDisabled = input(false, { transform: booleanAttribute });
 
   readonly fullWidth = input(false);
 

@@ -219,6 +219,78 @@ the CDK overlay container so they are not clipped by ancestor overflow. The dire
 guards browser-only behavior for server rendering and cleans up its overlay and event
 resources when destroyed.
 
+## UiPopover
+
+`UiPopover` is a standalone directive using Angular CDK Overlay. Install `shared-ui`
+and its compatible Angular, CDK, Bootstrap CSS, and RxJS peer dependencies; CDK is
+already a peer dependency of this library, not an additional dependency of Popover.
+
+```bash
+npm install shared-ui @angular/cdk@^22.3.0 bootstrap
+```
+
+Import `UiPopover` for native controls, and `UiButton` when using the library button:
+
+```ts
+import { Component, signal } from '@angular/core';
+import { UiButton, UiPopover } from 'shared-ui';
+
+@Component({
+  imports: [UiButton, UiPopover],
+  templateUrl: './example.html',
+})
+export class ExampleComponent {
+  readonly detailsOpen = signal(false);
+}
+```
+
+```html
+<button type="button" uiPopover="Additional information" uiPopoverPosition="right">
+  Details
+</button>
+
+<ui-button
+  icon="bi bi-info-circle"
+  ariaLabel="More information about the deadline"
+  [uiPopover]="details"
+  [(uiPopoverOpen)]="detailsOpen"
+/>
+
+<ng-template #details>
+  <p>The deadline starts when the period opens.</p>
+  <a href="/help">Read the guide</a>
+</ng-template>
+```
+
+Bootstrap Icons in this example are supplied by the consuming application. The
+public inputs are `uiPopover` (`string | TemplateRef<unknown> | null`),
+`uiPopoverPosition` (`top`, `bottom`, `left`, or `right`; default `top`),
+`uiPopoverOpen` (two-way model; default `false`), and `uiPopoverDisabled`
+(default `false`). Strings are rendered as text, not HTML. Templates may contain
+interactive Angular content. Set the signal to open or close externally; changes
+from the directive also update it.
+
+The trigger must be an appropriately named native interactive element. `UiButton`
+forwards the directive to its internal button; `UiButtonLink` is not supported as
+a popover trigger. The directive manages IDs, `aria-haspopup`, `aria-expanded`,
+and `aria-controls`. The non-modal dialog is named after its trigger, moves focus
+into the panel when opened, and does not trap Tab. Escape closes and returns focus;
+outside clicks do not steal focus from the destination. Programmatic closing
+returns focus only when it was inside the panel.
+
+The preferred position falls back to other sides and is constrained to the viewport.
+The overlay is not clipped by ordinary overflow containers and repositions on
+scroll. `cdkScrollable` can also be used to register scrolling containers with CDK.
+When the trigger is inside a Bootstrap modal, the panel remains in that modal's
+focus context. Theme colors use Bootstrap body variables and optional
+`--ui-popover-background`, `--ui-popover-color`, and `--ui-popover-border` tokens.
+Use document-level custom properties for overlays outside a modal.
+
+Use `UiTooltip` for short, non-interactive descriptions revealed on hover or
+keyboard focus. Use `UiPopover` for click-activated, persistent contextual content,
+particularly when the content includes interactive elements. Neither replaces the
+trigger's accessible name.
+
 ## Future accessibility audit
 
 Pending follow-up: audit existing controls, especially `UiButton`, for accessible names on icon-only controls, whether a visual tooltip is needed, separation of accessible names from supplementary information, and consistency across buttons, links, and other icon-only controls. This is a future task; this documentation does not claim those APIs already exist.

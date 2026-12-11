@@ -79,6 +79,12 @@ export type {
   UiTooltipPosition,
 } from './lib/components/tooltip/tooltip.model';
 
+export { UiPopover } from './lib/components/popover/popover.directive';
+export type {
+  UiPopoverContent,
+  UiPopoverPosition,
+} from './lib/components/popover/popover.model';
+
 export { UiPagination } from './lib/components/pagination/pagination';
 export { UiPageSizeSelector } from './lib/components/pagination/page-size-selector';
 export { UiPaginationSummary } from './lib/components/pagination/pagination-summary';

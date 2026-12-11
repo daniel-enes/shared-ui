@@ -41,6 +41,7 @@ export class App {
       demos: [
         { label: 'UiModal', path: '/overlays/ui-modal' },
         { label: 'UiTooltip', path: '/overlays/ui-tooltip' },
+        { label: 'UiPopover', path: '/overlays/ui-popover' },
         { label: 'UiConfirmDialog', path: '/overlays/ui-confirm-dialog' },
       ],
     },

@@ -1,5 +1,5 @@
 import { Component, PLATFORM_ID, signal } from '@angular/core';
-import { TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { Directionality } from '@angular/cdk/bidi';
 import {
@@ -34,7 +34,11 @@ import { vi } from 'vitest';
     >
       Native trigger
     </button>
-    <button id="template-trigger" [uiTooltip]="customContent">
+    <button
+      id="template-trigger"
+      [uiTooltip]="customContent"
+      [uiTooltipShowDelay]="showDelay()"
+    >
       Template trigger
     </button>
     <button id="second-trigger" uiTooltip="Second tooltip">Second trigger</button>
@@ -501,6 +505,7 @@ describe('UiTooltip', () => {
     ) as HTMLButtonElement;
     const addDocumentListener = vi.spyOn(document, 'addEventListener');
     const removeDocumentListener = vi.spyOn(document, 'removeEventListener');
+    const overlayContainer = TestBed.inject(OverlayContainer).getContainerElement();
     fixture.componentInstance.showDelay.set(1000);
     fixture.detectChanges();
 
@@ -509,13 +514,17 @@ describe('UiTooltip', () => {
     fixture.destroy();
     vi.advanceTimersByTime(2000);
 
-    expect(
-      addDocumentListener,
-    ).not.toHaveBeenCalledWith('keydown', expect.any(Function), true);
-    expect(
-      removeDocumentListener,
-    ).not.toHaveBeenCalledWith('keydown', expect.any(Function), true);
-    expect(document.querySelector('.ui-tooltip-overlay-pane')).toBeNull();
+    const registeredListeners = addDocumentListener.mock.calls.filter(
+      ([eventName]) => eventName === 'keydown',
+    );
+    const removedListeners = removeDocumentListener.mock.calls.filter(
+      ([eventName]) => eventName === 'keydown',
+    );
+    expect(registeredListeners.length).toBeGreaterThan(0);
+    for (const listener of registeredListeners) {
+      expect(removedListeners).toContainEqual(listener);
+    }
+    expect(overlayContainer.querySelector('.ui-tooltip-overlay-pane')).toBeNull();
 
     addDocumentListener.mockRestore();
     removeDocumentListener.mockRestore();

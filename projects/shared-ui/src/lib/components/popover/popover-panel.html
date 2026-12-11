@@ -1,0 +1,13 @@
+<div
+  class="ui-popover__surface"
+  [id]="panelId()"
+  role="dialog"
+  [attr.aria-labelledby]="triggerId()"
+  tabindex="-1"
+>
+  @if (templateContent(); as content) {
+    <ng-container [ngTemplateOutlet]="content" />
+  } @else {
+    {{ textContent() }}
+  }
+</div>
