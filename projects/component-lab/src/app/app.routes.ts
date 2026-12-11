@@ -72,6 +72,12 @@ export const routes: Routes = [
       import('./pages/overlays/ui-confirm-dialog-page').then(m => m.UiConfirmDialogPage),
   },
   {
+    path: 'navigation/ui-breadcrumbs',
+    title: 'UiBreadcrumbs | Component Lab',
+    loadComponent: () =>
+      import('./pages/navigation/ui-breadcrumbs-page').then(m => m.UiBreadcrumbsPage),
+  },
+  {
     path: 'navigation/ui-sidebar',
     title: 'UiSidebar | Component Lab',
     loadComponent: () =>

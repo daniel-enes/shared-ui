@@ -46,6 +46,9 @@ export type { UiButtonSize, UiButtonVariant } from './lib/components/button/butt
 export { UiButtonLink } from './lib/components/button/button-link/button-link';
 export type { RouterLinkTarget } from './lib/components/button/button-link/button-link';
 
+export { UiBreadcrumbs } from './lib/components/breadcrumbs/breadcrumbs';
+export type { BreadcrumbItem } from './lib/components/breadcrumbs/breadcrumb-item.model';
+
 export { UiAlert } from './lib/components/alert/alert/alert';
 export type { UiAlertVariant } from './lib/components/alert/alert/alert-variant.model';
 

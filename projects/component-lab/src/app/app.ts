@@ -48,6 +48,7 @@ export class App {
     {
       label: 'Navigation',
       demos: [
+        { label: 'UiBreadcrumbs', path: '/navigation/ui-breadcrumbs' },
         { label: 'UiPagination', path: '/navigation/ui-pagination' },
         { label: 'UiSidebar', path: '/navigation/ui-sidebar' },
       ],

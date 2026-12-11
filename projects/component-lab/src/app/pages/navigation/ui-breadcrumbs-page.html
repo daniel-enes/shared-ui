@@ -1,0 +1,115 @@
+<section class="container-fluid px-0" aria-labelledby="ui-breadcrumbs-title">
+  <h1 id="ui-breadcrumbs-title">UiBreadcrumbs</h1>
+  <p class="text-body-secondary">
+    Navegação hierárquica com links convencionais, destinos do Angular Router e níveis
+    sem destino.
+  </p>
+
+  <div class="vstack gap-4">
+    <section class="card" aria-labelledby="breadcrumbs-router-title">
+      <div class="card-header" id="breadcrumbs-router-title">
+        Navegação com Angular Router
+      </div>
+      <div class="card-body">
+        <ui-breadcrumbs
+          [items]="routerItems"
+          ariaLabel="Trilha de navegação do Component Lab"
+        />
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="breadcrumbs-links-title">
+      <div class="card-header" id="breadcrumbs-links-title">
+        Link convencional externo
+      </div>
+      <div class="card-body">
+        <ui-breadcrumbs
+          [items]="conventionalItems"
+          ariaLabel="Trilha de referência externa"
+        />
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="breadcrumbs-text-title">
+      <div class="card-header" id="breadcrumbs-text-title">
+        Item sem destino e item atual
+      </div>
+      <div class="card-body">
+        <ui-breadcrumbs
+          [items]="textItems"
+          ariaLabel="Trilha com uma seção sem destino"
+        />
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="breadcrumbs-long-title">
+      <div class="card-header" id="breadcrumbs-long-title">
+        Rótulos longos e quebra de linha
+      </div>
+      <div class="card-body">
+        <p class="text-body-secondary">
+          A área limitada ajuda a observar a quebra de rótulos. Redimensione a janela
+          para avaliar o comportamento em larguras diferentes.
+        </p>
+        <div class="ui-breadcrumbs-demo__constrained">
+          <ui-breadcrumbs
+            [items]="longLabelItems"
+            ariaLabel="Trilha com rótulos longos"
+          />
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="breadcrumbs-levels-title">
+      <div class="card-header" id="breadcrumbs-levels-title">
+        Muitos níveis permanecem visíveis
+      </div>
+      <div class="card-body">
+        <ui-breadcrumbs
+          [items]="manyLevelItems"
+          ariaLabel="Trilha com muitos níveis"
+        />
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="breadcrumbs-separator-title">
+      <div class="card-header" id="breadcrumbs-separator-title">
+        Separadores configuráveis
+      </div>
+      <div class="card-body d-grid gap-3">
+        <div>
+          <label class="form-label" for="breadcrumbs-separator">
+            Separador
+          </label>
+          <select
+            #separatorSelect
+            id="breadcrumbs-separator"
+            class="form-select"
+            [value]="separator()"
+            (change)="separator.set(separatorSelect.value)"
+          >
+            @for (option of separatorOptions; track option) {
+              <option [value]="option">{{ option }}</option>
+            }
+          </select>
+        </div>
+
+        <ui-breadcrumbs
+          [items]="routerItems"
+          [separator]="separator()"
+          ariaLabel="Trilha com separador selecionado"
+        />
+        <ui-breadcrumbs
+          [items]="routerItems"
+          separator="›"
+          ariaLabel="Trilha com separador de chevron"
+        />
+        <ui-breadcrumbs
+          [items]="routerItems"
+          separator="·"
+          ariaLabel="Trilha com separador de ponto"
+        />
+      </div>
+    </section>
+  </div>
+</section>

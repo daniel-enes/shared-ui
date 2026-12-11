@@ -291,6 +291,57 @@ keyboard focus. Use `UiPopover` for click-activated, persistent contextual conte
 particularly when the content includes interactive elements. Neither replaces the
 trigger's accessible name.
 
+## UiBreadcrumbs
+
+`UiBreadcrumbs` renders a hierarchical navigation trail. It supports Angular Router
+destinations, conventional `href` links, and text-only items. The current page is
+marked explicitly on a text item; its position in the list does not determine the
+current state.
+
+The public API is:
+
+- `items: readonly BreadcrumbItem[]` (required).
+- `separator: string` (default `/`).
+- `ariaLabel: string` (required; provide a localized name for the navigation).
+
+`BreadcrumbItem` is a discriminated union:
+
+- `kind: 'router'` requires `label` and `routerLink`.
+- `kind: 'href'` requires `label` and `href`.
+- `kind: 'text'` requires `label` and optionally accepts `current: true`.
+
+The union prevents combining a Router destination, conventional link, and text-only
+item in the same object. Router destinations use the existing `RouterLinkTarget`
+type, excluding `null` and `undefined` for breadcrumb links.
+
+```ts
+import { UiBreadcrumbs } from 'shared-ui';
+import type { BreadcrumbItem } from 'shared-ui';
+
+export class UserDetailsPage {
+  readonly breadcrumbs: readonly BreadcrumbItem[] = [
+    { kind: 'router', label: 'Home', routerLink: '/' },
+    { kind: 'router', label: 'Administration', routerLink: '/admin' },
+    { kind: 'href', label: 'Documentation', href: 'https://example.com' },
+    { kind: 'text', label: 'Details', current: true },
+  ];
+}
+```
+
+```html
+<ui-breadcrumbs
+  [items]="breadcrumbs"
+  ariaLabel="User details breadcrumb"
+  separator="›"
+/>
+```
+
+The component imports Angular's `RouterLink` for `kind: 'router'` items. Consumers
+must provide the compatible `@angular/router` peer dependency (`^22.3.0`) and
+configure Angular Router in the application. Items render in an ordered list; only a
+text item explicitly marked `current: true` receives `aria-current="page"`. Separators
+are decorative, and long labels and paths wrap without hiding levels.
+
 ## Future accessibility audit
 
 Pending follow-up: audit existing controls, especially `UiButton`, for accessible names on icon-only controls, whether a visual tooltip is needed, separation of accessible names from supplementary information, and consistency across buttons, links, and other icon-only controls. This is a future task; this documentation does not claim those APIs already exist.
