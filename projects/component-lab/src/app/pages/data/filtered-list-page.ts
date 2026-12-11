@@ -224,7 +224,7 @@ export class FilteredListPage {
   protected readonly simulateFailure = signal(false);
   protected readonly busy = computed(() => this.resultsState() === 'loading');
   protected readonly showPaginator = computed(
-    () => this.resultsState() === 'results' || this.resultsState() === 'empty',
+    () => this.resultsState() === 'results',
   );
   protected readonly visibleRecords = computed(() => {
     const start = this.pageIndex() * this.pageSize();
@@ -239,6 +239,7 @@ export class FilteredListPage {
     const filters = { ...this.filters() };
     const simulateFailure = this.simulateFailure();
 
+    this.simulateFailure.set(false);
     this.pageIndex.set(0);
     this.records.set([]);
     this.errorMessage.set('');
@@ -293,7 +294,7 @@ export class FilteredListPage {
     if (simulateFailure) {
       return {
         kind: 'error',
-        message: 'A consulta local simulou uma falha. Desative a opção e tente novamente.',
+        message: 'A consulta local simulou uma falha. Você pode tentar novamente.',
       };
     }
 

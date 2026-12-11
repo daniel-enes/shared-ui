@@ -126,8 +126,6 @@
       [totalItems]="records().length"
       [pageSizeOptions]="pageSizeOptions"
       [labels]="paginatorLabels"
-      [disabled]="resultsState() === 'empty'"
-      [showSummary]="resultsState() === 'results'"
       (pageIndexChange)="onPageIndexChange($event)"
       (pageSizeChange)="onPageSizeChange($event)"
     />
