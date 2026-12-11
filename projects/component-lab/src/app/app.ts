@@ -54,7 +54,13 @@ export class App {
     },
     {
       label: 'Data & Lists',
-      demos: [{ label: 'UiFilterPanel', path: '/data/ui-filter-panel' }],
+      demos: [
+        { label: 'UiFilterPanel', path: '/data/ui-filter-panel' },
+        {
+          label: 'Filtros, resultados e paginação',
+          path: '/data/filtered-list',
+        },
+      ],
     },
     {
       label: 'Feedback',

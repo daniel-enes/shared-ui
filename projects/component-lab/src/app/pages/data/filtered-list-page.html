@@ -1,0 +1,141 @@
+<section class="filtered-list-page" aria-labelledby="filtered-list-title">
+  <h1 id="filtered-list-title">Integração: filtros, resultados e paginação</h1>
+  <p class="text-body-secondary">
+    Exemplo de uma listagem controlada pela aplicação: filtros Signal Forms, consulta
+    local assíncrona e paginação dos registros filtrados.
+  </p>
+
+  <p class="alert alert-info" role="note">
+    A Shared UI fornece os componentes de apresentação. Esta página controla os
+    filtros, a simulação da consulta, os estados e a paginação; nenhum backend é
+    chamado.
+  </p>
+
+  <div class="filtered-list-page__simulation form-check">
+    <input
+      id="simulate-request-failure"
+      class="form-check-input"
+      type="checkbox"
+      [checked]="simulateFailure()"
+      (change)="onSimulateFailureChange($event)"
+    />
+    <label class="form-check-label" for="simulate-request-failure">
+      Simular erro na próxima pesquisa
+    </label>
+  </div>
+
+  <form (submit)="search($event)" novalidate>
+    <ui-filter-panel
+      title="Filtros de solicitações"
+      [activeFilterCount]="activeFilterCount()"
+      [activeFilterCountLabel]="activeFilterCountLabel()"
+    >
+      <ui-form-input
+        [field]="filtersForm.requester"
+        label="Solicitante"
+        placeholder="Buscar por nome"
+      />
+      <ui-form-select
+        [field]="filtersForm.status"
+        label="Status"
+        [options]="statusOptions"
+        placeholder="Todos os status"
+      />
+      <ui-form-date
+        [field]="filtersForm.createdAfter"
+        label="Criada a partir de"
+      />
+
+      <ui-button
+        uiFilterPanelActions
+        type="submit"
+        text="Pesquisar"
+        icon="bi bi-search"
+      />
+      <ui-button
+        uiFilterPanelActions
+        type="button"
+        variant="secondary"
+        text="Limpar filtros"
+        (clicked)="clearFilters()"
+      />
+    </ui-filter-panel>
+  </form>
+
+  <ui-results-region
+    class="filtered-list-page__results"
+    #resultsRegion
+    label="Resultados das solicitações"
+    [busy]="busy()"
+  >
+    @switch (resultsState()) {
+      @case ('idle') {
+        <p class="mb-0 text-body-secondary">
+          Envie os filtros para consultar as solicitações.
+        </p>
+      }
+      @case ('loading') {
+        <p class="mb-0" role="status">
+          <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+          Pesquisando solicitações...
+        </p>
+      }
+      @case ('results') {
+        <h2 class="h5">Solicitações encontradas</h2>
+        <div class="table-responsive">
+          <table class="table table-striped align-middle mb-0">
+            <thead>
+              <tr>
+                <th scope="col">Protocolo</th>
+                <th scope="col">Solicitante</th>
+                <th scope="col">Assunto</th>
+                <th scope="col">Status</th>
+                <th scope="col">Criada em</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (record of visibleRecords(); track record.id) {
+                <tr>
+                  <td>{{ record.id }}</td>
+                  <td>{{ record.requester }}</td>
+                  <td>{{ record.subject }}</td>
+                  <td>{{ statusLabels[record.status] }}</td>
+                  <td>{{ record.createdAt }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+      @case ('empty') {
+        <h2 class="h5">Nenhuma solicitação encontrada</h2>
+        <p class="mb-0">Revise os filtros e faça uma nova pesquisa.</p>
+      }
+      @case ('error') {
+        <h2 class="h5">Não foi possível concluir a pesquisa</h2>
+        <p class="mb-0">{{ errorMessage() }}</p>
+      }
+    }
+  </ui-results-region>
+
+  @if (showPaginator()) {
+    <ui-paginator
+      class="filtered-list-page__paginator"
+      [pageIndex]="pageIndex()"
+      [pageSize]="pageSize()"
+      [totalItems]="records().length"
+      [pageSizeOptions]="pageSizeOptions"
+      [labels]="paginatorLabels"
+      [disabled]="resultsState() === 'empty'"
+      [showSummary]="resultsState() === 'results'"
+      (pageIndexChange)="onPageIndexChange($event)"
+      (pageSizeChange)="onPageSizeChange($event)"
+    />
+  }
+
+  <p class="filtered-list-page__hint">
+    Aplicar uma pesquisa reinicia a paginação na primeira página. A paginação e a
+    limpeza dos filtros não movem o foco para a região de resultados; o foco só é
+    direcionado para lá quando uma pesquisa solicitada termina.
+  </p>
+</section>

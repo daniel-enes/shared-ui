@@ -1,0 +1,22 @@
+.filtered-list-page {
+  min-width: 0;
+}
+
+.filtered-list-page__simulation {
+  margin-block: 1.5rem;
+}
+
+.filtered-list-page__results {
+  margin-top: 2rem;
+}
+
+.filtered-list-page__paginator {
+  display: block;
+  margin-top: 1rem;
+}
+
+.filtered-list-page__hint {
+  margin-top: 1.5rem;
+  color: var(--bs-secondary-color);
+  font-size: 0.875rem;
+}

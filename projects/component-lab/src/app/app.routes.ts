@@ -101,6 +101,12 @@ export const routes: Routes = [
       import('./pages/data/ui-filter-panel-page').then(m => m.UiFilterPanelPage),
   },
   {
+    path: 'data/filtered-list',
+    title: 'Listagem integrada | Component Lab',
+    loadComponent: () =>
+      import('./pages/data/filtered-list-page').then(m => m.FilteredListPage),
+  },
+  {
     path: 'feedback/ui-alert',
     title: 'UiAlert | Component Lab',
     loadComponent: () => import('./pages/feedback/ui-alert-page').then(m => m.UiAlertPage),
