@@ -40,6 +40,10 @@ export { FormFieldGroup} from './lib/components/form/form-field-group/form-field
 
 export { FormFile } from './lib/components/form/form-file/form-file';
 
+export { UiFilterPanel } from './lib/components/filter-panel/filter-panel';
+export { UiFilterPanelActions } from './lib/components/filter-panel/filter-panel-actions.directive';
+export { UiResultsRegion } from './lib/components/results-region/results-region';
+
 export { UiButton } from './lib/components/button/button/button';
 export type { UiButtonSize, UiButtonVariant } from './lib/components/button/button-variant.model';
 

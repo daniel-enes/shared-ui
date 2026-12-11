@@ -1,0 +1,144 @@
+<section class="ui-filter-panel-demo" aria-labelledby="ui-filter-panel-title">
+  <h1 id="ui-filter-panel-title">UiFilterPanel e UiResultsRegion</h1>
+  <p class="text-body-secondary">
+    Experimente filtros projetados, uma pesquisa assíncrona local e o foco explícito
+    depois da atualização dos resultados.
+  </p>
+
+  <div class="ui-filter-panel-demo__controls">
+    <div>
+      <label class="form-label" for="filter-panel-width">Largura máxima</label>
+      <select
+        id="filter-panel-width"
+        class="form-select"
+        [value]="maxWidth()"
+        (change)="onMaxWidthChange($event)"
+      >
+        @for (option of maxWidthOptions; track option.value) {
+          <option [value]="option.value">{{ option.label }}</option>
+        }
+      </select>
+    </div>
+
+    <div>
+      <label class="form-label" for="search-outcome">Resultado simulado</label>
+      <select
+        id="search-outcome"
+        class="form-select"
+        [value]="searchOutcome()"
+        (change)="onOutcomeChange($event)"
+      >
+        <option value="results">Resultados encontrados</option>
+        <option value="empty">Lista vazia</option>
+        <option value="error">Erro</option>
+      </select>
+    </div>
+
+    <div class="form-check ui-filter-panel-demo__advanced-toggle">
+      <input
+        id="additional-filters"
+        class="form-check-input"
+        type="checkbox"
+        [checked]="showAdditionalFilters()"
+        (change)="onAdvancedFiltersChange($event)"
+      />
+      <label class="form-check-label" for="additional-filters">
+        Mostrar campos de seleção e data
+      </label>
+    </div>
+  </div>
+
+  <form (submit)="onSearch($event)" novalidate>
+    <ui-filter-panel
+      title="Filtros"
+      [expanded]="expanded()"
+      (expandedChange)="expanded.set($event)"
+      [activeFilterCount]="activeFilterCount()"
+      [maxWidth]="maxWidth()"
+    >
+      <ui-form-input
+        [field]="filtersForm.name"
+        label="Nome"
+        placeholder="Buscar por nome"
+      />
+
+      <div
+        class="ui-filter-panel-demo__extra-fields"
+        [hidden]="!showAdditionalFilters()"
+      >
+        <ui-form-select
+          [field]="filtersForm.status"
+          label="Status"
+          [options]="statuses"
+          placeholder="Todos os status"
+        />
+        <ui-form-date
+          [field]="filtersForm.createdAfter"
+          label="Criado a partir de"
+        />
+      </div>
+
+      <ui-button
+        uiFilterPanelActions
+        type="submit"
+        text="Pesquisar"
+        icon="bi bi-search"
+      />
+      <ui-button
+        uiFilterPanelActions
+        type="button"
+        variant="secondary"
+        text="Limpar"
+        (clicked)="clearFilters()"
+      />
+    </ui-filter-panel>
+  </form>
+
+  <ui-results-region
+    class="ui-filter-panel-demo__results"
+    #resultsRegion
+    label="Resultados da pesquisa"
+    [busy]="busy()"
+  >
+    @switch (resultsState()) {
+      @case ('idle') {
+        <p class="mb-0 text-body-secondary">
+          Envie os filtros para ver resultados, uma lista vazia ou um erro simulado.
+        </p>
+      }
+      @case ('loading') {
+        <p class="mb-0">
+          <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+          Pesquisando...
+        </p>
+      }
+      @case ('results') {
+        <h2 class="h5">Registros encontrados</h2>
+        <ul class="list-group">
+          @for (record of records(); track record.id) {
+            <li class="list-group-item">
+              <strong>{{ record.name }}</strong>
+              <span class="ms-2 text-body-secondary">
+                {{ record.status }} · {{ record.createdAt }}
+              </span>
+            </li>
+          }
+        </ul>
+      }
+      @case ('empty') {
+        <h2 class="h5">Nenhum registro encontrado</h2>
+        <p class="mb-0">Altere os filtros e tente novamente.</p>
+      }
+      @case ('error') {
+        <h2 class="h5">Não foi possível concluir a pesquisa</h2>
+        <p class="mb-0">{{ errorMessage() }}</p>
+      }
+    }
+  </ui-results-region>
+
+  <p class="ui-filter-panel-demo__hint">
+    Teclado: use Tab para chegar ao controle “Filtros”, Enter ou Espaço para
+    expandir/recolher e Tab para percorrer campos e ações. A pesquisa só move o foco
+    para os resultados depois do estado final.
+  </p>
+</section>

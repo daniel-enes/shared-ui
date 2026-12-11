@@ -342,6 +342,137 @@ configure Angular Router in the application. Items render in an ordered list; on
 text item explicitly marked `current: true` receives `aria-current="page"`. Separators
 are decorative, and long labels and paths wrap without hiding levels.
 
+## UiFilterPanel and UiResultsRegion
+
+`UiFilterPanel` provides a centered, responsive presentation for projected filter
+fields. It does not own a form, filter values, validation, search execution, or
+requests. Wrap it in the consuming application's form so that application can use
+its preferred form and state-management strategy.
+
+Its public API is:
+
+- `title: string` (required): visible name of the expand/collapse control.
+- `expanded: ModelSignal<boolean>` (default `true`): two-way expanded state.
+- `activeFilterCount?: number`: optional count supplied by the consumer. Missing,
+  zero, negative, and non-finite values do not render an indicator. Positive values
+  render a Portuguese label (for example, `3 filtros ativos`).
+- `maxWidth: string` (default `44rem`): CSS length used as the panel's maximum width.
+  The panel remains fluid and does not exceed its available width.
+
+The native toggle exposes `aria-expanded` and `aria-controls`; collapsed content is
+hidden from the accessibility tree and keyboard navigation. The panel projects its
+fields in a vertical stack. Apply the `uiFilterPanelActions` directive to each action
+to place it in the optional, wrapping action row. The library does not insert search
+or clear buttons:
+
+```ts
+import { Component, signal } from '@angular/core';
+import {
+  FormInput,
+  UiButton,
+  UiFilterPanel,
+  UiFilterPanelActions,
+} from 'shared-ui';
+
+@Component({
+  imports: [FormInput, UiButton, UiFilterPanel, UiFilterPanelActions],
+  templateUrl: './records-page.html',
+})
+export class RecordsPage {
+  readonly filtersExpanded = signal(true);
+  readonly activeFilterCount = signal(0);
+  readonly maxWidth = signal('44rem');
+}
+```
+
+```html
+<form (submit)="search($event)" novalidate>
+  <ui-filter-panel
+    title="Filtros"
+    [expanded]="filtersExpanded()"
+    (expandedChange)="filtersExpanded.set($event)"
+    [activeFilterCount]="activeFilterCount()"
+    [maxWidth]="maxWidth()"
+  >
+    <ui-form-input [field]="filters.name" label="Nome" />
+    <ui-button uiFilterPanelActions type="submit" text="Pesquisar" />
+    <button uiFilterPanelActions type="button" (click)="clearFilters()">
+      Limpar
+    </button>
+  </ui-filter-panel>
+</form>
+```
+
+`UiResultsRegion` is independent of the panel and of search/business state. It accepts
+a required accessible `label`, a boolean `busy` input (default `false`), and projects
+any result template, including loading, rows, empty, or error content. Its stable
+`role="region"` root has `tabindex="-1"` and synchronized `aria-busy`. It does not
+add `aria-live` and does not move focus automatically.
+
+```ts
+import { ViewChild, signal } from '@angular/core';
+import { UiResultsRegion } from 'shared-ui';
+
+interface RecordItem {
+  id: string;
+  name: string;
+}
+
+export class RecordsPage {
+  readonly busy = signal(false);
+  readonly records = signal<readonly RecordItem[]>([]);
+  readonly errorMessage = signal('');
+
+  @ViewChild(UiResultsRegion) private resultsRegion!: UiResultsRegion;
+
+  async search(event: Event): Promise<void> {
+    event.preventDefault();
+    this.busy.set(true);
+
+    try {
+      this.records.set(await this.loadRecords());
+      this.errorMessage.set('');
+    } catch {
+      this.errorMessage.set('A pesquisa falhou.');
+    } finally {
+      this.busy.set(false);
+      this.resultsRegion.focus();
+    }
+  }
+
+  private async loadRecords(): Promise<readonly RecordItem[]> {
+    return [];
+  }
+}
+```
+
+```html
+<ui-results-region label="Resultados da pesquisa" [busy]="busy()">
+  @if (busy()) {
+    <p>Pesquisando...</p>
+  } @else if (errorMessage()) {
+    <p>{{ errorMessage() }}</p>
+  } @else if (records().length === 0) {
+    <p>Nenhum registro encontrado.</p>
+  } @else {
+    <!-- Render the consumer's table or list here. -->
+  }
+</ui-results-region>
+```
+
+Call `focus()` only after a user-requested search has completed and the final state
+has been applied, including empty and error responses. The method schedules focus on
+the region after Angular's next render; it does not infer completion from a click or
+from the `busy` transition. Do not call it for background refreshes unless moving
+focus is intended.
+
+Choose one announcement strategy for each update. This region deliberately has no
+live-region role: a focused region and a nested live announcement can duplicate
+output. Take extra care when projecting `UiAlert`, which manages focus and uses
+`role="status"`/`aria-live`, or `UiPaginationSummary`, which uses `aria-live`. These
+components were not changed; avoid combining their announcements and focus behavior
+without checking the result with the target screen readers.
+
 ## Future accessibility audit
 
 Pending follow-up: audit existing controls, especially `UiButton`, for accessible names on icon-only controls, whether a visual tooltip is needed, separation of accessible names from supplementary information, and consistency across buttons, links, and other icon-only controls. This is a future task; this documentation does not claim those APIs already exist.

@@ -1,0 +1,15 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.ui-results-region {
+  min-width: 0;
+  scroll-margin-block: 1rem;
+}
+
+.ui-results-region:focus {
+  outline: 3px solid var(--bs-focus-ring-color, #0d6efd);
+  outline-offset: 3px;
+  border-radius: 0.125rem;
+}

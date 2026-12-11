@@ -23,6 +23,11 @@ export const routes: Routes = [
     redirectTo: '/navigation/ui-sidebar',
   },
   {
+    path: 'data',
+    pathMatch: 'full',
+    redirectTo: '/data/ui-filter-panel',
+  },
+  {
     path: 'feedback',
     pathMatch: 'full',
     redirectTo: '/feedback/ui-alert',
@@ -88,6 +93,12 @@ export const routes: Routes = [
     title: 'UiPagination | Component Lab',
     loadComponent: () =>
       import('./pages/navigation/ui-pagination-page').then(m => m.UiPaginationPage),
+  },
+  {
+    path: 'data/ui-filter-panel',
+    title: 'UiFilterPanel | Component Lab',
+    loadComponent: () =>
+      import('./pages/data/ui-filter-panel-page').then(m => m.UiFilterPanelPage),
   },
   {
     path: 'feedback/ui-alert',

@@ -1,0 +1,40 @@
+<section
+  class="ui-filter-panel"
+  [style.--ui-filter-panel-max-width]="maxWidth()"
+>
+  <h2 class="ui-filter-panel__heading">
+    <button
+      class="ui-filter-panel__toggle"
+      type="button"
+      [attr.aria-expanded]="expanded()"
+      [attr.aria-controls]="contentId"
+      (click)="expanded.update(value => !value)"
+    >
+      <span class="ui-filter-panel__title">{{ title() }}</span>
+
+      @if (activeFilterCountLabel(); as countLabel) {
+        <span class="ui-filter-panel__count">{{ countLabel }}</span>
+      }
+
+      <span
+        class="ui-filter-panel__chevron"
+        [class.ui-filter-panel__chevron--expanded]="expanded()"
+        aria-hidden="true"
+      ></span>
+    </button>
+  </h2>
+
+  <div
+    class="ui-filter-panel__content"
+    [id]="contentId"
+    [hidden]="!expanded()"
+  >
+    <div class="ui-filter-panel__fields">
+      <ng-content select=":not([uiFilterPanelActions])" />
+    </div>
+
+    <div class="ui-filter-panel__actions">
+      <ng-content select="[uiFilterPanelActions]" />
+    </div>
+  </div>
+</section>
