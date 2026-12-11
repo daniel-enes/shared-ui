@@ -501,8 +501,11 @@ formatters. `UiFilterPanel` now takes the already-localized
 
 The same rule applies to the remaining text-bearing APIs:
 
-- `UiAlert.dismissLabel`, `UiModal.ariaLabel`/`closeLabel`, and all `UiSidebar`
-  accessible control labels are required consumer-provided text.
+- `UiAlert.dismissLabel` and all `UiSidebar` accessible control labels are required
+  consumer-provided text. `UiModal` requires `closeLabel` and at least one non-empty
+  accessible name: `title` or `ariaLabel`. Its `ariaLabel` has no language default
+  and is only needed when the title is empty; opening without either name reports an
+  error and does not show the modal.
 - `UiConfirmDialogOptions` requires `title`, `message`, `confirmText`, and
   `cancelText`; the service does not provide confirmation copy.
 - `FormAlert` requires a localized `title` and `instructions`. `FormFile` requires

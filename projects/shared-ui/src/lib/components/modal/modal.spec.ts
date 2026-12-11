@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, ErrorHandler, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { vi } from 'vitest';
 import type {
@@ -308,6 +308,8 @@ describe('UiModal', () => {
 
   it('renders title, accessible attributes, and projected body and footer content', async () => {
     const { fixture, host, element } = await createFixture();
+    host.ariaLabel.set('');
+    fixture.detectChanges();
     const title = element.querySelector('.modal-title') as HTMLElement;
     const closeButton = element.querySelector('.btn-close') as HTMLButtonElement;
 
@@ -331,7 +333,7 @@ describe('UiModal', () => {
     fixture.destroy();
   });
 
-  it('omits the title when empty and uses the accessible fallback label', async () => {
+  it('uses ariaLabel as the accessible name when the title is empty', async () => {
     const { fixture, host, element } = await createFixture();
 
     host.title.set('');
@@ -341,9 +343,35 @@ describe('UiModal', () => {
     expect(element.getAttribute('aria-labelledby')).toBeNull();
     expect(element.getAttribute('aria-label')).toBe('Dialog label');
 
+    host.open.set(true);
+    fixture.detectChanges();
+    expect(lastModal().show).toHaveBeenCalledTimes(1);
+
     host.showFooter.set(false);
     fixture.detectChanges();
     expect(element.querySelector('.modal-footer .projected-footer')).toBeNull();
+
+    fixture.destroy();
+  });
+
+  it('reports an error and does not open when both accessible names are empty', async () => {
+    const { fixture, host } = await createFixture();
+    const handleError = vi
+      .spyOn(TestBed.inject(ErrorHandler), 'handleError')
+      .mockImplementation(() => {});
+
+    host.title.set('');
+    host.ariaLabel.set('');
+    host.open.set(true);
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    expect(handleError).toHaveBeenCalledWith(
+      expect.objectContaining({
+        message: 'UiModal requires a non-empty title or ariaLabel before it can be opened.',
+      }),
+    );
+    expect(lastModal().show).not.toHaveBeenCalled();
 
     fixture.destroy();
   });

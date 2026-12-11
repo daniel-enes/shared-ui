@@ -1,6 +1,7 @@
 import {
   afterNextRender,
   Component,
+  computed,
   DestroyRef,
   effect,
   ElementRef,
@@ -39,7 +40,7 @@ interface ModalConfiguration {
 export class UiModal implements OnInit {
   readonly open = model(false);
   readonly title = input('');
-  readonly ariaLabel = input.required<string>();
+  readonly ariaLabel = input('');
   readonly closeLabel = input.required<string>();
   readonly size = input<UiModalSize>();
   readonly centered = input(false);
@@ -54,6 +55,7 @@ export class UiModal implements OnInit {
 
   protected readonly titleId = inject(UniqueIdService).generate('modal-title');
   protected readonly animationEnabled = signal(true);
+  protected readonly hasTitle = computed(() => this.title().trim().length > 0);
 
   private readonly modalElement = viewChild<ElementRef<HTMLElement>>('modalElement');
   private element: HTMLElement | null = null;
@@ -101,6 +103,7 @@ export class UiModal implements OnInit {
       }
 
       if (shouldOpen) {
+        this.assertAccessibleName();
         modal.show();
       } else {
         modal.hide();
@@ -139,7 +142,16 @@ export class UiModal implements OnInit {
     this.createModal(this.readConfiguration());
 
     if (this.open()) {
+      this.assertAccessibleName();
       this.modal?.show();
+    }
+  }
+
+  private assertAccessibleName(): void {
+    if (!this.hasTitle() && !this.ariaLabel().trim()) {
+      throw new Error(
+        'UiModal requires a non-empty title or ariaLabel before it can be opened.',
+      );
     }
   }
 
