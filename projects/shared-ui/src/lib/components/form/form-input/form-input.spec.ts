@@ -15,6 +15,7 @@ import {
 import {
   ValidationMessageConfig
 } from '../../../forms/models/validation-message.model';
+import { UI_VALIDATION_MESSAGES } from '../../../forms/tokens/validation-message.token';
 
 import {
   FormInput
@@ -35,12 +36,17 @@ import {
       [messages]="messages()"
       [labelHidden]="labelHidden()"
       [inputId]="inputId()"
+      [formatCharacterCount]="formatCharacterCount()"
     />
   `
 })
 class TestHostComponent {
 
   messages = signal<ValidationMessageConfig>({});
+
+  formatCharacterCount = signal<
+    ((currentLength: number, maxLength: number) => string) | null
+  >((currentLength, maxLength) => `${currentLength} of ${maxLength} characters`);
 
   description = signal('Utilize pelo menos 8 caracteres.');
 
@@ -147,7 +153,17 @@ describe('FormInput', () => {
         TestHostComponent,
         PendingTestHostComponent,
         DuplicateFieldsHostComponent
-      ]
+      ],
+      providers: [{
+        provide: UI_VALIDATION_MESSAGES,
+        useValue: {
+          defaults: {
+            required: 'This field is required.',
+            minLength: 'The value is too short.'
+          },
+          fallback: 'The value is invalid.'
+        }
+      }]
     }).compileComponents();
   });
 
@@ -243,7 +259,7 @@ describe('FormInput', () => {
     expect(feedback).toBeTruthy();
 
     expect(feedback.textContent).toContain(
-      'Este campo é obrigatório.'
+      'This field is required.'
     );
 
     expect(input.getAttribute('aria-describedby')?.split(' '))
@@ -349,6 +365,19 @@ describe('FormInput', () => {
     expect(description).toBeFalsy();
     expect(describedBy).not.toContain(descriptionId);
     expect(counter).toBeTruthy();
+  });
+
+  it('should omit the character counter when no formatter is provided', () => {
+    const fixture = TestBed.createComponent(TestHostComponent);
+    fixture.componentInstance.formatCharacterCount.set(null);
+    fixture.detectChanges();
+
+    const input: HTMLInputElement = fixture.nativeElement.querySelector('input');
+    const counterId = `${input.id}-character-count`;
+    const describedBy = input.getAttribute('aria-describedby')?.split(' ') ?? [];
+
+    expect(fixture.nativeElement.ownerDocument.getElementById(counterId)).toBeFalsy();
+    expect(describedBy).not.toContain(counterId);
   });
 
   it('should display the description items list', () => {

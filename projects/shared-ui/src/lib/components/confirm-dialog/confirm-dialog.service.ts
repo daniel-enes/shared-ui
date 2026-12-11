@@ -2,10 +2,10 @@ import { computed, Injectable, signal } from '@angular/core';
 import type { UiButtonVariant } from '../button/button-variant.model';
 
 export interface UiConfirmDialogOptions {
-  title?: string;
+  title: string;
   message: string;
-  confirmText?: string;
-  cancelText?: string;
+  confirmText: string;
+  cancelText: string;
   confirmVariant?: UiButtonVariant;
 }
 
@@ -42,10 +42,10 @@ export class UiConfirmDialogService {
     return new Promise(resolve => {
       this.queue.push({
         data: {
-          title: options.title ?? 'Confirmar ação',
+          title: options.title,
           message: options.message,
-          confirmText: options.confirmText ?? 'Confirmar',
-          cancelText: options.cancelText ?? 'Cancelar',
+          confirmText: options.confirmText,
+          cancelText: options.cancelText,
           confirmVariant: options.confirmVariant ?? 'primary',
         },
         resolve,

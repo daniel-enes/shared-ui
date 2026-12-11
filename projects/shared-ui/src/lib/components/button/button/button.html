@@ -24,12 +24,11 @@
       aria-hidden="true"
     ></span>
 
-    <span
-      role="status"
-      aria-live="polite"
-    >
-      {{ loadingMessage() }}
-    </span>
+    @if (loadingMessage()) {
+      <span role="status" aria-live="polite">
+        {{ loadingMessage() }}
+      </span>
+    }
   } @else {
     @if (icon()) {
       <i

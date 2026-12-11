@@ -38,7 +38,13 @@ import type { UiPopoverPosition } from './popover.model';
       <ui-button icon="bi bi-info-circle" ariaLabel="Button details"
         uiPopover="Button popover" [(uiPopoverOpen)]="buttonOpen"
         [disabled]="buttonDisabled()" />
-      <ui-modal [(open)]="modalOpen" title="Modal" [animation]="false">
+      <ui-modal
+        [(open)]="modalOpen"
+        title="Modal"
+        ariaLabel="Modal"
+        closeLabel="Close modal"
+        [animation]="false"
+      >
         <button id="modal-trigger" type="button" [uiPopover]="interactive">Modal details</button>
       </ui-modal>
     </div>

@@ -27,6 +27,8 @@ import {
       (mobileOpenChange)="mobileOpen.set($event)"
       [mobileBreakpoint]="mobileBreakpoint()"
       [closeLabel]="closeLabel()"
+      [collapseLabel]="collapseLabel()"
+      [expandLabel]="expandLabel()"
       ariaLabel="Primary navigation"
       [expandedWidth]="expandedWidth()"
       [collapsedWidth]="collapsedWidth()"
@@ -45,11 +47,21 @@ import {
     </ui-sidebar>
     <ui-sidebar
       ariaLabel="Secondary navigation"
+      collapseLabel="Collapse navigation"
+      expandLabel="Expand navigation"
+      closeLabel="Close navigation"
       [mobileOpen]="secondaryMobileOpen()"
       (mobileOpenChange)="secondaryMobileOpen.set($event)"
       [showCollapseToggle]="false"
     />
-    <ui-sidebar id="custom-sidebar" ariaLabel="Custom navigation" [showCollapseToggle]="false" />
+    <ui-sidebar
+      id="custom-sidebar"
+      ariaLabel="Custom navigation"
+      collapseLabel="Collapse navigation"
+      expandLabel="Expand navigation"
+      closeLabel="Close navigation"
+      [showCollapseToggle]="false"
+    />
   `,
 })
 class TestHostComponent {
@@ -58,6 +70,8 @@ class TestHostComponent {
   readonly secondaryMobileOpen = signal(false);
   readonly mobileBreakpoint = signal(992);
   readonly closeLabel = signal('Fechar navegação');
+  readonly collapseLabel = signal('Recolher navegação');
+  readonly expandLabel = signal('Expandir navegação');
   readonly expandedWidth = signal('18rem');
   readonly collapsedWidth = signal('5rem');
   readonly items = Array.from({ length: 20 }, (_, index) => `Page ${index + 1}`);
@@ -71,6 +85,7 @@ class TestHostComponent {
       ariaLabel="Localized navigation"
       collapseLabel="Hide navigation"
       expandLabel="Show navigation"
+      closeLabel="Close navigation"
     />
   `,
 })

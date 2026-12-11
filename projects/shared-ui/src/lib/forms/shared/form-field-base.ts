@@ -41,7 +41,9 @@ export abstract class FormFieldBase<TValue> {
 
   messages = input<ValidationMessageConfig>({});
 
-  pendingMessage = input('Verificando informações...');
+  pendingMessage = input('');
+
+  returnToAlertLabel = input('');
 
   // State
   private readonly hasFocus = signal(false);
@@ -129,6 +131,7 @@ export abstract class FormFieldBase<TValue> {
   // Focus management
   readonly canReturnToAlert = computed(() => {
     return this.hasFocus() &&
+      this.returnToAlertLabel().trim() !== '' &&
       (this.formContext?.canReturnToAlert() ?? false);
   });
 
@@ -164,7 +167,7 @@ export abstract class FormFieldBase<TValue> {
       ids.push(this.feedbackId());
     }
 
-    if (this.isPending()) {
+    if (this.isPending() && this.pendingMessage()) {
       ids.push(this.pendingId());
     }
 

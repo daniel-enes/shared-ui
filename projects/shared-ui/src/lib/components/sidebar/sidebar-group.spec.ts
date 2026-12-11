@@ -26,6 +26,9 @@ import {
       [mobileOpen]="mobileOpen()"
       (mobileOpenChange)="mobileOpen.set($event)"
       ariaLabel="Primary navigation"
+      collapseLabel="Collapse navigation"
+      expandLabel="Expand navigation"
+      closeLabel="Close navigation"
     >
       <nav uiSidebarNavigation aria-label="Main menu">
         <ui-sidebar-group

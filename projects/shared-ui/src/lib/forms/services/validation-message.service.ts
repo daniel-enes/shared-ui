@@ -14,27 +14,6 @@ import {
 } from '../tokens/validation-message.token';
 
 
-const DEFAULT_VALIDATION_MESSAGES: Record<string, string> = {
-
-  required: 'Este campo é obrigatório.',
-
-  email: 'Informe um endereço de email válido.',
-
-  minLength: 'O valor informado é muito curto.',
-
-  maxLength: 'O valor informado é muito longo.',
-
-  min: 'O valor informado é inferior ao permitido.',
-
-  max: 'O valor informado é superior ao permitido.',
-
-  pattern: 'O formato informado é inválido.',
-
-  unknown: 'O valor informado é inválido.'
-
-};
-
-
 @Injectable({
   providedIn: 'root'
 })
@@ -79,19 +58,19 @@ export class ValidationMessageService {
 
       this.globalConfig?.defaults?.[error.kind],
 
-      DEFAULT_VALIDATION_MESSAGES[error.kind],
-
       config.fallback,
 
       this.globalConfig?.fallback,
 
-      DEFAULT_VALIDATION_MESSAGES['unknown']
-
     ];
 
-    const message = candidates.find(
-      candidate => candidate !== undefined
-    )!;
+    const message = candidates.find(candidate => candidate !== undefined);
+
+    if (message === undefined) {
+      throw new Error(
+        `No validation message configured for error kind "${error.kind}".`
+      );
+    }
 
     return typeof message === 'function'
       ? message(error)

@@ -44,7 +44,7 @@
     class="form-control"
   />
 
-  @if (isPending()) {
+  @if (isPending() && pendingMessage()) {
     <div
       [id]="pendingId()"
       class="form-text"
@@ -77,7 +77,7 @@
       class="form-datetime__summary-link"
       (click)="returnToAlert()">
 
-      Voltar ao resumo de erros
+      {{ returnToAlertLabel() }}
 
     </button>
   }

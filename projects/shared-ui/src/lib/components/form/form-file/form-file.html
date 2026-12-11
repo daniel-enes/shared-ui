@@ -37,9 +37,7 @@
 
   @if (fileName()) {
     <div class="form-file__selected">
-      <span>
-        Arquivo selecionado: {{ fileName() }}
-      </span>
+      <span>{{ fileName() }}</span>
 
       @if (!disabled()) {
         <button
@@ -47,7 +45,7 @@
           class="form-file__clear"
           (click)="clearSelection()"
         >
-          Remover arquivo
+          {{ clearLabel() }}
         </button>
       }
     </div>
@@ -62,7 +60,7 @@
     </div>
   }
 
-  @if (pending()) {
+  @if (pending() && pendingMessage()) {
     <div
       class="form-text"
       [id]="pendingId()"
@@ -78,7 +76,7 @@
       class="form-file__summary-link"
       (click)="returnToAlert()"
     >
-      Voltar ao resumo de erros
+      {{ returnToAlertLabel() }}
     </button>
   }
 </div>

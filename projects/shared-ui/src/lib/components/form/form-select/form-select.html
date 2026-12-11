@@ -42,9 +42,9 @@
     class="form-select"
   >
 
-    <option value="" disabled>
-      {{ placeholder() }}
-    </option>
+    @if (placeholder()) {
+      <option value="" disabled>{{ placeholder() }}</option>
+    }
 
     @for (option of options(); track option.value) {
       <option
@@ -58,7 +58,7 @@
 
   </select>
 
-  @if (isPending()) {
+  @if (isPending() && pendingMessage()) {
     <div
       [id]="pendingId()"
       class="form-text"
@@ -91,7 +91,7 @@
       class="form-select__summary-link"
       (click)="returnToAlert()">
 
-      Voltar ao resumo de erros
+      {{ returnToAlertLabel() }}
 
     </button>
   }

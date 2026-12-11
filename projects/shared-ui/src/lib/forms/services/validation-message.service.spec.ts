@@ -20,8 +20,9 @@ describe('ValidationMessageService', () => {
 
           useValue: {
             defaults: {
-              required: 'Preenchimento obrigatório.'
-            }
+              required: 'This field is required.'
+            },
+            fallback: 'The value is invalid.'
           }
         }
       ]
@@ -32,13 +33,13 @@ describe('ValidationMessageService', () => {
 
   });
 
-  it('should return the default required message', () => {
+  it('should use the configured default required message', () => {
 
     const message = service.resolve({
       kind: 'required'
     });
 
-    expect(message).toBe('Preenchimento obrigatório.');
+    expect(message).toBe('This field is required.');
 
   });
 
@@ -63,14 +64,26 @@ describe('ValidationMessageService', () => {
 
   });
 
-  it('should return the fallback for unknown errors', () => {
+  it('should return the configured fallback for unknown errors', () => {
 
     const message = service.resolve(
       { kind: 'someUnknownError' }
     );
 
-    expect(message).toBe('O valor informado é inválido.');
+    expect(message).toBe('The value is invalid.');
 
+  });
+
+  it('should throw when no localized message or fallback is configured', () => {
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({
+      providers: [ValidationMessageService]
+    });
+
+    const unconfiguredService = TestBed.inject(ValidationMessageService);
+
+    expect(() => unconfiguredService.resolve({ kind: 'required' }))
+      .toThrow('No validation message configured for error kind "required".');
   });
 
 });

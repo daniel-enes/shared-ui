@@ -11,7 +11,7 @@ import { FormSelect } from './form-select';
       [field]="testForm.country"
       label="País"
       [options]="options"
-      placeholder="Selecione um país"
+      [placeholder]="placeholder()"
     />
   `
 })
@@ -21,6 +21,8 @@ class TestHostComponent {
     { label: 'Finlândia', value: 'FI' },
     { label: 'Indonésia', value: 'ID' }
   ];
+
+  placeholder = signal('Select a country');
 
   model = signal({
     country: 'BR'
@@ -93,7 +95,15 @@ describe('FormSelect', () => {
       .find(option => option.value === '');
 
     expect(placeholder).toBeTruthy();
-    expect(placeholder!.textContent).toContain('Selecione um país');
+    expect(placeholder!.textContent).toContain('Select a country');
+  });
+
+  it('should omit the placeholder option when no text is provided', () => {
+    fixture.componentInstance.placeholder.set('');
+    fixture.detectChanges();
+
+    const select: HTMLSelectElement = fixture.nativeElement.querySelector('select');
+    expect(Array.from(select.options).some(option => option.value === '')).toBe(false);
   });
 
   it('should update the model when the user selects an option', async () => {

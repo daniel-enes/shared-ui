@@ -40,7 +40,10 @@ export class UiConfirmDialogPage {
 
   protected async confirmSimple(): Promise<void> {
     const confirmed = await this.confirmDialog.confirm({
+      title: 'Confirmar ação',
       message: 'Deseja continuar com esta ação?',
+      confirmText: 'Confirmar',
+      cancelText: 'Cancelar',
       confirmVariant: this.appearance.confirmVariant(),
     });
 
@@ -81,11 +84,15 @@ export class UiConfirmDialogPage {
     const first = this.confirmDialog.confirm({
       title: 'Primeira confirmação',
       message: 'Esta solicitação deve aparecer primeiro.',
+      confirmText: 'Confirmar',
+      cancelText: 'Cancelar',
       confirmVariant: this.appearance.confirmVariant(),
     });
     const second = this.confirmDialog.confirm({
       title: 'Segunda confirmação',
       message: 'Esta solicitação deve aguardar a primeira.',
+      confirmText: 'Confirmar',
+      cancelText: 'Cancelar',
       confirmVariant: this.appearance.confirmVariant(),
     });
 

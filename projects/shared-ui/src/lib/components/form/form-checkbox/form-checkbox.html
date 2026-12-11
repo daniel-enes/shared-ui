@@ -50,7 +50,7 @@
     </div>
   }
 
-  @if (isPending()) {
+  @if (isPending() && pendingMessage()) {
     <div
       class="form-text"
       [id]="pendingId()"
@@ -66,7 +66,7 @@
       class="form-checkbox__summary-link"
       (click)="returnToAlert()"
     >
-      Voltar ao resumo de erros
+      {{ returnToAlertLabel() }}
     </button>
   }
 </div>

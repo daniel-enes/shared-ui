@@ -5,8 +5,7 @@ import {
 } from '../models/validation-message.model';
 
 /**
- * Allows applications to override the default
- * validation messages provided by the library.
+ * Provides application-localized validation messages to the library.
  */
 export const UI_VALIDATION_MESSAGES =
   new InjectionToken<ValidationMessageConfig>(

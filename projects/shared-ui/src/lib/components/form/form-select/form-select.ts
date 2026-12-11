@@ -22,7 +22,7 @@ export class FormSelect extends FormFieldBase<string> {
 
   options = input.required<readonly FormSelectOption[]>();
 
-  placeholder = input('Selecione uma opção');
+  placeholder = input('');
 
   labelHidden = input(false);
 

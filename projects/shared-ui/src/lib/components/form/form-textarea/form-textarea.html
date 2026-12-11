@@ -45,7 +45,7 @@
     class="form-control"
   ></textarea>
 
-  @if (isPending()) {
+  @if (isPending() && pendingMessage()) {
     <div
       [id]="pendingId()"
       class="form-text"
@@ -83,7 +83,7 @@
           [id]="characterCountId()"
           class="form-text flex-shrink-0 text-end">
 
-          {{ currentLength() }} de {{ maxLength() }} caracteres
+          {{ characterCountText() }}
 
         </div>
       }
@@ -97,7 +97,7 @@
       class="form-textarea__summary-link"
       (click)="returnToAlert()"
     >
-      Voltar ao resumo de erros
+      {{ returnToAlertLabel() }}
     </button>
   }
 

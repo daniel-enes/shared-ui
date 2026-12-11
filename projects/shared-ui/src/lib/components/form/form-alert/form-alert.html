@@ -7,11 +7,11 @@
     tabindex="-1"
   >
     <h2 [id]="titleId()" class="alert-heading fs-6">
-      Não foi possível enviar o formulário.
+      {{ title() }}
     </h2>
 
     <p class="mb-2">
-      Verifique os seguintes problemas:
+      {{ instructions() }}
     </p>
 
     <ul class="mb-0">

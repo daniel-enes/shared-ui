@@ -57,6 +57,10 @@ export class FormAlert {
   );
 
   // Inputs
+  title = input.required<string>();
+
+  instructions = input.required<string>();
+
   form = input.required<FieldTree<unknown>>();
 
   messages = input<ValidationMessageConfig>({});

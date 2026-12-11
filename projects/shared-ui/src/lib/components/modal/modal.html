@@ -6,7 +6,7 @@
   role="dialog"
   aria-hidden="true"
   [attr.aria-labelledby]="title() ? titleId : null"
-  [attr.aria-label]="title() ? null : ariaLabel() || 'Diálogo'"
+  [attr.aria-label]="title() ? null : ariaLabel()"
 >
   <div
     class="modal-dialog"

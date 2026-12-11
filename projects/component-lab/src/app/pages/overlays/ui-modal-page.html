@@ -18,6 +18,8 @@
         [open]="basicOpen()"
         (openChange)="basicOpen.set($event)"
         title="Detalhes"
+        ariaLabel="Detalhes"
+        closeLabel="Fechar diálogo"
       >
         <p>Conteúdo do modal projetado pelo Angular.</p>
 
@@ -47,6 +49,8 @@
         (openChange)="sizeOpen.set($event)"
         [size]="selectedSize()"
         title="Variação de tamanho"
+        ariaLabel="Variação de tamanho"
+        closeLabel="Fechar diálogo"
       >
         <p>O tamanho selecionado usa as classes oficiais de diálogo do Bootstrap.</p>
         <div modal-footer>
@@ -80,6 +84,8 @@
         [centered]="centered()"
         [scrollable]="scrollable()"
         title="Centralização e rolagem"
+        ariaLabel="Centralização e rolagem"
+        closeLabel="Fechar diálogo"
       >
         <p>Ative a rolagem interna para manter o cabeçalho e o rodapé visíveis.</p>
         @for (line of scrollContent; track line) {
@@ -110,6 +116,8 @@
         (openChange)="fullscreenOpen.set($event)"
         [fullscreen]="fullscreen()"
         title="Fullscreen responsivo"
+        ariaLabel="Fullscreen responsivo"
+        closeLabel="Fechar diálogo"
       >
         <p>O modo selecionado acompanha o breakpoint atual da janela.</p>
         <div modal-footer>
@@ -177,6 +185,8 @@
         [backdrop]="backdrop()"
         [keyboard]="keyboard()"
         title="Backdrop e teclado"
+        ariaLabel="Backdrop e teclado"
+        closeLabel="Fechar diálogo"
       >
         <p>Teste o fechamento pelo backdrop, por Escape e pelos botões do modal.</p>
         <div modal-footer>
@@ -214,6 +224,8 @@
         (openChange)="animationOpen.set($event)"
         [animation]="animation()"
         title="Animação"
+        ariaLabel="Animação"
+        closeLabel="Fechar diálogo"
       >
         <p>A animação utiliza a classe fade do Bootstrap.</p>
         <div modal-footer>

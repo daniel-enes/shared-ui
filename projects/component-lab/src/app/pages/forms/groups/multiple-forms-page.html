@@ -15,7 +15,11 @@
             (submit)="onSubmit($event, firstForm, firstSubmitted, firstContext)"
             novalidate
           >
-            <ui-form-alert [form]="firstForm" />
+            <ui-form-alert
+              [form]="firstForm"
+              title="Não foi possível enviar o primeiro formulário."
+              instructions="Verifique os seguintes problemas:"
+            />
             <ui-form-input
               [field]="firstForm.username"
               inputId="first-username"
@@ -23,6 +27,8 @@
               placeholder="Informe seu username"
               description="Utilize pelo menos 8 caracteres."
               fieldName="username"
+              pendingMessage="Verificando informações..."
+              returnToAlertLabel="Voltar ao resumo de erros"
             />
             <ui-form-input
               [field]="firstForm.email"
@@ -31,6 +37,7 @@
               type="email"
               placeholder="Informe seu email"
               fieldName="email"
+              returnToAlertLabel="Voltar ao resumo de erros"
             />
             <button
               type="submit"
@@ -60,7 +67,11 @@
             (submit)="onSubmit($event, secondForm, secondSubmitted, secondContext)"
             novalidate
           >
-            <ui-form-alert [form]="secondForm" />
+            <ui-form-alert
+              [form]="secondForm"
+              title="Não foi possível enviar o segundo formulário."
+              instructions="Verifique os seguintes problemas:"
+            />
             <ui-form-input
               [field]="secondForm.username"
               inputId="second-username"
@@ -68,6 +79,8 @@
               placeholder="Informe seu username"
               description="Utilize pelo menos 8 caracteres."
               fieldName="username"
+              pendingMessage="Verificando informações..."
+              returnToAlertLabel="Voltar ao resumo de erros"
             />
             <ui-form-input
               [field]="secondForm.email"
@@ -76,6 +89,7 @@
               type="email"
               placeholder="Informe seu email"
               fieldName="email"
+              returnToAlertLabel="Voltar ao resumo de erros"
             />
             <button
               type="submit"

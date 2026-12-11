@@ -14,6 +14,8 @@ interface FormTextareaModel {
 })
 export class FormTextareaPage {
   protected readonly model = signal<FormTextareaModel>({ description: '' });
+  protected readonly formatCharacterCount = (currentLength: number, maxLength: number) =>
+    `${currentLength} de ${maxLength} caracteres`;
 
   protected readonly descriptionForm = form(this.model, path => {
     required(path.description);

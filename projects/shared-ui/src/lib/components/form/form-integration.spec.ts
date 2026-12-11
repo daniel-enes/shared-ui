@@ -19,6 +19,7 @@ import {
   FormAlert,
   FormContextDirective
 } from 'shared-ui';
+import { UI_VALIDATION_MESSAGES } from '../../forms/tokens/validation-message.token';
 
 @Component({
   standalone: true,
@@ -37,12 +38,15 @@ import {
 
       <ui-form-alert
         [form]="registerForm"
+        title="Form submission failed."
+        instructions="Review these issues:"
       />
 
       <ui-form-input
         [field]="registerForm.username"
         label="Username"
         fieldName="username"
+        returnToAlertLabel="Back to error summary"
       />
 
       <button type="submit">
@@ -117,12 +121,15 @@ interface RegisterModel {
 
       <ui-form-alert
         [form]="firstForm"
+        title="First form errors"
+        instructions="Review these issues:"
       />
 
       <ui-form-input
         [field]="firstForm.username"
         label="Primeiro username"
         fieldName="username"
+        returnToAlertLabel="Back to error summary"
       />
 
       <button type="submit">Enviar primeiro</button>
@@ -145,12 +152,15 @@ interface RegisterModel {
 
       <ui-form-alert
         [form]="secondForm"
+        title="Second form errors"
+        instructions="Review these issues:"
       />
 
       <ui-form-input
         [field]="secondForm.username"
         label="Segundo username"
         fieldName="username"
+        returnToAlertLabel="Back to error summary"
       />
 
       <button type="submit">Enviar segundo</button>
@@ -214,7 +224,17 @@ describe('Form integration', () => {
 
     beforeEach(async () => {
         await TestBed.configureTestingModule({
-            imports: [TestHostComponent]
+            imports: [TestHostComponent],
+            providers: [{
+                provide: UI_VALIDATION_MESSAGES,
+                useValue: {
+                    defaults: {
+                        required: 'This field is required.',
+                        minLength: 'The value is too short.'
+                    },
+                    fallback: 'The value is invalid.'
+                }
+            }]
         }).compileComponents();
 
     });
@@ -411,7 +431,17 @@ describe('Multiple forms integration', () => {
   beforeEach(async () => {
 
     await TestBed.configureTestingModule({
-      imports: [MultipleFormsHostComponent]
+      imports: [MultipleFormsHostComponent],
+      providers: [{
+        provide: UI_VALIDATION_MESSAGES,
+        useValue: {
+          defaults: {
+            required: 'This field is required.',
+            minLength: 'The value is too short.'
+          },
+          fallback: 'The value is invalid.'
+        }
+      }]
     }).compileComponents();
 
   });

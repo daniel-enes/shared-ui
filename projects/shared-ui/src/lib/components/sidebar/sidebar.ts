@@ -55,9 +55,9 @@ export class UiSidebar implements OnDestroy {
   readonly ariaLabel = input.required<string>();
   readonly expandedWidth = input('16rem');
   readonly collapsedWidth = input('4.5rem');
-  readonly collapseLabel = input('Recolher navegação');
-  readonly expandLabel = input('Expandir navegação');
-  readonly closeLabel = input('Fechar navegação');
+  readonly collapseLabel = input.required<string>();
+  readonly expandLabel = input.required<string>();
+  readonly closeLabel = input.required<string>();
   readonly mobileBreakpoint = input(992);
   readonly showCollapseToggle = input(true);
 

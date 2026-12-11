@@ -44,7 +44,7 @@ class TestHostComponent {
 
   loading = signal(false);
 
-  loadingMessage = signal('Carregando...');
+  loadingMessage = signal('Loading...');
 
   disabled = signal(false);
 
@@ -254,7 +254,7 @@ describe('UiButton', () => {
     const { fixture, button } = createFixture();
 
     fixture.componentInstance.loading.set(true);
-    fixture.componentInstance.loadingMessage.set('Enviando...');
+    fixture.componentInstance.loadingMessage.set('Sending...');
     fixture.detectChanges();
 
     const status = button.querySelector('[role="status"]');
@@ -263,11 +263,22 @@ describe('UiButton', () => {
     expect(button.getAttribute('aria-busy')).toBe('true');
     expect(status).toBeTruthy();
     expect(status!.getAttribute('aria-live')).toBe('polite');
-    expect(status!.textContent).toContain('Enviando...');
+    expect(status!.textContent).toContain('Sending...');
 
     const spinner = button.querySelector('.spinner-border');
     expect(spinner).toBeTruthy();
     expect(spinner!.getAttribute('aria-hidden')).toBe('true');
+  });
+
+  it('should not render a loading announcement when no message is provided', () => {
+    const { fixture, button } = createFixture();
+
+    fixture.componentInstance.loading.set(true);
+    fixture.componentInstance.loadingMessage.set('');
+    fixture.detectChanges();
+
+    expect(button.getAttribute('aria-busy')).toBe('true');
+    expect(button.querySelector('[role="status"]')).toBeFalsy();
   });
 
   it('should hide the icon and text while loading', () => {

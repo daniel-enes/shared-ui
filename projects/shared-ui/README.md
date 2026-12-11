@@ -499,14 +499,54 @@ template content), `UiResultsRegion` (required `label`), and pagination labels a
 formatters. `UiFilterPanel` now takes the already-localized
 `activeFilterCountLabel`; its consumer decides singular and plural forms.
 
-The audit also found existing Portuguese defaults that consumers can override:
-`UiButton.loadingMessage`, `UiAlert.dismissLabel`, `UiModal.ariaLabel`/`closeLabel`,
-`UiSidebar` control labels, `FormSelect.placeholder`, field pending messages,
-`UiConfirmDialogOptions` labels, and the `UI_VALIDATION_MESSAGES` configuration.
-Some legacy text is still fixed in `FormAlert`, `FormFile`, and form-field templates
-(including character-count and return-to-error-summary text). Those APIs remain
-follow-up internationalization work; avoid introducing additional fixed-language
-text in new or changed public components.
+The same rule applies to the remaining text-bearing APIs:
+
+- `UiAlert.dismissLabel`, `UiModal.ariaLabel`/`closeLabel`, and all `UiSidebar`
+  accessible control labels are required consumer-provided text.
+- `UiConfirmDialogOptions` requires `title`, `message`, `confirmText`, and
+  `cancelText`; the service does not provide confirmation copy.
+- `FormAlert` requires a localized `title` and `instructions`. `FormFile` requires
+  `clearLabel`; the selected file is shown by its consumer-provided filename.
+- `FormSelect.placeholder`, field `pendingMessage`, and `returnToAlertLabel` are
+  optional and have no language-specific defaults. The placeholder, pending status,
+  or return link is omitted when its text is empty.
+- `FormInput` and `FormTextarea` accept `formatCharacterCount(current, maximum)`.
+  The counter is omitted unless a formatter is provided, so the consumer controls
+  both wording and pluralization.
+- `UiButton.loadingMessage` is optional. While loading, the spinner and `aria-busy`
+  remain; a status announcement is rendered only when localized text is provided.
+
+Validation messages are supplied by the consumer through `UI_VALIDATION_MESSAGES`
+or a component's `messages` input. The library intentionally has no language
+fallback. Configure a message for each validation kind that can be shown, and a
+localized `fallback` for other kinds:
+
+```ts
+import { UI_VALIDATION_MESSAGES } from 'shared-ui';
+import type { ValidationMessageConfig } from 'shared-ui';
+
+const validationMessages: ValidationMessageConfig = {
+  defaults: {
+    required: 'This field is required.',
+    email: 'Enter a valid email address.',
+  },
+  fallback: 'The value is invalid.',
+};
+
+providers: [
+  { provide: UI_VALIDATION_MESSAGES, useValue: validationMessages },
+];
+```
+
+If no local or global message matches a displayed validation error, the message
+service throws an explicit configuration error instead of presenting text in an
+implicit language. Component Lab configures Portuguese messages explicitly as a
+consumer would.
+
+When adding a public component, keep all visible and accessible text configurable
+or projected, keep required accessible names non-optional, and avoid embedding
+pluralization rules. Do not add a shared translation service or an i18n package
+dependency.
 
 ## Future accessibility audit
 

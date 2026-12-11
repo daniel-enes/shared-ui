@@ -51,7 +51,7 @@ export class UiButton {
 
   readonly loading = input(false);
 
-  readonly loadingMessage = input('Carregando...');
+  readonly loadingMessage = input('');
 
   readonly disabled = input(false);
 

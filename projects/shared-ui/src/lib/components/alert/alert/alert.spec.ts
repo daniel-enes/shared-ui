@@ -30,7 +30,7 @@ class TestHostComponent {
 
   dismissible = signal(false);
 
-  dismissLabel = signal('Fechar');
+  dismissLabel = signal('Close');
 
   dismisses = signal(0);
 
@@ -161,7 +161,7 @@ describe('UiAlert', () => {
     const close = element.querySelector('.btn-close');
 
     expect(close).toBeTruthy();
-    expect(close!.getAttribute('aria-label')).toBe('Fechar');
+    expect(close!.getAttribute('aria-label')).toBe('Close');
   });
 
   it('should emit dismissed when the close button is clicked', () => {
@@ -296,7 +296,7 @@ describe('UiAlert', () => {
   it('should use dismissLabel as the accessible name of the close button', () => {
     const fixture = TestBed.createComponent(TestHostComponent);
 
-    fixture.componentInstance.dismissLabel.set('Fechar alerta');
+    fixture.componentInstance.dismissLabel.set('Dismiss alert');
     fixture.componentInstance.dismissible.set(true);
     fixture.componentInstance.visible.set(true);
     fixture.detectChanges();
@@ -305,7 +305,7 @@ describe('UiAlert', () => {
       fixture.nativeElement.querySelector('.btn-close');
 
     expect(close).toBeTruthy();
-    expect(close!.getAttribute('aria-label')).toBe('Fechar alerta');
+    expect(close!.getAttribute('aria-label')).toBe('Dismiss alert');
   });
 
   it('should render the variant icon as decorative', () => {

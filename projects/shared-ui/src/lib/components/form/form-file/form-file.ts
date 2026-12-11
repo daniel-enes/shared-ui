@@ -60,7 +60,9 @@ export class FormFile implements FormValueControl<File | null> {
   readonly inputId = input<string | undefined>(undefined);
   readonly fieldName = input<string | undefined>(undefined);
   readonly messages = input<ValidationMessageConfig>({});
-  readonly pendingMessage = input('Verificando arquivo...');
+  readonly pendingMessage = input('');
+  readonly clearLabel = input.required<string>();
+  readonly returnToAlertLabel = input('');
 
   private readonly hasFocus = signal(false);
 
@@ -129,6 +131,7 @@ export class FormFile implements FormValueControl<File | null> {
 
   readonly canReturnToAlert = computed(
     () => this.hasFocus() &&
+      !!this.returnToAlertLabel().trim() &&
       (this.formContext?.canReturnToAlert() ?? false)
   );
 
@@ -143,7 +146,7 @@ export class FormFile implements FormValueControl<File | null> {
       ids.push(this.feedbackId());
     }
 
-    if (this.pending()) {
+    if (this.pending() && this.pendingMessage()) {
       ids.push(this.pendingId());
     }
 

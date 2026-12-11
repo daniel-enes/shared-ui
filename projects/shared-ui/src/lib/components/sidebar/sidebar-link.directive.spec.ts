@@ -10,7 +10,13 @@ import {
   standalone: true,
   imports: [UiSidebar, UiSidebarLink, UiSidebarNavigation],
   template: `
-    <ui-sidebar [collapsed]="collapsed()" ariaLabel="Primary navigation">
+    <ui-sidebar
+      [collapsed]="collapsed()"
+      ariaLabel="Primary navigation"
+      collapseLabel="Collapse navigation"
+      expandLabel="Expand navigation"
+      closeLabel="Close navigation"
+    >
       <nav uiSidebarNavigation aria-label="Main menu">
         <a
           uiSidebarLink

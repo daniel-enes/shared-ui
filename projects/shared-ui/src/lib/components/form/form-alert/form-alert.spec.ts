@@ -19,6 +19,7 @@ import {
 } from 'shared-ui';
 
 import { By } from '@angular/platform-browser';
+import { UI_VALIDATION_MESSAGES } from '../../../forms/tokens/validation-message.token';
 
 
 @Component({
@@ -37,6 +38,8 @@ import { By } from '@angular/platform-browser';
       <ui-form-alert
         [form]="registerForm"
         [messages]="messages()"
+        title="Form submission failed."
+        instructions="Review these issues:"
       />
 
       <ui-form-input
@@ -83,6 +86,8 @@ class TestHostComponent {
       <ui-form-alert
         [form]="registerForm"
         [messages]="messages"
+        title="Form submission failed."
+        instructions="Review these issues:"
       />
 
       <button
@@ -135,11 +140,19 @@ function requestAlert(fixture: {
   imports: [FormAlert, FormContextDirective],
   template: `
     <form uiFormContext>
-      <ui-form-alert [form]="firstForm" />
+      <ui-form-alert
+        [form]="firstForm"
+        title="First form errors"
+        instructions="Review these issues:"
+      />
     </form>
 
     <form uiFormContext>
-      <ui-form-alert [form]="secondForm" />
+      <ui-form-alert
+        [form]="secondForm"
+        title="Second form errors"
+        instructions="Review these issues:"
+      />
     </form>
   `
 })
@@ -168,7 +181,17 @@ describe('FormAlert', () => {
         TestHostComponent, 
         FormLevelErrorHostComponent, 
         DuplicateAlertsHostComponent
-      ]
+      ],
+      providers: [{
+        provide: UI_VALIDATION_MESSAGES,
+        useValue: {
+          defaults: {
+            required: 'This field is required.',
+            minLength: 'The value is too short.'
+          },
+          fallback: 'The value is invalid.'
+        }
+      }]
     }).compileComponents();
 
   });
@@ -226,9 +249,21 @@ describe('FormAlert', () => {
     expect(alert).toBeTruthy();
 
     expect(alert.textContent).toContain(
-      'Este campo é obrigatório.'
+      'This field is required.'
     );
 
+  });
+
+  it('should render the consumer-provided title and instructions', () => {
+    const fixture = TestBed.createComponent(TestHostComponent);
+    fixture.detectChanges();
+    requestAlert(fixture);
+
+    const alert: HTMLElement = fixture.nativeElement.querySelector('.form-alert');
+
+    expect(alert.querySelector('h2')?.textContent).toContain('Form submission failed.');
+    expect(alert.querySelector('p')?.textContent).toContain('Review these issues:');
+    expect(alert.textContent).not.toContain('Não foi possível enviar o formulário.');
   });
 
   it('should use the field-specific message in the error summary', () => {

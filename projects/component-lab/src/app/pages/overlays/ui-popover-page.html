@@ -81,7 +81,12 @@
         <p>Abra o modal, depois o popover, e passe o ponteiro pelo outro botão.</p>
         <ui-button text="Abrir modal" (clicked)="modalOpen.set(true)" />
       </div>
-      <ui-modal [(open)]="modalOpen" title="Popover sobre UiModal">
+      <ui-modal
+        [(open)]="modalOpen"
+        title="Popover sobre UiModal"
+        ariaLabel="Popover sobre UiModal"
+        closeLabel="Fechar diálogo"
+      >
         <ng-template #modalContent>
           <p>Este conteúdo interativo permanece dentro do contexto de foco do modal.</p>
           <button type="button" class="btn btn-sm btn-primary"

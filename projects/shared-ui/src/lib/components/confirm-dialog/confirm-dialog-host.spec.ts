@@ -126,7 +126,9 @@ describe('UiConfirmDialogHost', () => {
   });
 
   it('resolves false when the modal X button is used', async () => {
-    const result = service.confirm({ message: 'Continue?' });
+    const result = service.confirm({
+      title: 'Confirm action', message: 'Continue?', confirmText: 'Confirm', cancelText: 'Cancel'
+    });
     await renderConfirmationModal();
 
     const modalElement = getModalElement();
@@ -142,7 +144,9 @@ describe('UiConfirmDialogHost', () => {
   });
 
   it.each(['backdrop', 'Escape'])('resolves false when closed by %s', async () => {
-    const result = service.confirm({ message: 'Continue?' });
+    const result = service.confirm({
+      title: 'Confirm action', message: 'Continue?', confirmText: 'Confirm', cancelText: 'Cancel'
+    });
     await renderConfirmationModal();
 
     dispatchBootstrapEvent(getModalElement(), 'hidden.bs.modal');
@@ -153,8 +157,12 @@ describe('UiConfirmDialogHost', () => {
   });
 
   it('does not replace the active dialog until it is hidden, then shows the queued request', async () => {
-    const first = service.confirm({ title: 'First', message: 'First request' });
-    const second = service.confirm({ title: 'Second', message: 'Second request' });
+    const first = service.confirm({
+      title: 'First', message: 'First request', confirmText: 'Confirm', cancelText: 'Cancel'
+    });
+    const second = service.confirm({
+      title: 'Second', message: 'Second request', confirmText: 'Confirm', cancelText: 'Cancel'
+    });
     await renderConfirmationModal();
 
     const firstElement = getModalElement();
@@ -181,8 +189,12 @@ describe('UiConfirmDialogHost', () => {
   });
 
   it('resolves active and queued requests as false when the host is destroyed', async () => {
-    const active = service.confirm({ message: 'Active request' });
-    const queued = service.confirm({ message: 'Queued request' });
+    const active = service.confirm({
+      title: 'Active request', message: 'Active request', confirmText: 'Confirm', cancelText: 'Cancel'
+    });
+    const queued = service.confirm({
+      title: 'Queued request', message: 'Queued request', confirmText: 'Confirm', cancelText: 'Cancel'
+    });
 
     fixture.destroy();
 

@@ -1,12 +1,16 @@
 import {
   computed,
-  Directive
+  Directive,
+  input
 } from '@angular/core';
 
 import { FormFieldBase } from './form-field-base';
 
 @Directive()
 export abstract class FormTextFieldBase extends FormFieldBase<string> {
+  readonly formatCharacterCount =
+    input<((currentLength: number, maxLength: number) => string) | null>(null);
+
 
   readonly maxLength = computed(
     () => this.fieldState().maxLength?.() ?? null
@@ -20,8 +24,17 @@ export abstract class FormTextFieldBase extends FormFieldBase<string> {
     () => `${this.resolvedInputId()}-character-count`
   );
 
+  readonly characterCountText = computed(() => {
+    const maximum = this.maxLength();
+    const formatter = this.formatCharacterCount();
+
+    return maximum === null || !formatter
+      ? null
+      : formatter(this.currentLength(), maximum);
+  });
+
   readonly showCharacterCount = computed(
-    () => this.maxLength() !== null
+    () => this.characterCountText() !== null
   );
 
   readonly describedByWithCharacterCount = computed(() => {

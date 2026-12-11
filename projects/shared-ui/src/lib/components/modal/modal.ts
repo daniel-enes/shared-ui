@@ -39,8 +39,8 @@ interface ModalConfiguration {
 export class UiModal implements OnInit {
   readonly open = model(false);
   readonly title = input('');
-  readonly ariaLabel = input('Diálogo');
-  readonly closeLabel = input('Fechar');
+  readonly ariaLabel = input.required<string>();
+  readonly closeLabel = input.required<string>();
   readonly size = input<UiModalSize>();
   readonly centered = input(false);
   readonly scrollable = input(false);

@@ -2,6 +2,8 @@
   <ui-modal
     [open]="open()"
     [title]="request.title"
+    [ariaLabel]="request.title"
+    [closeLabel]="request.cancelText"
     (openChange)="onOpenChange($event)"
   >
     <p>{{ request.message }}</p>

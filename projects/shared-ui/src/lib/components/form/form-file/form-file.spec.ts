@@ -12,6 +12,7 @@ import { FormFile } from './form-file';
       [formField]="testForm.attachment"
       label="Documento"
       accept=".pdf"
+      clearLabel="Remover arquivo"
     />
   `
 })
@@ -98,6 +99,25 @@ describe('FormFile', () => {
     expect(selectedFile).toBeInstanceOf(File);
     expect(selectedFile?.name).toBe('documento.pdf');
     expect(selectedFile?.type).toBe('application/pdf');
+  });
+
+  it('should use the consumer-provided file removal label', async () => {
+    const input: HTMLInputElement =
+      fixture.nativeElement.querySelector('input[type="file"]');
+    const file = new File(['test'], 'document.pdf', { type: 'application/pdf' });
+
+    Object.defineProperty(input, 'files', {
+      value: createFileList(file),
+      configurable: true
+    });
+    input.dispatchEvent(new Event('change', { bubbles: true }));
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const removeButton: HTMLButtonElement =
+      fixture.nativeElement.querySelector('.form-file__clear');
+
+    expect(removeButton.textContent).toContain('Remover arquivo');
   });
 
   it('should display the selected file name', async () => {

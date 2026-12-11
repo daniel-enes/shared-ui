@@ -74,6 +74,8 @@ interface RegistrationModel {
 export class RegistrationFormPage {
   protected readonly messages = REGISTRATION_FORM_MESSAGES;
   protected readonly registered = signal(false);
+  protected readonly formatCharacterCount = (currentLength: number, maxLength: number) =>
+    `${currentLength} de ${maxLength} caracteres`;
 
   protected readonly model = signal<RegistrationModel>({
     name: '',

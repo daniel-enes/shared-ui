@@ -12,7 +12,11 @@
         (submit)="onSubmit($event, formContext)"
         novalidate
       >
-        <ui-form-alert [form]="contactForm" />
+        <ui-form-alert
+          [form]="contactForm"
+          title="Não foi possível enviar o formulário."
+          instructions="Verifique os seguintes problemas:"
+        />
 
         <ui-form-input
           [field]="contactForm.name"
@@ -20,6 +24,8 @@
           placeholder="Seu nome"
           description="Informe pelo menos três caracteres."
           fieldName="name"
+          pendingMessage="Verificando informações..."
+          returnToAlertLabel="Voltar ao resumo de erros"
         />
 
         <ui-form-input
@@ -28,6 +34,7 @@
           type="email"
           placeholder="nome@exemplo.com"
           fieldName="email"
+          returnToAlertLabel="Voltar ao resumo de erros"
         />
 
         <button type="submit" class="btn btn-primary">Validar formulário</button>

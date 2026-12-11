@@ -14,6 +14,8 @@ interface FormInputModel {
 })
 export class FormInputPage {
   protected readonly model = signal<FormInputModel>({ username: '' });
+  protected readonly formatCharacterCount = (currentLength: number, maxLength: number) =>
+    `${currentLength} de ${maxLength} caracteres`;
 
   protected readonly usernameForm = form(this.model, path => {
     required(path.username);

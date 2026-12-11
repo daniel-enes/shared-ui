@@ -3,6 +3,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { form, maxLength, required } from '@angular/forms/signals';
 
 import { FormTextarea } from './form-textarea';
+import { UI_VALIDATION_MESSAGES } from '../../../forms/tokens/validation-message.token';
 
 @Component({
   imports: [FormTextarea],
@@ -14,6 +15,7 @@ import { FormTextarea } from './form-textarea';
       [description]="description()"
       [descriptionItems]="descriptionItems()"
       [rows]="4"
+      [formatCharacterCount]="formatCharacterCount()"
     />
   `
 })
@@ -21,6 +23,10 @@ class TestHostComponent {
   description = signal('Informe uma descrição detalhada.');
 
   descriptionItems = signal<readonly string[]>([]);
+
+  formatCharacterCount = signal<
+    ((currentLength: number, maxLength: number) => string) | null
+  >((currentLength, maxLength) => `${currentLength} of ${maxLength} characters`);
 
   model = signal({
     description: ''
@@ -37,7 +43,16 @@ describe('FormTextarea', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [TestHostComponent]
+      imports: [TestHostComponent],
+      providers: [{
+        provide: UI_VALIDATION_MESSAGES,
+        useValue: {
+          defaults: {
+            required: 'This field is required.'
+          },
+          fallback: 'The value is invalid.'
+        }
+      }]
     }).compileComponents();
 
     fixture = TestBed.createComponent(TestHostComponent);
@@ -317,7 +332,7 @@ describe('FormTextarea', () => {
     expect(feedback).toBeTruthy();
 
     expect(feedback.textContent)
-      .toContain('Este campo é obrigatório.');
+      .toContain('This field is required.');
 
     expect(textarea.getAttribute('aria-invalid')).toBe('true');
 

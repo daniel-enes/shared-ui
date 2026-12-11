@@ -50,7 +50,7 @@ export class UiAlert {
 
   readonly dismissible = input(false);
 
-  readonly dismissLabel = input('Fechar');
+  readonly dismissLabel = input.required<string>();
 
   // Outputs
   readonly dismissed = output<void>();
