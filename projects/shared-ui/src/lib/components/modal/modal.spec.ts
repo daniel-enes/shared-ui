@@ -1,4 +1,4 @@
-import { Component, ErrorHandler, signal } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { vi } from 'vitest';
 import type {
@@ -354,23 +354,16 @@ describe('UiModal', () => {
     fixture.destroy();
   });
 
-  it('reports an error and does not open when both accessible names are empty', async () => {
+  it('throws an error and does not open when both accessible names are empty', async () => {
     const { fixture, host } = await createFixture();
-    const handleError = vi
-      .spyOn(TestBed.inject(ErrorHandler), 'handleError')
-      .mockImplementation(() => {});
 
     host.title.set('');
     host.ariaLabel.set('');
     host.open.set(true);
-    fixture.detectChanges();
-    await fixture.whenStable();
-
-    expect(handleError).toHaveBeenCalledWith(
-      expect.objectContaining({
-        message: 'UiModal requires a non-empty title or ariaLabel before it can be opened.',
-      }),
+    expect(() => fixture.detectChanges()).toThrowError(
+      'UiModal requires a non-empty title or ariaLabel before it can be opened.',
     );
+
     expect(lastModal().show).not.toHaveBeenCalled();
 
     fixture.destroy();

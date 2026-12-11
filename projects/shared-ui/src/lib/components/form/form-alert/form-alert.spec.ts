@@ -19,7 +19,7 @@ import {
 } from 'shared-ui';
 
 import { By } from '@angular/platform-browser';
-import { UI_VALIDATION_MESSAGES } from '../../../forms/tokens/validation-message.token';
+import { validationMessageTestProvider } from '../../../../../test-support/validation-message-provider';
 
 
 @Component({
@@ -182,16 +182,7 @@ describe('FormAlert', () => {
         FormLevelErrorHostComponent, 
         DuplicateAlertsHostComponent
       ],
-      providers: [{
-        provide: UI_VALIDATION_MESSAGES,
-        useValue: {
-          defaults: {
-            required: 'This field is required.',
-            minLength: 'The value is too short.'
-          },
-          fallback: 'The value is invalid.'
-        }
-      }]
+      providers: [validationMessageTestProvider]
     }).compileComponents();
 
   });

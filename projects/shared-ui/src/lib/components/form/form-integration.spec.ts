@@ -19,7 +19,7 @@ import {
   FormAlert,
   FormContextDirective
 } from 'shared-ui';
-import { UI_VALIDATION_MESSAGES } from '../../forms/tokens/validation-message.token';
+import { validationMessageTestProvider } from '../../../../test-support/validation-message-provider';
 
 @Component({
   standalone: true,
@@ -225,16 +225,7 @@ describe('Form integration', () => {
     beforeEach(async () => {
         await TestBed.configureTestingModule({
             imports: [TestHostComponent],
-            providers: [{
-                provide: UI_VALIDATION_MESSAGES,
-                useValue: {
-                    defaults: {
-                        required: 'This field is required.',
-                        minLength: 'The value is too short.'
-                    },
-                    fallback: 'The value is invalid.'
-                }
-            }]
+            providers: [validationMessageTestProvider]
         }).compileComponents();
 
     });
@@ -432,16 +423,7 @@ describe('Multiple forms integration', () => {
 
     await TestBed.configureTestingModule({
       imports: [MultipleFormsHostComponent],
-      providers: [{
-        provide: UI_VALIDATION_MESSAGES,
-        useValue: {
-          defaults: {
-            required: 'This field is required.',
-            minLength: 'The value is too short.'
-          },
-          fallback: 'The value is invalid.'
-        }
-      }]
+      providers: [validationMessageTestProvider]
     }).compileComponents();
 
   });
