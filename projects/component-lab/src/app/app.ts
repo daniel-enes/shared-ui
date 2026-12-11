@@ -50,6 +50,10 @@ export class App {
         { label: 'UiBreadcrumbs', path: '/navigation/ui-breadcrumbs' },
         { label: 'UiPagination', path: '/navigation/ui-pagination' },
         { label: 'UiSidebar', path: '/navigation/ui-sidebar' },
+        {
+          label: 'UiSidebar + Angular Router',
+          path: '/navigation/ui-sidebar-router',
+        },
       ],
     },
     {

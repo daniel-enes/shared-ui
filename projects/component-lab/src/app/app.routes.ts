@@ -89,6 +89,48 @@ export const routes: Routes = [
       import('./pages/navigation/ui-sidebar-page').then(m => m.UiSidebarPage),
   },
   {
+    path: 'navigation/ui-sidebar-router',
+    title: 'UiSidebar + Angular Router | Component Lab',
+    loadComponent: () =>
+      import('./pages/navigation/ui-sidebar-router-demo-page')
+        .then(m => m.UiSidebarRouterDemoPage),
+    children: [
+      {
+        path: '',
+        pathMatch: 'full',
+        redirectTo: 'overview',
+      },
+      {
+        path: 'overview',
+        title: 'Visão geral | Admin Demo',
+        loadComponent: () =>
+          import('./pages/navigation/ui-sidebar-router-demo-pages')
+            .then(m => m.AdminOverviewPage),
+      },
+      {
+        path: 'requests',
+        title: 'Solicitações | Admin Demo',
+        loadComponent: () =>
+          import('./pages/navigation/ui-sidebar-router-demo-pages')
+            .then(m => m.AdminRequestsPage),
+      },
+      {
+        path: 'reports',
+        title: 'Relatórios | Admin Demo',
+        loadComponent: () =>
+          import('./pages/navigation/ui-sidebar-router-demo-pages')
+            .then(m => m.AdminReportsPage),
+      },
+      {
+        path: 'settings',
+        title: 'Configurações | Admin Demo',
+        loadComponent: () =>
+          import('./pages/navigation/ui-sidebar-router-demo-pages')
+            .then(m => m.AdminSettingsPage),
+      },
+    ],
+  },
+  {
     path: 'navigation/ui-pagination',
     title: 'UiPagination | Component Lab',
     loadComponent: () =>
