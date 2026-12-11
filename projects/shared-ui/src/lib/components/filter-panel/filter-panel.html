@@ -12,7 +12,7 @@
     >
       <span class="ui-filter-panel__title">{{ title() }}</span>
 
-      @if (activeFilterCountLabel(); as countLabel) {
+      @if (visibleActiveFilterCountLabel(); as countLabel) {
         <span class="ui-filter-panel__count">{{ countLabel }}</span>
       }
 

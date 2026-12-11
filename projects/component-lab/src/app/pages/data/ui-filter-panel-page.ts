@@ -77,6 +77,16 @@ export class UiFilterPanelPage {
     return count + Number(filters.status !== '') + Number(filters.createdAfter !== '');
   });
 
+  protected readonly activeFilterCountLabel = computed(() => {
+    const count = this.activeFilterCount();
+
+    if (count === 0) {
+      return '';
+    }
+
+    return count === 1 ? '1 filtro ativo' : `${count} filtros ativos`;
+  });
+
   protected readonly busy = computed(() => this.resultsState() === 'loading');
 
   protected readonly statuses: readonly FormSelectOption[] = [

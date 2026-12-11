@@ -27,17 +27,24 @@ export class UiFilterPanel {
     transform: value =>
       value === null || value === undefined ? undefined : numberAttribute(value),
   });
+  readonly activeFilterCountLabel = input('');
   readonly maxWidth = input('44rem');
 
   readonly contentId = `${this.generatedId}-content`;
 
-  readonly activeFilterCountLabel = computed(() => {
+  readonly visibleActiveFilterCountLabel = computed(() => {
     const count = this.activeFilterCount();
+    const label = this.activeFilterCountLabel().trim();
 
-    if (count === undefined || !Number.isFinite(count) || count <= 0) {
+    if (
+      count === undefined ||
+      !Number.isFinite(count) ||
+      count <= 0 ||
+      !label
+    ) {
       return null;
     }
 
-    return count === 1 ? '1 filtro ativo' : `${count} filtros ativos`;
+    return label;
   });
 }

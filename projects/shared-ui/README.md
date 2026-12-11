@@ -354,8 +354,10 @@ Its public API is:
 - `title: string` (required): visible name of the expand/collapse control.
 - `expanded: ModelSignal<boolean>` (default `true`): two-way expanded state.
 - `activeFilterCount?: number`: optional count supplied by the consumer. Missing,
-  zero, negative, and non-finite values do not render an indicator. Positive values
-  render a Portuguese label (for example, `3 filtros ativos`).
+  zero, negative, and non-finite values do not render an indicator.
+- `activeFilterCountLabel: string` (default `''`): localized, already-formatted
+  indicator text supplied by the consumer. It renders only when the count is
+  positive and this label is non-empty; the library does not pluralize or translate.
 - `maxWidth: string` (default `44rem`): CSS length used as the panel's maximum width.
   The panel remains fluid and does not exceed its available width.
 
@@ -366,7 +368,7 @@ to place it in the optional, wrapping action row. The library does not insert se
 or clear buttons:
 
 ```ts
-import { Component, signal } from '@angular/core';
+import { Component, computed, signal } from '@angular/core';
 import {
   FormInput,
   UiButton,
@@ -381,6 +383,11 @@ import {
 export class RecordsPage {
   readonly filtersExpanded = signal(true);
   readonly activeFilterCount = signal(0);
+  readonly activeFilterCountLabel = computed(() => {
+    const count = this.activeFilterCount();
+    if (count === 0) return '';
+    return count === 1 ? '1 filtro ativo' : `${count} filtros ativos`;
+  });
   readonly maxWidth = signal('44rem');
 }
 ```
@@ -392,6 +399,7 @@ export class RecordsPage {
     [expanded]="filtersExpanded()"
     (expandedChange)="filtersExpanded.set($event)"
     [activeFilterCount]="activeFilterCount()"
+    [activeFilterCountLabel]="activeFilterCountLabel()"
     [maxWidth]="maxWidth()"
   >
     <ui-form-input [field]="filters.name" label="Nome" />
@@ -472,6 +480,33 @@ output. Take extra care when projecting `UiAlert`, which manages focus and uses
 `role="status"`/`aria-live`, or `UiPaginationSummary`, which uses `aria-live`. These
 components were not changed; avoid combining their announcements and focus behavior
 without checking the result with the target screen readers.
+
+## Internationalization convention
+
+Public shared-ui components must not depend on a particular application translation
+library. User-facing text—including visible labels, placeholders, tooltips, validation
+messages, empty/loading states, counters, confirmation actions, and accessible names—
+must come from consumer-provided inputs, required label/configuration objects, or
+projected content when appropriate. For variable messages and plural forms, accept
+consumer-provided formatted text or a formatter; do not encode another language's
+pluralization rules in a component. Keep accessible names and announcements localized
+by the consumer as well. Do not add a shared translation service or an i18n package
+dependency.
+
+Existing APIs already follow this pattern in `UiBreadcrumbs` (consumer-provided item
+labels and `ariaLabel`), `UiTooltip` and `UiPopover` (consumer-provided string or
+template content), `UiResultsRegion` (required `label`), and pagination labels and
+formatters. `UiFilterPanel` now takes the already-localized
+`activeFilterCountLabel`; its consumer decides singular and plural forms.
+
+The audit also found existing Portuguese defaults that consumers can override:
+`UiButton.loadingMessage`, `UiAlert.dismissLabel`, `UiModal.ariaLabel`/`closeLabel`,
+`UiSidebar` control labels, `FormSelect.placeholder`, field pending messages,
+`UiConfirmDialogOptions` labels, and the `UI_VALIDATION_MESSAGES` configuration.
+Some legacy text is still fixed in `FormAlert`, `FormFile`, and form-field templates
+(including character-count and return-to-error-summary text). Those APIs remain
+follow-up internationalization work; avoid introducing additional fixed-language
+text in new or changed public components.
 
 ## Future accessibility audit
 

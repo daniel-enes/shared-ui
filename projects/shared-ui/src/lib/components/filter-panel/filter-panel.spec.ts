@@ -12,6 +12,7 @@ import { UiFilterPanel } from './filter-panel';
       [expanded]="expanded()"
       (expandedChange)="expanded.set($event)"
       [activeFilterCount]="activeFilterCount()"
+      [activeFilterCountLabel]="activeFilterCountLabel()"
       [maxWidth]="maxWidth()"
     >
       <label class="projected-field">
@@ -26,6 +27,7 @@ import { UiFilterPanel } from './filter-panel';
 class TestHostComponent {
   readonly expanded = signal(true);
   readonly activeFilterCount = signal<number | undefined>(undefined);
+  readonly activeFilterCountLabel = signal('');
   readonly maxWidth = signal('44rem');
 }
 
@@ -126,7 +128,7 @@ describe('UiFilterPanel', () => {
     ).toHaveLength(2);
   });
 
-  it('omits missing, zero, and invalid counts and displays positive counts accessibly', () => {
+  it('requires consumer-localized text for positive counts and preserves its wording', () => {
     const fixture = createFixture();
     const count = (): HTMLElement | null =>
       fixture.nativeElement.querySelector('.ui-filter-panel__count');
@@ -143,11 +145,25 @@ describe('UiFilterPanel', () => {
 
     fixture.componentInstance.activeFilterCount.set(1);
     fixture.detectChanges();
-    expect(count()?.textContent?.trim()).toBe('1 filtro ativo');
+    expect(count()).toBeNull();
+
+    fixture.componentInstance.activeFilterCountLabel.set('1 active filter');
+    fixture.detectChanges();
+    expect(count()?.textContent?.trim()).toBe('1 active filter');
+    expect(count()?.hasAttribute('aria-live')).toBe(false);
 
     fixture.componentInstance.activeFilterCount.set(3);
+    fixture.componentInstance.activeFilterCountLabel.set('3 filtres actifs');
     fixture.detectChanges();
-    expect(count()?.textContent?.trim()).toBe('3 filtros ativos');
+    expect(count()?.textContent?.trim()).toBe('3 filtres actifs');
+
+    fixture.componentInstance.activeFilterCountLabel.set('3 active filters');
+    fixture.detectChanges();
+    expect(count()?.textContent?.trim()).toBe('3 active filters');
+
+    fixture.componentInstance.activeFilterCount.set(0);
+    fixture.detectChanges();
+    expect(count()).toBeNull();
   });
 
   it('updates the maximum width from its input while remaining fluid', () => {
