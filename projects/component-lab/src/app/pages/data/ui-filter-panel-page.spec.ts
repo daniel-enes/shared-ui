@@ -38,15 +38,18 @@ describe('UiFilterPanelPage', () => {
       outcomeSelect.dispatchEvent(new Event('change', { bubbles: true }));
       fixture.detectChanges();
 
+      submitButton.focus();
+      expect(document.activeElement).toBe(submitButton);
+
       submitButton.click();
       fixture.detectChanges();
 
       expect(resultsRegion.getAttribute('aria-busy')).toBe('true');
-      expect(document.activeElement).not.toBe(resultsRegion);
+      expect(document.activeElement).toBe(submitButton);
 
       await vi.advanceTimersByTimeAsync(349);
       fixture.detectChanges();
-      expect(document.activeElement).not.toBe(resultsRegion);
+      expect(document.activeElement).toBe(submitButton);
 
       await vi.advanceTimersByTimeAsync(1);
       fixture.detectChanges();
