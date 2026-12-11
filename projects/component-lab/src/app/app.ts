@@ -1,11 +1,10 @@
 import { Component, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
-import { ThemeService } from '@daniel-enes/shared-ui';
+import { ThemeService, UiConfirmDialogHost } from '@daniel-enes/shared-ui';
 import type { ThemePreference } from '@daniel-enes/shared-ui';
-import { UiConfirmDialogDemoHost } from './components/ui-confirm-dialog-demo-host';
 
 @Component({
-  imports: [RouterLink, RouterLinkActive, RouterOutlet, UiConfirmDialogDemoHost],
+  imports: [RouterLink, RouterLinkActive, RouterOutlet, UiConfirmDialogHost],
   selector: 'app-root',
   host: {
     '[attr.data-bs-theme]': 'effectiveTheme()',

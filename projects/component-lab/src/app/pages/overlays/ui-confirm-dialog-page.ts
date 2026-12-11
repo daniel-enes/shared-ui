@@ -110,16 +110,6 @@ export class UiConfirmDialogPage {
     this.appearance.confirmColor.set(color);
   }
 
-  protected setCancelColor(value: string): void {
-    const color = this.colors.find(option => option.value === value)?.value;
-
-    if (!color) {
-      throw new Error(`Unsupported cancellation button color: ${value}`);
-    }
-
-    this.appearance.cancelColor.set(color);
-  }
-
   protected setConfirmStyle(value: string): void {
     const style = this.styles.find(option => option.value === value)?.value;
 
@@ -128,15 +118,5 @@ export class UiConfirmDialogPage {
     }
 
     this.appearance.confirmStyle.set(style);
-  }
-
-  protected setCancelStyle(value: string): void {
-    const style = this.styles.find(option => option.value === value)?.value;
-
-    if (!style) {
-      throw new Error(`Unsupported cancellation button style: ${value}`);
-    }
-
-    this.appearance.cancelStyle.set(style);
   }
 }

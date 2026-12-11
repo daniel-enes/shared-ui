@@ -34,29 +34,40 @@ Install the package in an Angular application:
 npm install @daniel-enes/shared-ui
 ```
 
-Ensure the application's Angular, CDK, Bootstrap, and RxJS versions satisfy the
-peer dependency ranges above. Install missing UI peers with:
+The library declares peer dependencies on `@angular/common`, `@angular/core`,
+`@angular/forms`, `@angular/platform-browser`, `@angular/router`, Angular CDK,
+Bootstrap, and RxJS. The Angular packages and RxJS are normally already present
+in an Angular application; ensure their versions satisfy the ranges above.
+Angular CDK is used by `UiTooltip` and `UiPopover`, Bootstrap is used for the
+library's visual styles and by `UiModal`, and RxJS is used by overlay behavior.
+Install any missing peer dependencies with:
 
 ```sh
 npm install @angular/cdk@^22.3.0 bootstrap@^5.3.9
 ```
 
-The consuming application must provide Bootstrap CSS. For an Angular CLI
-application, add it to the global styles in `angular.json`:
+Bootstrap Icons are used by the library interface but are not declared as a
+dependency or peer dependency. Install the icon package separately:
 
-```json
-{
-  "styles": [
-    "node_modules/bootstrap/dist/css/bootstrap.min.css",
-    "src/styles.scss"
-  ]
-}
+```sh
+npm install bootstrap-icons@^1.13.2
 ```
 
-Bootstrap Icons are not a library dependency. Components that use Bootstrap
-Icons class names need the consuming application to install and load that icon
-stylesheet separately. `UiModal` imports Bootstrap's Modal JavaScript module
-directly; a global Bootstrap JavaScript bundle is not required by the library.
+In the consuming application's `src/styles.scss`, load Bootstrap's styles and
+the icon font:
+
+```scss
+@import 'bootstrap/dist/css/bootstrap.min.css';
+@import 'bootstrap-icons/font/bootstrap-icons.css';
+```
+
+Bootstrap CSS supplies the styles, grid, utilities, and visual classes used by
+the components. Bootstrap Icons supplies the icons used in the interface.
+
+Bootstrap JavaScript is not needed for components that use CSS or implement
+their own behavior. `UiModal` is the exception: it imports Bootstrap's Modal
+JavaScript module directly from the `bootstrap` peer dependency. Do not add a
+global Bootstrap JavaScript bundle for this library.
 
 ## Repository structure
 

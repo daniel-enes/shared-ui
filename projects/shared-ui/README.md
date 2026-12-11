@@ -7,34 +7,50 @@ Reusable Angular components, directives, services, and supporting types for appl
 The package supports Angular `^22.3.0` and declares peer dependencies on
 `@angular/common`, `@angular/core`, `@angular/forms`, `@angular/platform-browser`,
 `@angular/router`, Angular CDK `^22.3.0`, Bootstrap `^5.3.9`, and RxJS `^7.4.0`.
-Use an Angular application whose versions satisfy these peer ranges.
+The Angular packages and RxJS are normally already present in an Angular
+application; ensure their installed versions satisfy the peer ranges. CDK is
+used by `UiTooltip` and `UiPopover`, Bootstrap provides the visual base and the
+Modal JavaScript module used by `UiModal`, and RxJS supports overlay behavior.
 
 ```sh
 npm install @daniel-enes/shared-ui
 ```
 
-Install missing UI peer dependencies if they are not already present:
+Install any missing peer dependencies:
 
 ```sh
 npm install @angular/cdk@^22.3.0 bootstrap@^5.3.9
 ```
 
-The application must load Bootstrap CSS globally. With Angular CLI, add the
-stylesheet to the application's `angular.json`:
+Bootstrap Icons are used by the library interface but are not declared as a
+dependency or peer dependency. Install them separately:
 
-```json
-{
-  "styles": [
-    "node_modules/bootstrap/dist/css/bootstrap.min.css",
-    "src/styles.scss"
-  ]
-}
+```sh
+npm install bootstrap-icons@^1.13.2
 ```
 
-The library does not install or load Bootstrap Icons. If an application uses
-components or examples that display `bi` icon classes, it must provide the
-Bootstrap Icons stylesheet itself. `UiModal` imports Bootstrap's Modal JavaScript
-module directly; a global Bootstrap JavaScript bundle is not required.
+In the consuming application's `src/styles.scss`, add:
+
+```scss
+@import 'bootstrap/dist/css/bootstrap.min.css';
+@import 'bootstrap-icons/font/bootstrap-icons.css';
+```
+
+Bootstrap CSS supplies the styles, grid, utilities, and visual classes used by
+the components. Bootstrap Icons makes the interface's icon font available.
+When using `UiTooltip` or `UiPopover`, also load Angular CDK's structural
+overlay styles:
+
+```scss
+@import '@angular/cdk/overlay-prebuilt.css';
+```
+
+These styles position the CDK overlay container and panes; the library's
+component styles only style the tooltip and popover surfaces.
+
+Bootstrap JavaScript is unnecessary for components that use CSS or implement
+their own behavior. `UiModal` imports Bootstrap's Modal JavaScript module
+directly; a global Bootstrap JavaScript bundle is not required.
 
 ## Public component catalogue
 

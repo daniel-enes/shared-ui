@@ -55,38 +55,11 @@
               }
             </select>
           </div>
-          <div class="col-12 col-md-6">
-            <label class="form-label" for="cancel-color">Cor do botão Cancelar</label>
-            <select
-              #cancelColor
-              id="cancel-color"
-              class="form-select"
-              [value]="appearance.cancelColor()"
-              (change)="setCancelColor(cancelColor.value)"
-            >
-              @for (color of colors; track color.value) {
-                <option [value]="color.value">{{ color.label }}</option>
-              }
-            </select>
-          </div>
-          <div class="col-12 col-md-6">
-            <label class="form-label" for="cancel-style">Estilo do botão Cancelar</label>
-            <select
-              #cancelStyle
-              id="cancel-style"
-              class="form-select"
-              [value]="appearance.cancelStyle()"
-              (change)="setCancelStyle(cancelStyle.value)"
-            >
-              @for (style of styles; track style.value) {
-                <option [value]="style.value">{{ style.label }}</option>
-              }
-            </select>
-          </div>
         </div>
 
         <p class="mt-3 mb-2">
-          Confirmar: {{ appearance.confirmVariant() }} · Cancelar: {{ appearance.cancelVariant() }}
+          Variante de confirmação: {{ appearance.confirmVariant() }} · Cancelamento:
+          variante fixa da API pública
         </p>
         <ui-button text="Abrir diálogo com estes estilos" (clicked)="confirmWithVariant()" />
       </div>

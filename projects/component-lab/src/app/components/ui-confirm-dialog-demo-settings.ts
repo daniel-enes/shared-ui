@@ -31,13 +31,8 @@ const VARIANTS: Record<
 export class UiConfirmDialogDemoSettings {
   readonly confirmColor = signal<UiConfirmDialogDemoColor>('primary');
   readonly confirmStyle = signal<UiConfirmDialogDemoStyle>('solid');
-  readonly cancelColor = signal<UiConfirmDialogDemoColor>('secondary');
-  readonly cancelStyle = signal<UiConfirmDialogDemoStyle>('outline');
 
   readonly confirmVariant = computed(
     () => VARIANTS[this.confirmColor()][this.confirmStyle()],
-  );
-  readonly cancelVariant = computed(
-    () => VARIANTS[this.cancelColor()][this.cancelStyle()],
   );
 }
