@@ -1,6 +1,26 @@
 {
   "name": "shared-ui",
   "version": "0.0.1",
+  "description": "Reusable, accessible Angular UI components and services for application interfaces.",
+  "license": "MIT",
+  "author": "Daniel Enes",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/daniel-enes/shared-ui.git"
+  },
+  "keywords": [
+    "angular",
+    "angular-components",
+    "angular-library",
+    "ui",
+    "components",
+    "accessibility",
+    "bootstrap"
+  ],
+  "files": [
+    "fesm2022/**/*.mjs",
+    "types/**/*.d.ts"
+  ],
   "peerDependencies": {
     "@angular/cdk": "^22.3.0",
     "@angular/common": "^22.3.0",

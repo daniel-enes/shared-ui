@@ -1,67 +1,147 @@
-# SharedUi
+# shared-ui
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
+Reusable Angular components, directives, services, and supporting types for application interfaces.
 
-## Code scaffolding
+## Requirements and installation
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+The package supports Angular `^22.3.0` and declares peer dependencies on
+`@angular/common`, `@angular/core`, `@angular/forms`, `@angular/platform-browser`,
+`@angular/router`, Angular CDK `^22.3.0`, Bootstrap `^5.3.9`, and RxJS `^7.4.0`.
+Use an Angular application whose versions satisfy these peer ranges.
 
-```bash
-ng generate component component-name
+```sh
+npm install shared-ui @angular/cdk@^22.3.0 bootstrap@^5.3.9
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+The application must load Bootstrap CSS globally. With Angular CLI, add the
+stylesheet to the application's `angular.json`:
 
-```bash
-ng generate --help
+```json
+{
+  "styles": [
+    "node_modules/bootstrap/dist/css/bootstrap.min.css",
+    "src/styles.scss"
+  ]
+}
 ```
 
-## Building
+The library does not install or load Bootstrap Icons. If an application uses
+components or examples that display `bi` icon classes, it must provide the
+Bootstrap Icons stylesheet itself. `UiModal` imports Bootstrap's Modal JavaScript
+module directly; a global Bootstrap JavaScript bundle is not required.
 
-To build the library, run:
+## Public component catalogue
 
-```bash
-ng build shared-ui
+All components are standalone and imported from the package root (`shared-ui`).
+
+- **Forms:** `FormInput`, `FormAlert`, `FormTextarea`, `FormSelect`, `FormNumber`,
+  `FormDate`, `FormTime`, `FormDateTime`, `FormCheckbox`, `FormRadioGroup`,
+  `FormSwitch`, `FormFieldGroup`, and `FormFile`.
+- **Buttons and links:** `UiButton`, `UiButtonLink`.
+- **Feedback:** `UiAlert`.
+- **Overlays:** `UiModal`, `UiConfirmDialogHost`, `UiConfirmDialogService`,
+  `UiTooltip`, and `UiPopover`.
+- **Navigation:** `UiBreadcrumbs`, `UiSidebar`, `UiSidebarGroup`, `UiSidebarLink`,
+  and sidebar projection directives.
+- **Filters and results:** `UiFilterPanel`, `UiFilterPanelActions`,
+  `UiResultsRegion`.
+- **Pagination:** `UiPagination`, `UiPageSizeSelector`, `UiPaginationSummary`,
+  `UiPageJump`, and `UiPaginator`.
+- **Theme:** `provideTheme()`, `initializeTheme()`, and `ThemeService`.
+
+The public entry point also exports the associated option, label, and configuration
+types, plus `UI_VALIDATION_MESSAGES` and `ValidationMessageService`.
+
+## Basic usage
+
+Import the standalone components used by a consumer component. User-facing text
+is supplied by the application:
+
+```ts
+import { UiButton } from 'shared-ui';
 ```
 
-This command will compile your project, and the build artifacts will be placed in the `dist/` directory.
-
-### Publishing the Library
-
-Once the project is built, you can publish your library by following these steps:
-
-1. Navigate to the `dist` directory:
-
-   ```bash
-   cd dist/shared-ui
-   ```
-
-2. Run the `npm publish` command to publish your library to the npm registry:
-   ```bash
-   npm publish
-   ```
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
+```html
+<ui-button text="Save changes" variant="primary" (clicked)="save()" />
 ```
 
-## Running end-to-end tests
+`FormInput` integrates with Angular Signal Forms:
 
-For end-to-end (e2e) testing, run:
+```ts
+import { signal } from '@angular/core';
+import { form, required } from '@angular/forms/signals';
+import { FormInput } from 'shared-ui';
 
-```bash
-ng e2e
+readonly model = signal({ username: '' });
+readonly userForm = form(this.model, path => required(path.username));
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+```html
+<ui-form-input [field]="userForm.username" label="Username" />
+```
 
-## Additional Resources
+The interactive Component Lab demonstrates the actual public components and
+their APIs. Its hosted public URL is **pending**. In the workspace, run it with
+`npm start -- component-lab` after building the library.
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## Theme configuration
+
+Register `provideTheme()` in the application providers and call
+`initializeTheme()` before bootstrapping Angular. Use the same `ThemeConfig` for
+both when customizing its storage key or document attribute:
+
+```ts
+import { bootstrapApplication } from '@angular/platform-browser';
+import { initializeTheme, provideTheme } from 'shared-ui';
+
+const themeConfig = {
+  storageKey: 'application-theme',
+  documentAttribute: 'data-theme',
+};
+
+initializeTheme(themeConfig);
+bootstrapApplication(App, {
+  providers: [provideTheme(themeConfig)],
+});
+```
+
+Theme preference resolution and persistence belong to the library; palettes and
+visual identity belong to the consumer. Initialization runs after the
+application JavaScript loads and does not guarantee applying the theme before
+the browser's first paint.
+
+## Accessibility and localization
+
+Use the required accessible labels and provide localized text for component
+inputs. Icons and tooltips do not replace accessible names. Keep focus visible,
+preserve keyboard behavior, and provide adequate contrast when customizing
+styles. These component behaviors are not a blanket WCAG certification.
+
+`UiResultsRegion` does not add `aria-live` and does not move focus automatically.
+Call `focus()` only after a user-requested search has completed and the final
+results, empty, or error state has rendered. `UiAlert` and `UiPaginationSummary`
+have their own focus or announcement behavior; avoid combining announcements
+without verifying the output with target assistive technologies.
+
+## Local development
+
+From the repository root, install the locked dependencies and run the library
+build and tests:
+
+```sh
+npm ci
+npm run build -- shared-ui
+npm run test -- shared-ui
+```
+
+Tests use Angular `TestBed` and Vitest. The Component Lab can be run with
+`npm start -- component-lab`; application targets that import `shared-ui` use
+the built `dist/shared-ui` package.
+
+## License
+
+MIT. See the [LICENSE](https://github.com/daniel-enes/shared-ui/blob/main/LICENSE)
+file in the source repository.
 
 ## UiPagination
 

@@ -16,7 +16,14 @@
         "build": {
           "builder": "@angular/build:library",
           "options": {
-            "tsConfig": "projects/shared-ui/tsconfig.lib.json"
+            "tsConfig": "projects/shared-ui/tsconfig.lib.json",
+            "assets": [
+              {
+                "glob": "LICENSE",
+                "input": ".",
+                "output": "."
+              }
+            ]
           },
           "configurations": {
             "production": {},

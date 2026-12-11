@@ -1,6 +1,6 @@
 # shared-ui
 
-`shared-ui` is an Angular workspace for building reusable UI components and demonstrating their real use. Its primary deliverable is the `shared-ui` library: standalone components, directives, services, and supporting types for Angular applications. The library aims to provide composable APIs, consistent behavior, and accessible interactions without coupling its components to a particular consumer application.
+`shared-ui` is a reusable Angular component library for application interfaces. It provides standalone components, directives, services, and supporting types with composable APIs and accessible interactions, without coupling components to a particular consumer application or business domain.
 
 ## Technology
 
@@ -17,6 +17,39 @@ Versions below are those declared by the workspace and resolved in its lockfile 
 | npm | 11.19.1 (`packageManager`) |
 
 Angular package versions are managed through the root manifests and lockfile. A Node.js engine version is not pinned in the root package metadata.
+
+## Compatibility and installation
+
+The published package declares these peer dependency ranges:
+
+- Angular packages (`@angular/common`, `core`, `forms`, `platform-browser`, and
+  `router`): `^22.3.0`.
+- Angular CDK: `^22.3.0`.
+- Bootstrap: `^5.3.9`.
+- RxJS: `^7.4.0`.
+
+Install the library and its UI peers in an Angular application:
+
+```sh
+npm install shared-ui @angular/cdk@^22.3.0 bootstrap@^5.3.9
+```
+
+The consuming application must provide Bootstrap CSS. For an Angular CLI
+application, add it to the global styles in `angular.json`:
+
+```json
+{
+  "styles": [
+    "node_modules/bootstrap/dist/css/bootstrap.min.css",
+    "src/styles.scss"
+  ]
+}
+```
+
+Bootstrap Icons are not a library dependency. Components that use Bootstrap
+Icons class names need the consuming application to install and load that icon
+stylesheet separately. `UiModal` imports Bootstrap's Modal JavaScript module
+directly; a global Bootstrap JavaScript bundle is not required by the library.
 
 ## Repository structure
 
@@ -49,9 +82,23 @@ Component: `UiAlert`.
 
 Type: `UiAlertVariant`.
 
+### Data and results
+
+Components: `UiFilterPanel`, `UiResultsRegion`, `UiPagination`,
+`UiPageSizeSelector`, `UiPaginationSummary`, `UiPageJump`, and `UiPaginator`.
+
+Types: `UiPageJumpLabels`, `UiPageSizeSelectorLabels`, `UiPaginationAction`,
+`UiPaginationActionLabel`, `UiPaginationControlPresentation`,
+`UiPaginationControlTemplates`, `UiPaginationLabels`, `UiPaginationRange`,
+`UiPaginationSummaryFormatter`, `UiPaginationSummaryLabels`, and
+`UiPaginatorLabels`.
+
+Directive: `UiFilterPanelActions`.
+
 ### Overlays
 
-Components and service: `UiModal`, `UiConfirmDialogHost`, and `UiConfirmDialogService`.
+Components and service: `UiModal`, `UiConfirmDialogHost`,
+`UiConfirmDialogService`, `UiTooltip`, and `UiPopover`.
 
 Types: `UiModalBackdrop`, `UiModalFullscreen`, `UiModalSize`, `UiConfirmDialogOptions`, and `UiConfirmDialogData`.
 
@@ -69,9 +116,7 @@ Provider and initializer: `provideTheme()` and `initializeTheme()`.
 
 Types: `ThemeConfig`, `ThemePreference`, and `EffectiveTheme`.
 
-### Starter scaffold
-
-`SharedUi` is also exported from the generated library starter file. It is scaffolding, not a component feature catalogue.
+`UiBreadcrumbs` and `BreadcrumbItem` are also public navigation exports.
 
 ## Usage examples
 
@@ -148,7 +193,10 @@ Render `UiConfirmDialogHost` once in the application shell, then inject `UiConfi
 
 ```ts
 const confirmed = await this.confirmDialog.confirm({
+  title: 'Delete project',
   message: 'Delete this project?',
+  confirmText: 'Delete',
+  cancelText: 'Cancel',
   confirmVariant: 'danger',
 });
 ```
@@ -232,9 +280,45 @@ The service guards browser-only APIs. If `localStorage` is unavailable or throws
 
 `initializeTheme()` runs before Angular bootstrap, but it runs only after the application JavaScript has loaded and does not guarantee application before the browser's first paint. To prevent a first-paint flash, an application may also need a synchronous script in its HTML `<head>`; keep that script aligned with the same storage key, accepted values, and document attribute. The library does not generate or inject this script. Browser API guards are not a claim of complete SSR or hydration support.
 
+## Internationalization
+
+The library has no translation service or i18n-framework dependency. The
+consumer supplies localized visible text, accessible names, validation messages,
+and formatted counters through component inputs or projected content. In
+particular, provide required labels such as `UiResultsRegion.label`,
+`UiBreadcrumbs.ariaLabel`, `UiModal.closeLabel`, and `UiSidebar` control labels.
+`UiFilterPanel.activeFilterCountLabel` and pagination formatters receive
+consumer-formatted text; the library does not apply pluralization rules.
+
+Configure validation messages explicitly, including a localized fallback:
+
+```ts
+import { UI_VALIDATION_MESSAGES } from 'shared-ui';
+import type { ValidationMessageConfig } from 'shared-ui';
+
+const validationMessages: ValidationMessageConfig = {
+  defaults: {
+    required: 'This field is required.',
+  },
+  fallback: 'The value is invalid.',
+};
+
+providers: [
+  { provide: UI_VALIDATION_MESSAGES, useValue: validationMessages },
+];
+```
+
+The library intentionally has no language fallback. Missing validation messages
+for displayed errors produce an explicit configuration error rather than an
+implicit-language message.
+
 ## Component Lab
 
 The Component Lab is the executable catalogue for the library. It demonstrates real exported components rather than substitutes, and its pages are useful references for composition, configuration, and interactive behavior. Consult the corresponding page when changing a component, and keep a demo aligned with the public API when updating that demo is within task scope.
+
+The public hosted URL has not been established yet and is **pending**. To run
+the catalogue locally, use `npm start -- component-lab` after installing the
+workspace dependencies and building `shared-ui`.
 
 ### Theme integration
 
@@ -272,6 +356,12 @@ These commands use the existing root `build` and `test` scripts with Angular CLI
 
 ## Styling and accessibility
 
-Bootstrap CSS is a library peer dependency and the workspace applications load Bootstrap CSS and Bootstrap Icons through their Angular build configuration. Components also use component styles and, where appropriate, CSS custom properties with fallbacks. `UiModal` imports Bootstrap's Modal JavaScript module directly; do not assume the library has no Bootstrap JavaScript integration.
+The consuming application must load Bootstrap CSS as described above. Components
+also use component styles and, where appropriate, CSS custom properties with
+fallbacks. Preserve theme contrast and visible focus when overriding those styles.
 
 The implementation uses native controls and semantic markup, accessible labels and ARIA where needed, keyboard interactions, and focus management in interactive components such as the modal and sidebar drawer. `UiAlert` uses a polite status announcement. These are component-level behaviors, not a claim of blanket WCAG certification; verify the consumer's composition and content as well.
+
+## License
+
+This project is distributed under the MIT License. See [LICENSE](LICENSE).
