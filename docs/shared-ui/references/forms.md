@@ -133,6 +133,7 @@ Uma mensagem pode ser uma string ou uma função que recebe o
 provedor global com `UI_VALIDATION_MESSAGES`:
 
 ```ts
+import { ApplicationConfig } from '@angular/core';
 import {
   UI_VALIDATION_MESSAGES,
   type ValidationMessageConfig,
@@ -147,9 +148,14 @@ const validationMessages: ValidationMessageConfig = {
   fallback: 'O valor informado é inválido.',
 };
 
-providers: [
-  { provide: UI_VALIDATION_MESSAGES, useValue: validationMessages },
-];
+export const appConfig: ApplicationConfig = {
+  providers: [
+    {
+      provide: UI_VALIDATION_MESSAGES,
+      useValue: validationMessages,
+    },
+  ],
+};
 ```
 
 Também é possível fornecer `[messages]` em cada componente de campo ou em
