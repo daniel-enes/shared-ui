@@ -185,4 +185,4 @@ Se a quantidade de registros puder diminuir sem uma nova pesquisa, limite ou
 reinicie `pageIndex` e carregue a página válida: a normalização exibida pelo resumo
 não atualiza o estado da aplicação. A demonstração integrada do Component Lab
 apresenta também os estados de falha e de foco em
-[Filtered List](../../../projects/component-lab/src/app/pages/data/filtered-list-page.html).
+[Filtered List](../../../../projects/component-lab/src/app/pages/data/filtered-list-page.html).

@@ -182,9 +182,37 @@ Para um exemplo completo de arquivo tipado, configuração global, overrides
 locais e mensagens dinâmicas, consulte
 [configuração de mensagens de validação](../examples/forms/validation-messages-configuration.md).
 
-`ValidationMessageService.resolve(error, options?)` é público, mas normalmente
-os consumidores configuram o token ou a input `messages` e deixam os
-componentes resolverem as mensagens. Não replique o estado de validação nem
+`ValidationMessageService.resolve(error, options?)` recebe um
+`ValidationError` e retorna uma `string`. `options` tem o formato
+`{ field?: string; scope?: 'field' | 'form'; config?: ValidationMessageConfig }`.
+`scope` assume `'field'` e `config` assume `{}` quando omitidos; o próprio
+objeto `options` também é opcional.
+
+Em chamadas diretas, `field` seleciona a entrada correspondente em
+`config.fields` e na configuração global `fields`, quando `scope` é
+`'field'`. Com `scope: 'form'`, o serviço consulta as seções `form` locais e
+globais, sem usar `field`. Em ambos os casos, mantém a ordem de precedência
+acima: `config` é a configuração local da chamada e `UI_VALIDATION_MESSAGES`
+continua sendo consultado como configuração global. Omitir `config` não
+desativa a configuração global; se nenhuma mensagem ou fallback local ou
+global corresponder, o serviço lança uma exceção.
+
+```ts
+const message = validationMessageService.resolve(
+  { kind: 'required' },
+  {
+    field: 'username',
+    config: {
+      fields: {
+        username: { required: 'Informe o nome de usuário.' },
+      },
+    },
+  },
+);
+```
+
+Normalmente, os consumidores configuram o token ou a input `messages` e deixam
+os componentes resolverem as mensagens. Não replique o estado de validação nem
 armazene uma segunda cópia das mensagens nos campos.
 
 ## Componentes e APIs de formulário
