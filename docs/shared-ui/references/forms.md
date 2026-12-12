@@ -128,9 +128,12 @@ estiver pendente e receber um `pendingMessage` não vazio. `FormInput` e
 - `defaults`: mensagens padrão por `error.kind`;
 - `fallback`: mensagem final, estática ou produzida por função.
 
-Uma mensagem pode ser uma string ou uma função que recebe o
-`ValidationError` do Angular Signal Forms. O consumidor pode configurar um
-provedor global com `UI_VALIDATION_MESSAGES`:
+`ValidationMessageMap` reúne entradas indexadas por `error.kind`. Seus valores
+são `ValidationMessageValue`: uma string ou uma função que recebe o
+`ValidationError` do Angular Signal Forms e retorna uma string.
+`ValidationMessageConfig` usa esses mapas para configurar campos, formulário,
+defaults e fallback. O consumidor pode configurar um provedor global com
+`UI_VALIDATION_MESSAGES`:
 
 ```ts
 import { ApplicationConfig } from '@angular/core';
@@ -174,6 +177,10 @@ o serviço usa `scope: 'form'` e a seção `form`. Se não houver mensagem
 correspondente nem fallback, `ValidationMessageService` lança um erro de
 configuração explícito. A biblioteca não inventa uma mensagem nem escolhe um
 idioma implicitamente.
+
+Para um exemplo completo de arquivo tipado, configuração global, overrides
+locais e mensagens dinâmicas, consulte
+[configuração de mensagens de validação](../examples/forms/validation-messages-configuration.md).
 
 `ValidationMessageService.resolve(error, options?)` é público, mas normalmente
 os consumidores configuram o token ou a input `messages` e deixam os
