@@ -98,6 +98,22 @@ describe('FilteredListPage', () => {
       'Exibindo 6–10 de 12 solicitações',
     );
 
+    const lastPage = fixture.nativeElement.querySelector(
+      'button[aria-label="Próxima página"]',
+    ) as HTMLButtonElement;
+    lastPage.click();
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelectorAll('tbody tr')).toHaveLength(2);
+    expect(fixture.nativeElement.textContent).toContain(
+      'Exibindo 11–12 de 12 solicitações',
+    );
+    expect(
+      (fixture.nativeElement.querySelector(
+        'button[aria-label="Próxima página"]',
+      ) as HTMLButtonElement).disabled,
+    ).toBe(true);
+
     enterRequester(fixture, 'Ana Costa');
     submit.click();
     fixture.detectChanges();
@@ -143,6 +159,15 @@ describe('FilteredListPage', () => {
     fixture.detectChanges();
     await fixture.whenStable();
     expect(document.activeElement).toBe(clear);
+    expect(
+      (fixture.nativeElement.querySelector(
+        'ui-form-input input',
+      ) as HTMLInputElement).value,
+    ).toBe('');
+    expect(fixture.nativeElement.textContent).toContain(
+      'Envie os filtros para consultar as solicitações.',
+    );
+    expect(fixture.nativeElement.querySelector('ui-paginator')).toBeNull();
 
     const failureToggle = fixture.nativeElement.querySelector(
       '#simulate-request-failure',
