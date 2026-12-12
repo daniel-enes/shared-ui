@@ -1,5 +1,9 @@
 # Instructions for AI agents
 
+Treat direct prohibitions and required workflow steps below as mandatory.
+Recommendations such as "prefer" or "when appropriate" allow justified
+exceptions; explain any material deviation.
+
 ## 1. Repository architecture
 
 - `projects/shared-ui` is the reusable Angular infrastructure: components, directives, services, styles, and public exports.
@@ -8,6 +12,8 @@
 - `temporary/demos/` is a preservation area. Do not remove or reorganize it if present. It was not present in the checkout inspected when these instructions were written.
 
 Treat the current source and `projects/shared-ui/src/public-api.ts` as authoritative. Keep documentation and examples clear about what is implemented; do not present proposals or planned work as existing functionality.
+- Keep business rules, application data, HTTP requests, and route configuration in consumer applications. Shared UI components provide reusable presentation and interaction behavior without assuming a consumer's domain.
+- Import published library APIs from the package root. Do not make consumer code depend on internal source paths.
 
 ## Theme system
 
@@ -23,9 +29,13 @@ Treat the current source and `projects/shared-ui/src/public-api.ts` as authorita
 - Follow the Angular and TypeScript versions configured by the workspace. The current lockfile resolves Angular 22.3.0 and TypeScript 6.0.3; do not update dependencies as incidental cleanup.
 - Components are generally standalone. Follow the existing component metadata and import patterns.
 - Angular Signals are common. Use `input()`, `model()`, `output()`, and `computed()` when they suit the component's reactive API; existing code has justified variations, so do not impose a signal conversion unrelated to the task.
+- Use Angular Signal Forms for form state and validation when following the library's established form patterns. Form controls consume their `FieldTree`; keep validation messages configurable and do not duplicate form state inside presentation components.
+- `FormRoot` belongs to Angular Signal Forms (`@angular/forms/signals`), not Shared UI. It is an optional integration for native form submission, not a requirement for every form. Use it when `form()` configures submission behavior; when a consumer handles `(submit)` and calls `submit()` explicitly, keep that single submission path rather than invoking it a second time through `FormRoot`.
+- `FormContextDirective` and `FormAlert` have complementary responsibilities: the directive provides per-form alert/focus coordination, while the alert presents the form's error summary. For invalid submission, connect `onInvalid` to `requestAlertFocus()` when the consumer wants the summary focused. Neither replaces Signal Forms validation or message configuration.
 - Most components keep TypeScript, HTML template, SCSS, and spec files together in a feature directory. Follow nearby examples; simple scaffolding or existing exceptions may use a different form.
 - Organize code by component or feature, with descriptive kebab-case file and directory names. Keep templates, styles, and logic consistent with the patterns in the relevant feature.
 - Add or change public exports only when required by the task and after checking whether existing exports already provide the needed API.
+- `FormInputType` and `FormSwitchLabelPosition` are approved public types. Keep their exports in `projects/shared-ui/src/public-api.ts` and use the package-root entry point in consumer examples.
 
 ## 3. Developing reusable components
 
@@ -67,6 +77,7 @@ Treat the current source and `projects/shared-ui/src/public-api.ts` as authorita
 - Keep examples consistent with the supported public API and show useful variations without creating new public API solely for visual experimentation.
 - When a component change includes a demo update in the task scope, update its Component Lab page and relevant tests. Do not expand an unrelated library task into a general catalogue refactor.
 - Treat the Component Lab as a practical reference, not as a reason to couple library code to application implementation details.
+- The integrated Filtered List (filters, results, and pagination) and Sidebar + Angular Router demonstrations already exist. Preserve them as implemented examples; do not describe them as pending work or move their application-owned data, search, or route responsibilities into Shared UI.
 
 ## 8. Change boundaries
 
@@ -86,6 +97,7 @@ Treat the current source and `projects/shared-ui/src/public-api.ts` as authorita
 5. During the initial implementation phase, do not run tests, builds, or serve commands. First inspect the changes and generate a patch for static review.
 6. Inspect `git status` before and after the implementation. Review the patch for accidental scope expansion, and provide it for review.
 7. Wait for static review approval before running targeted tests or builds. If validation finds an issue, fix it and repeat the review before further validation.
+8. Follow explicit task-specific validation restrictions; approval to validate a patch does not authorize unrelated projects or commands.
 
 Generate the complete patch using:
 
@@ -97,3 +109,10 @@ git diff HEAD > temp/changes.patch
 ```
 
 Never discard pre-existing changes. Do not use `git reset`, `git checkout`, or destructive cleanup commands to restore or clean the workspace. The patch-generation command's `git add -N .` is for including untracked files in the diff; do not stage or commit changes unless requested.
+
+## 10. Documentation boundaries
+
+- Keep this file focused on mandatory repository-wide agent guidance and durable architectural decisions. Do not turn it into a full API reference or duplicate task-specific Agent Skills.
+- Keep the root README focused on project orientation, installation, and basic usage. The library README is the package-facing guide.
+- When future documentation is requested, use `llms.txt` as a documentation index, `references/` for detailed technical material, and `examples/` for runnable or otherwise verifiable examples based on public APIs. Keep Skills specialized to a task and link to references instead of copying extensive technical guidance.
+- Do not create or update these future documentation resources unless the task explicitly asks for them.
