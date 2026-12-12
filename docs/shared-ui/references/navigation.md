@@ -131,7 +131,7 @@ binding de duas vias. Um acionador para abrir o drawer **não** é criado pelo
 componente; a aplicação deve fornecer um botão e atualizar `mobileOpen`.
 `showCollapseToggle` controla apenas o botão interno desktop. Mesmo quando um
 controle estiver oculto, os labels obrigatórios continuam sendo inputs
-obrigatórias.
+obrigatórios.
 
 ### Slots e links projetados
 
@@ -404,6 +404,14 @@ deriva os breadcrumbs da árvore de rotas; o consumidor monta e localiza
 Os componentes aceitam dimensões por inputs e usam propriedades CSS com
 fallbacks para aparência. A paleta e identidade visual pertencem à aplicação
 consumidora; carregar Bootstrap Icons também é responsabilidade do consumidor.
+
+## Exemplos relacionados
+
+Os exemplos consumidores desta área estão em [`../examples/navigation/`](../examples/navigation/):
+
+- [Breadcrumbs](../examples/navigation/breadcrumbs.md)
+- [Composição da Sidebar](../examples/navigation/sidebar-composition.md)
+- [Sidebar com Angular Router](../examples/navigation/sidebar-angular-router.md)
 
 ## Component Lab
 
