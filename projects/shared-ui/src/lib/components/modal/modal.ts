@@ -12,7 +12,7 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import Modal from 'bootstrap/js/dist/modal';
+import Modal from 'bootstrap/js/dist/modal.js';
 import { UniqueIdService } from '../../forms/services/unique-id.service';
 import type {
   UiModalBackdrop,

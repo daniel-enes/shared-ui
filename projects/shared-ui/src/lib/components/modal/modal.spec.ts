@@ -37,7 +37,7 @@ const bootstrapMock = vi.hoisted(() => {
   return { MockBootstrapModal };
 });
 
-vi.mock('bootstrap/js/dist/modal', () => ({
+vi.mock('bootstrap/js/dist/modal.js', () => ({
   default: bootstrapMock.MockBootstrapModal,
 }));
 
