@@ -9,6 +9,7 @@ export * from './lib/forms/tokens/validation-message.token';
 export * from './lib/forms/services/validation-message.service';
 
 export { FormInput } from './lib/components/form/form-input/form-input';
+export type { FormInputType } from './lib/components/form/form-input/form-input';
 
 export { FormAlert } from './lib/components/form/form-alert/form-alert';
 
@@ -33,6 +34,7 @@ export { FormRadioGroup } from './lib/components/form/form-radio-group/form-radi
 export * from './lib/components/form/form-radio-group/form-radio-group-option';
 
 export { FormSwitch} from './lib/components/form/form-switch/form-switch';
+export type { FormSwitchLabelPosition } from './lib/components/form/form-switch/form-switch';
 
 export { FormFieldGroup} from './lib/components/form/form-field-group/form-field-group';
 
